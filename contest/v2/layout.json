@@ -1,0 +1,98 @@
+{
+ "start": {
+  "panel": [
+   70,
+   230,
+   1010,
+   670
+  ],
+  "badge": [
+   110,
+   270,
+   230,
+   334
+  ],
+  "award": {
+   "x": 170,
+   "y": 316,
+   "size": 40,
+   "font": "SUIT-ExtraBold",
+   "color": [
+    50,
+    72,
+    164
+   ],
+   "just": "center"
+  },
+  "title": {
+   "x": 110,
+   "y": 370,
+   "w": 860,
+   "h": 200,
+   "size": 64,
+   "lead": 80,
+   "font": "SUIT-Bold",
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  "maker": {
+   "x": 110,
+   "y": 615,
+   "size": 34,
+   "font": "SUIT-Medium",
+   "color": [
+    255,
+    255,
+    255
+   ]
+  }
+ },
+ "ending": {
+  "badge": [
+   110,
+   520,
+   260,
+   600
+  ],
+  "award": {
+   "x": 185,
+   "y": 576,
+   "size": 50,
+   "font": "SUIT-ExtraBold",
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "just": "center"
+  },
+  "title": {
+   "x": 110,
+   "y": 660,
+   "w": 860,
+   "h": 300,
+   "size": 84,
+   "lead": 108,
+   "font": "SUIT-Bold",
+   "color": [
+    50,
+    72,
+    164
+   ]
+  },
+  "maker": {
+   "x": 230,
+   "y": 1050,
+   "size": 38,
+   "font": "SUIT-Bold",
+   "color": [
+    50,
+    72,
+    164
+   ]
+  }
+ }
+}
