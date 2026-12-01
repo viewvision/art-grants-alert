@@ -1,0 +1,20 @@
+{
+ "architect": {"voice_id": "5XgfKMHL4qnyg2mabE5t", "settings": {"stability": 0.35, "similarity_boost": 0.9, "speed": 1.04},
+  "lines": [
+   ["c3_architect_10", "천장엔… 물 샌 자국."],
+   ["c3_architect_11", "바닥은 쩍쩍 갈라졌고…"],
+   ["c3_architect_12", "벽엔 틈까지…"],
+   ["c3_architect_13", "[pause] …잠깐만요. [whispers] 기둥이… 없어요."],
+   ["c4_architect_14", "[serious] 지금 이 지붕 무게를, 아무것도 안 받치고 있는 겁니다."]
+  ]},
+ "client": {"voice_id": "sf8Bpb1IU97NI9BHSMRf", "settings": {"stability": 0.0, "similarity_boost": 0.75, "speed": 1.05},
+  "lines": [
+   ["c1_client_01_v4", "[surprised] 네에?!"],
+   ["c2_client_02a_v4", "[excited] 60년 된 건물이라 좀 낡긴 했는데요, 위치가 진~짜 좋거든요!"],
+   ["c2_client_02b_v4", "[excited] 조금만 고치면 임대료가 쭉쭉 나온대요! 그래서 사려고요!"],
+   ["c4_client_07", "[nervous laugh] 기둥 하나쯤 없어도… 괜찮은 거 아니에요?"],
+   ["c5_client_04_v4", "[gasps] 헉… 위, 위험한 거예요?!"],
+   ["c6_client_05_v4", "[sighs] 으… 이 건물은 포기할래요!"],
+   ["c6_client_06_v4", "[relieved] 건축사님 아니었으면 큰일 날 뻔했어요. 감사합니다!!"]
+  ]}
+}
