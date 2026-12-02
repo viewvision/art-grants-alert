@@ -2,6 +2,86 @@
   {
     "site": "arko_thearts",
     "site_label": "아르코 통합플랫폼",
+    "id": "S66439",
+    "title": "2027년 청소년 예술공간 채움 상반기 정기대관 모집 공고",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66439",
+    "date": "2026.12.02 - 2026.12.13",
+    "image": null,
+    "first_seen": "2026-12-02"
+  },
+  {
+    "site": "artnuri",
+    "site_label": "아트누리",
+    "id": "2612020001",
+    "title": "제작사가 직접 양성하는 공연예술 전문인력, 뮤지컬 마스터 클래스 모집",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=2612020001&source=뮤지컬 마스터 클래스 (블루스테이지)&seNo=002",
+    "date": "~ 2026-12-24",
+    "image": null,
+    "first_seen": "2026-12-02"
+  },
+  {
+    "site": "artmore",
+    "site_label": "아트모아",
+    "id": "95927",
+    "title": "[스페셜올림픽코리아] 2026년도 스페셜올림픽코리아 / 서울스페셜올림픽코리아  스포츠팀 정규직, 문화예술팀 계약직 공개채용 (서울 강남구 강남대로132길 53 (논현동))",
+    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95927",
+    "date": "2026-12-02",
+    "image": null,
+    "first_seen": "2026-12-02"
+  },
+  {
+    "site": "artmore",
+    "site_label": "아트모아",
+    "id": "95937",
+    "title": "[구립강서구꿈꾸는어린이도서관] 강서구립꿈꾸는어린이도서관 개관시간연장지원사업 사서... (서울특별시 강서구 공항대로 615)",
+    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95937",
+    "date": "2026-12-02",
+    "image": null,
+    "first_seen": "2026-12-02"
+  },
+  {
+    "site": "wevity",
+    "site_label": "위비티",
+    "id": "112687",
+    "title": "제8회 보리 개똥이네 놀이터 창작동화 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112687",
+    "date": "D-86 접수중",
+    "image": null,
+    "first_seen": "2026-12-02"
+  },
+  {
+    "site": "bojo",
+    "site_label": "e나라도움(보조금통합포털)",
+    "id": "202632000000002700039B",
+    "title": "오수지역 도시재생 활성화 집수리 지원사업(2-1 동네행복사업 : 반려마을만들기 주택정비)",
+    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202632000000002700039B",
+    "date": "2026.12.02 ~ 2026.12.17",
+    "image": null,
+    "first_seen": "2026-12-02"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "112685",
+    "title": "더마드라이 AI디어 영상 광고 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112685",
+    "date": "D-18 접수중",
+    "image": null,
+    "first_seen": "2026-12-02"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "112682",
+    "title": "한국벤처투자 스타트업에 날개를 대국민 AI 영상 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112682",
+    "date": "D-27 접수중",
+    "image": null,
+    "first_seen": "2026-12-02"
+  },
+  {
+    "site": "arko_thearts",
+    "site_label": "아르코 통합플랫폼",
     "id": "SFAC_NOTICE_20261126044208001",
     "title": "2027년 1월 정기대관 신청 안내 서울거리예술창작센터",
     "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261126044208001",
@@ -2916,86 +2996,6 @@
     "title": "2026 아트코리아랩 <AI-예술 공개포럼: AI 시대, 예술 생태계의 현재와 미래> 개최",
     "url": "https://www.artskorealab.kr/bbs/view.do?key=2303300002&pstSn=2610140001",
     "date": "2026-10-14",
-    "image": null,
-    "first_seen": "2026-10-15"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "S65515",
-    "title": "2027년도 오산문화예술회관 상반기 정기 대관 공고",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S65515",
-    "date": "2026.10.13 - 2026.10.26",
-    "image": null,
-    "first_seen": "2026-10-15"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "S65508",
-    "title": "2027년 상반기 군포문화예술회관 공연장 정기대관 공고",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S65508",
-    "date": "2026.10.13 - 2026.10.27",
-    "image": null,
-    "first_seen": "2026-10-15"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "S65507",
-    "title": "2027년 상반기 군포문화예술회관 연습실A,B 정기대관 공고",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S65507",
-    "date": "2026.10.13 - 2026.10.27",
-    "image": null,
-    "first_seen": "2026-10-15"
-  },
-  {
-    "site": "artmore",
-    "site_label": "아트모아",
-    "id": "95338",
-    "title": "[서울문화재단] [서울문화재단] 서울무용센터 입주예술가 작업공유회 단기스태프 모집 (서울 서대문구 명지2길 14 (홍은동))",
-    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95338",
-    "date": "2026-10-14",
-    "image": null,
-    "first_seen": "2026-10-15"
-  },
-  {
-    "site": "wevity",
-    "site_label": "위비티",
-    "id": "111674",
-    "title": "2026 화성특례시 AI CF 공모전 - 제6회 별별화성 AwardsSPECIAL",
-    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=111674",
-    "date": "D-11 접수중",
-    "image": null,
-    "first_seen": "2026-10-15"
-  },
-  {
-    "site": "gokams",
-    "site_label": "예술경영지원센터",
-    "id": "4583",
-    "title": "2026 아트코리아랩 AI-예술 공개포럼: AI 시대, 예술 생태계의 현재와 미래 개최",
-    "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4583&page=1&txtKeyword=&ddlKeyfield=T",
-    "date": "2026-10-14",
-    "image": null,
-    "first_seen": "2026-10-15"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111657",
-    "title": "만휴정에서 행운을 만날지도 방문 인증샷 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111657",
-    "date": "D-25 접수중",
-    "image": null,
-    "first_seen": "2026-10-15"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111651",
-    "title": "제3회 다대는TV 유튜브 영상 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111651",
-    "date": "D-16 접수중",
     "image": null,
     "first_seen": "2026-10-15"
   }

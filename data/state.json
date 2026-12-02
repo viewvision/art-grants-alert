@@ -3307,6 +3307,66 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261126044208001",
       "date": "2026.12.01 - 2026.12.05",
       "first_seen": "2026-12-01"
+    },
+    "KOFICE_BIZ_20261202090937001": {
+      "title": "2026년 성과공유회 및 2027년 공모설명회 참가자 모집 <어울림 한국문화페스티벌 대학지원 사업>",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=KOFICE_BIZ_20261202090937001",
+      "date": "2026.12.01 - 2026.12.07",
+      "first_seen": "2026-12-02"
+    },
+    "GOKAMS_APPLY_20261202044102001": {
+      "title": "2027년 아트페어 활성화 지원 사업 1차 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=GOKAMS_APPLY_20261202044102001",
+      "date": "2026.12.01 - 2026.12.15",
+      "first_seen": "2026-12-02"
+    },
+    "S66444": {
+      "title": "2026년 광주 독서인의 아침 <리딩 in 글빛마루정원> 참여자 모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66444",
+      "date": "2026.12.01 - 2026.12.06",
+      "first_seen": "2026-12-02"
+    },
+    "S66439": {
+      "title": "2027년 청소년 예술공간 채움 상반기 정기대관 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66439",
+      "date": "2026.12.02 - 2026.12.13",
+      "first_seen": "2026-12-02"
+    },
+    "S66423": {
+      "title": "2027 공연예술 플랫폼 후속지원 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66423",
+      "date": "2026.12.01 - 2026.12.18",
+      "first_seen": "2026-12-02"
+    },
+    "STCF_NOTICE_20261201092010001": {
+      "title": "제3회 삼척 문화·예술 협력 포럼 개최 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=STCF_NOTICE_20261201092010001",
+      "date": "2026.11.30 - 2026.12.15",
+      "first_seen": "2026-12-02"
+    },
+    "YJCF_NOTICE_20261201091006001": {
+      "title": "2027년 상반기 여주세종문화관광재단 공연시설 대관 신청 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=YJCF_NOTICE_20261201091006001",
+      "date": "2026.11.30 - 2027.05.31",
+      "first_seen": "2026-12-02"
+    },
+    "YDPCF_BOARD_20261201062002001": {
+      "title": "2026년 YDP창의예술교육센터 <예술놀이터> 예술교육가(강사) 공개모집(~12/14)",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=YDPCF_BOARD_20261201062002001",
+      "date": "2026.12.01 - 2026.12.14",
+      "first_seen": "2026-12-02"
+    },
+    "JFAC_NOTICE_20261201044256001": {
+      "title": "2026년 제주 공연예술연습공간 기획사업 「연습에서 무대로, 예술의 완성도를 높이다」 참여 예술인 모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=JFAC_NOTICE_20261201044256001",
+      "date": "2026.11.25 - 2026.12.18",
+      "first_seen": "2026-12-02"
+    },
+    "ARTE_INFO_20261201044140001": {
+      "title": "지역 문화예술교육 시리즈 포럼②-기초지역: 2026 생활밀착형 문화예술교육 지원사업 성과 포럼 참여 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=ARTE_INFO_20261201044140001",
+      "date": "2026.11.30 - 2026.12.08",
+      "first_seen": "2026-12-02"
     }
   },
   "arko_education": {
@@ -5015,6 +5075,42 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66379&source=구로문화재단&seNo=001",
       "date": "~ 2027-05-31",
       "first_seen": "2026-12-01"
+    },
+    "2612020001": {
+      "title": "제작사가 직접 양성하는 공연예술 전문인력, 뮤지컬 마스터 클래스 모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=2612020001&source=뮤지컬 마스터 클래스 (블루스테이지)&seNo=002",
+      "date": "~ 2026-12-24",
+      "first_seen": "2026-12-02"
+    },
+    "KOFICE_BIZ_20261202090937001": {
+      "title": "2026년 성과공유회 및 2027년 공모설명회 참가자 모집 <어울림 한국문화페스티벌 대학지원 사업>",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=KOFICE_BIZ_20261202090937001&source=한국국제문화교류진흥원&seNo=001",
+      "date": "~ 2026-12-07",
+      "first_seen": "2026-12-02"
+    },
+    "GOKAMS_APPLY_20261202044102001": {
+      "title": "2027년 아트페어 활성화 지원 사업 1차 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=GOKAMS_APPLY_20261202044102001&source=예술경영지원센터&seNo=001",
+      "date": "~ 2026-12-15",
+      "first_seen": "2026-12-02"
+    },
+    "S66444": {
+      "title": "2026년 광주 독서인의 아침 <리딩 in 글빛마루정원> 참여자 모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66444&source=광주문화재단&seNo=001",
+      "date": "~ 2026-12-06",
+      "first_seen": "2026-12-02"
+    },
+    "S66439": {
+      "title": "2027년 청소년 예술공간 채움 상반기 정기대관 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66439&source=도봉문화재단&seNo=001",
+      "date": "~ 2026-12-13",
+      "first_seen": "2026-12-02"
+    },
+    "S66414": {
+      "title": "2027년 마을극장 흰고무신 상반기 정기대관 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66414&source=도봉문화재단&seNo=001",
+      "date": "~ 2026-12-13",
+      "first_seen": "2026-12-02"
     }
   },
   "ncas": {
@@ -5455,6 +5551,12 @@
       "url": "(홈페이지 url 추가)",
       "date": "2027.01.31 23:59 (D-61)",
       "first_seen": "2026-12-01"
+    },
+    "https://kofice.or.kr/www/bbs/view.do?mnucd=169&menuId=&page=1&size=20&scBbsMngSn=7&scRegId=&bbsSn=55628&scBbsCtgryId=&scCate=&scWord=": {
+      "title": "2027 어울림 한국문화페스티벌 대학지원 사업",
+      "url": "https://kofice.or.kr/www/bbs/view.do?mnucd=169&menuId=&page=1&size=20&scBbsMngSn=7&scRegId=&bbsSn=55628&scBbsCtgryId=&scCate=&scWord=",
+      "date": "2027.01.31 23:59 (D-59)",
+      "first_seen": "2026-12-02"
     }
   },
   "nabi": {
@@ -11161,6 +11263,66 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95899",
       "date": "2026-11-30",
       "first_seen": "2026-12-01"
+    },
+    "95934": {
+      "title": "[재단법인노원문화재단] 노원문화재단 2026년 제10차 공개채용 공고 (서울 노원구 중계로 181 (중계동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95934",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-02"
+    },
+    "95933": {
+      "title": "[더 트리니티] [THE TRINITY] 갤러리/아트컨시어지 큐레이터 채용 (신입/경력) (서울 용산구 이태원로27길 22 (이태원동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95933",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-02"
+    },
+    "95932": {
+      "title": "[재단법인 한화문화재단] 한화문화재단, 퐁피두센터 한화 아트상품 AMD (서울 영등포구 63로 50 (여의도동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95932",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-02"
+    },
+    "95931": {
+      "title": "[재단법인 한화문화재단] 한화문화재단, 퐁피두센터 한화 전시 코디네이터 (서울 영등포구 63로 50 (여의도동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95931",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-02"
+    },
+    "95928": {
+      "title": "[태진문화재단] [플랫폼엘 아트센터] 학예팀 큐레이터 채용 공고 (학예사 자격증 필수) (서울 강남구 언주로133길 11 (논현동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95928",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-02"
+    },
+    "95927": {
+      "title": "[스페셜올림픽코리아] 2026년도 스페셜올림픽코리아 / 서울스페셜올림픽코리아  스포츠팀 정규직, 문화예술팀 계약직 공개채용 (서울 강남구 강남대로132길 53 (논현동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95927",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-02"
+    },
+    "95926": {
+      "title": "[주식회사 컬처브릿지] 2026년 제3차 주식회사 컬처브릿지 서울 남산국악당 및 돈화문국악당 일용직근로자 채용 (서울 중구 퇴계로34길 28 (필동2가))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95926",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-02"
+    },
+    "95925": {
+      "title": "[주식회사 컬처브릿지] 2026년 제7차 주식회사 컬처브릿지 서울 남산국악당 및 돈화문국악당 직원 채용 (서울 종로구 율곡로 102 (와룡동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95925",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-02"
+    },
+    "95924": {
+      "title": "[(재)세종문화회관] (복사) 세종문화회관 '공연장 안내원 52기' 모집 공고 (서울 종로구 세종대로 175 (세종로))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95924",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-02"
+    },
+    "95937": {
+      "title": "[구립강서구꿈꾸는어린이도서관] 강서구립꿈꾸는어린이도서관 개관시간연장지원사업 사서... (서울특별시 강서구 공항대로 615)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95937",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-02"
     }
   },
   "wevity": {
@@ -11925,6 +12087,18 @@
       "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112665",
       "date": "D-13 접수예정",
       "first_seen": "2026-12-01"
+    },
+    "112688": {
+      "title": "그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집SPECIAL",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112688",
+      "date": "D-26 접수중",
+      "first_seen": "2026-12-02"
+    },
+    "112687": {
+      "title": "제8회 보리 개똥이네 놀이터 창작동화 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112687",
+      "date": "D-86 접수중",
+      "first_seen": "2026-12-02"
     }
   },
   "artspoon": {
@@ -13747,6 +13921,24 @@
       "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202633000000015400056A",
       "date": "2027.01.04 ~ 2027.01.22",
       "first_seen": "2026-11-30"
+    },
+    "202632000000002700039B": {
+      "title": "오수지역 도시재생 활성화 집수리 지원사업(2-1 동네행복사업 : 반려마을만들기 주택정비)",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202632000000002700039B",
+      "date": "2026.12.02 ~ 2026.12.17",
+      "first_seen": "2026-12-02"
+    },
+    "202633000000015400057A": {
+      "title": "2027년 아트페어 활성화 지원 사업 1차 공모",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202633000000015400057A",
+      "date": "2026.12.02 ~ 2026.12.16",
+      "first_seen": "2026-12-02"
+    },
+    "202641000010430800018B": {
+      "title": "2026년 노인친화기업 조기고용 및 초과고용인센티브",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202641000010430800018B",
+      "date": "2026.12.02 ~ 2026.12.04",
+      "first_seen": "2026-12-02"
     }
   },
   "gokams": {
@@ -14235,6 +14427,12 @@
       "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4609&page=1&txtKeyword=&ddlKeyfield=T",
       "date": "2026-11-30",
       "first_seen": "2026-12-01"
+    },
+    "4611": {
+      "title": "2027년 아트페어 활성화 지원 사업 1차 공모(~12/16(수) 15:00)(접수기간 수정)",
+      "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4611&page=1&txtKeyword=&ddlKeyfield=T",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-02"
     }
   },
   "metaverse_campus_lecture": {
@@ -15619,6 +15817,18 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112597",
       "date": "D-61 접수중",
       "first_seen": "2026-12-01"
+    },
+    "112685": {
+      "title": "더마드라이 AI디어 영상 광고 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112685",
+      "date": "D-18 접수중",
+      "first_seen": "2026-12-02"
+    },
+    "112682": {
+      "title": "한국벤처투자 스타트업에 날개를 대국민 AI 영상 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112682",
+      "date": "D-27 접수중",
+      "first_seen": "2026-12-02"
     }
   },
   "accf": {
