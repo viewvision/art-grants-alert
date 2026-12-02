@@ -15,7 +15,7 @@ def glyph(ch, w, h, weight_px):
     g = im.resize((w, h), Image.LANCZOS)
     return g
 
-def seal(text, name, cols, rows, cell=230, gap=18, border=34, pad=34):
+def seal(text, name, cols, rows, cell=230, gap=18, border=34, pad=34, paper=False):
     W = cols * cell + (cols - 1) * gap + 2 * (border + pad)
     H = rows * cell + (rows - 1) * gap + 2 * (border + pad)
     m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m)
@@ -29,6 +29,11 @@ def seal(text, name, cols, rows, cell=230, gap=18, border=34, pad=34):
             m.paste(glyph(chars[i], cell, cell, 0), (x, y), glyph(chars[i], cell, cell, 0)); i += 1
     a = np.asarray(m)
     rgba = np.zeros((H, W, 4), np.uint8); rgba[..., :3] = RED; rgba[..., 3] = a
+    if paper:   # warm paper fill behind the red so it reads on busy photo backgrounds
+        base = np.zeros((H, W, 4), np.uint8); base[..., :3] = (250, 246, 236); base[..., 3] = 255
+        al = a[..., None] / 255.0
+        base[..., :3] = (base[..., :3] * (1 - al) + np.array(RED) * al).astype(np.uint8)
+        rgba = base
     im = Image.fromarray(rgba); im.save(OUT + name + '.png'); return im
 
 items = [seal('누수', 'seal_01_leak', 1, 2),
@@ -36,6 +41,9 @@ items = [seal('누수', 'seal_01_leak', 1, 2),
          seal('벽체손상', 'seal_03_wall', 2, 2),
          seal('기둥없음', 'seal_04_no_column', 2, 2),
          seal('안전비용', 'seal_05_safety_cost', 2, 2)]
+for t, n, c, r in [('누수', 'seal_01_leak', 1, 2), ('균열', 'seal_02_crack', 1, 2), ('벽체손상', 'seal_03_wall', 2, 2),
+                   ('기둥없음', 'seal_04_no_column', 2, 2), ('안전비용', 'seal_05_safety_cost', 2, 2)]:
+    seal(t, n + '_paper', c, r, paper=True)
 sheet = Image.new('RGB', (1500, 760), (255, 255, 255)); x = 30
 for it in items:
     t = it.copy(); t.thumbnail((260, 520)); sheet.paste(t, (x, (760 - t.height) // 2), t); x += t.width + 40
