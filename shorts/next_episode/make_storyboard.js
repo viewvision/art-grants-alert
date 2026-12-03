@@ -1,4 +1,4 @@
-// 다음 에피소드 스토리보드 (그림 없이 대사·지문) — 편집 가능한 PPTX
+// 다음 에피소드 스토리보드 (그림 없이 대사·지문) — 한 장에 전체가 보이는 편집용 PPTX
 // 실행: node make_storyboard.js  →  storyboard_next_episode.pptx
 const pptxgen = require("pptxgenjs");
 const path = require("path");
@@ -12,7 +12,7 @@ const THEME = {
   colors: {
     dk1: "1F2430", lt1: "FFFFFF", dk2: "2F3C7E", lt2: "F1F3F8",
     accent1: "2F6FDE", // 건축사
-    accent2: "7A7F8C", // 의뢰인
+    accent2: "5F6573", // 의뢰인
     accent3: "E8822A", // 임대전문가
     accent4: "7B4FC4", // 지문·연출
     accent5: "D9DDE7", accent6: "2F3C7E",
@@ -54,9 +54,9 @@ const SCENES = [
     ],
   },
   {
-    no: 3, title: "임대전문가와 점검", place: "며칠 후 · 화상회의 (수요·면적·임대료 점검)",
+    no: 3, title: "임대전문가와 점검", place: "며칠 후 · 화상회의 · 수요·면적·임대료",
     rows: [
-      ["건축사", "롱탕임 노씨", "원문 표기 유지 (롱타임 노씨?)"],
+      ["건축사", "롱타임 노씨", ""],
       ["임대전문가", "오~ 안녕하십니까^^", ""],
       ["지문", "", "사진 전송: 도면과 지도 등"],
       ["건축사", "지금 의원하고 학원으로 계획 중\n요즘 어느정도 면적이 수요가 있나요?", ""],
@@ -78,135 +78,76 @@ const SCENES = [
   },
 ];
 
-// ---------------------------------------------------------------- deck
+// ---------------------------------------------------------------- deck (한 장)
 const pres = new pptxgen();
-pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
+const W = 20, H = 11.25; // 16:9, 넓은 캔버스 (한 장에 4씬)
+pres.defineLayout({ name: "ONEPAGE", width: W, height: H });
+pres.layout = "ONEPAGE";
 pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
 pres.title = "다음 에피소드 스토리보드";
 pres.author = "서울시건축사회 쇼츠";
 const C = pres.SchemeColor;
-const W = 13.333;
 
 pres.defineSlideMaster({
-  title: "TITLE",
-  background: { color: THEME.colors.dk2 },
-  objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 2.3, w: 11.7, h: 1.4, fontSize: 44, bold: true, color: C.background1, align: "left", valign: "bottom", margin: 0 }, text: "" } },
-    { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 3.9, w: 11.7, h: 1.2, fontSize: 20, color: C.background2, align: "left", valign: "top", margin: 0 }, text: "" } },
-  ],
-});
-pres.defineSlideMaster({
-  title: "SCENE",
+  title: "ONEPAGE",
   background: { color: THEME.colors.lt1 },
-  margin: [0.5, 0.5, 0.5, 0.5],
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.35, w: 7.4, h: 0.7, fontSize: 30, bold: true, color: C.text2, align: "left", valign: "middle", margin: 0 }, text: "" } },
-    { placeholder: { options: { name: "body", type: "body", x: 0.5, y: 1.0, w: 12.3, h: 0.4, fontSize: 14, color: C.accent2, align: "left", valign: "middle", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 11, h: 0.8, fontSize: 34, bold: true, color: C.text2, align: "left", valign: "middle", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 1.1, w: 13, h: 0.45, fontSize: 16, color: C.accent2, align: "left", valign: "middle", margin: 0 }, text: "" } },
   ],
-  slideNumber: { x: 12.3, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: THEME.colors.accent2, fontFace: FONT },
 });
 
-// 화자 범례 (pill)
 function legend(slide, x, y) {
-  const items = [["건축사", SPK["건축사"]], ["의뢰인", SPK["의뢰인"]], ["임대전문가", SPK["임대전문가"]], ["지문·연출", SPK["지문"]]];
+  const items = [["건축사", SPK["건축사"]], ["의뢰인", SPK["의뢰인"]], ["임대전문가", SPK["임대전문가"]], ["▸ 지문·연출", SPK["지문"]]];
   let cx = x;
   for (const [label, col] of items) {
-    const w = 0.28 + label.length * 0.2;
-    slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y, w, h: 0.32, rectRadius: 0.16, fill: { color: col }, line: { color: col }, objectName: `범례 ${label}` });
-    slide.addText(label, { x: cx, y, w, h: 0.32, fontSize: 11, bold: true, color: "FFFFFF", align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: `범례 텍스트 ${label}` });
-    cx += w + 0.12;
+    const w = 0.4 + label.length * 0.22;
+    slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y, w, h: 0.4, rectRadius: 0.2, fill: { color: col }, line: { color: col }, objectName: `범례 ${label}` });
+    slide.addText(label, { x: cx, y, w, h: 0.4, fontSize: 13, bold: true, color: "FFFFFF", align: "center", valign: "middle", margin: 0, isTextBox: true });
+    cx += w + 0.15;
   }
 }
 
-// ---- 1. 표지
-pres.addSection({ title: "표지" });
-{
-  const s = pres.addSlide({ masterName: "TITLE", sectionTitle: "표지" });
-  s.addText("다음 에피소드 스토리보드", { placeholder: "title" });
-  s.addText("서울시건축사회 쇼츠  ·  대사와 지문 (그림 없음)  ·  수정용 초안", { placeholder: "body" });
-  s.addText("등장인물", { x: 0.8, y: 5.55, w: 3, h: 0.35, fontSize: 14, bold: true, color: "FFFFFF", margin: 0, isTextBox: true });
-  legend(s, 0.8, 5.95);
-  s.addNotes("원본 기획의 '클라이언트'는 모두 '의뢰인'으로 바꿨습니다.");
-}
+const s = pres.addSlide({ masterName: "ONEPAGE" });
+s.addText("다음 에피소드 스토리보드", { placeholder: "title" });
+s.addText("지난 에피소드에서 건물 매입을 포기한 의뢰인이, 이번엔 땅부터 건축사와 함께 신축을 준비합니다", { placeholder: "body" });
+legend(s, 13.85, 0.55);
 
-// ---- 2. 전체 흐름
-pres.addSection({ title: "전체 흐름" });
-{
-  const s = pres.addSlide({ masterName: "SCENE", sectionTitle: "전체 흐름" });
-  s.addText("전체 흐름", { placeholder: "title" });
-  s.addText("지난 에피소드에서 건물 매입을 포기한 의뢰인이, 이번엔 땅부터 건축사와 함께 신축을 준비합니다", { placeholder: "body" });
-  const cw = 2.93, gap = 0.2, y = 1.8, h = 3.6;
-  SCENES.forEach((sc, i) => {
-    const x = 0.5 + i * (cw + gap);
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: cw, h, rectRadius: 0.12, fill: { color: THEME.colors.lt2 }, line: { color: THEME.colors.accent5 }, objectName: `씬 카드 ${sc.no}` });
-    s.addShape(pres.shapes.OVAL, { x: x + 0.3, y: y + 0.3, w: 0.7, h: 0.7, fill: { color: THEME.colors.dk2 }, line: { color: THEME.colors.dk2 }, objectName: `씬 번호 원 ${sc.no}` });
-    s.addText(String(sc.no), { x: x + 0.3, y: y + 0.3, w: 0.7, h: 0.7, fontSize: 24, bold: true, color: "FFFFFF", align: "center", valign: "middle", margin: 0, isTextBox: true });
-    s.addText(sc.title, { x: x + 0.3, y: y + 1.2, w: cw - 0.6, h: 0.5, fontSize: 18, bold: true, color: THEME.colors.dk1, margin: 0, isTextBox: true });
-    s.addText(sc.place, { x: x + 0.3, y: y + 1.75, w: cw - 0.6, h: 0.8, fontSize: 13, color: THEME.colors.accent2, valign: "top", margin: 0, isTextBox: true });
-    const who = [...new Set(sc.rows.map(r => r[0]).filter(r => r !== "지문"))].join(" · ");
-    s.addText(who, { x: x + 0.3, y: y + h - 0.75, w: cw - 0.6, h: 0.4, fontSize: 12, bold: true, color: THEME.colors.accent4, margin: 0, isTextBox: true });
-  });
-  s.addText("연락처 이름 변화:  건물 안사신 분  →  곧 땅 사실분", { x: 0.5, y: 6.2, w: 9, h: 0.4, fontSize: 14, italic: true, color: SPK["지문"], margin: 0, isTextBox: true });
-  legend(s, 0.5, 6.75);
-}
+const X0 = 0.6, GAP = 0.25, TOP = 1.95, BOT = H - 0.55;
+const CW = (W - 2 * X0 - 3 * GAP) / 4;
+SCENES.forEach((sc, i) => {
+  const x = X0 + i * (CW + GAP);
+  // 카드 배경
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: TOP, w: CW, h: BOT - TOP, rectRadius: 0.12, fill: { color: THEME.colors.lt2 }, line: { color: THEME.colors.accent5 }, objectName: `씬 ${sc.no} 카드` });
+  // 머리: 번호 원 + 제목 + 장소
+  s.addShape(pres.shapes.OVAL, { x: x + 0.25, y: TOP + 0.25, w: 0.65, h: 0.65, fill: { color: THEME.colors.dk2 }, line: { color: THEME.colors.dk2 }, objectName: `씬 ${sc.no} 번호` });
+  s.addText(String(sc.no), { x: x + 0.25, y: TOP + 0.25, w: 0.65, h: 0.65, fontSize: 24, bold: true, color: "FFFFFF", align: "center", valign: "middle", margin: 0, isTextBox: true });
+  s.addText(sc.title, { x: x + 1.05, y: TOP + 0.2, w: CW - 1.25, h: 0.45, fontSize: 20, bold: true, color: THEME.colors.dk1, valign: "middle", margin: 0, isTextBox: true, objectName: `씬 ${sc.no} 제목` });
+  s.addText(sc.place, { x: x + 1.05, y: TOP + 0.65, w: CW - 1.2, h: 0.35, fontSize: 12, color: THEME.colors.accent2, valign: "middle", margin: 0, isTextBox: true, objectName: `씬 ${sc.no} 장소` });
 
-// ---- 3. 씬 슬라이드 (표)
-const COLW = [0.55, 1.45, 6.5, 3.83]; // 합 12.33
-function sceneSlide(sc, rows, startIdx, part, parts) {
-  const s = pres.addSlide({ masterName: "SCENE", sectionTitle: `씬 ${sc.no}` });
-  s.addText(`씬 ${sc.no}. ${sc.title}` + (parts > 1 ? ` (${part}/${parts})` : ""), { placeholder: "title" });
-  s.addText(sc.place, { placeholder: "body" });
-  legend(s, 8.1, 0.55);
-  const hdr = ["#", "화자", "대사", "지문 · 연출"].map(t => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: THEME.colors.dk2 }, fontSize: 13 } }));
-  const body = rows.map((r, i) => {
-    const [spk, line, dir] = r;
-    const isDir = spk === "지문";
-    return [
-      { text: `${sc.no}-${startIdx + i + 1}`, options: { color: THEME.colors.accent2, fontSize: 12, align: "center" } },
-      { text: isDir ? "지문" : spk, options: { bold: true, color: SPK[spk], fontSize: 14 } },
-      { text: line, options: { color: THEME.colors.dk1, fontSize: 14 } },
-      { text: dir, options: { color: SPK["지문"], italic: true, fontSize: 13 } },
-    ];
+  // 본문: 화자 + 대사 / ▸ 지문 — 텍스트 상자 하나 (편집하기 쉽게)
+  const runs = [];
+  const P = (arr, extra) => arr.forEach((r, k) => runs.push({ text: r.text, options: Object.assign({}, r.options, k === arr.length - 1 ? { breakLine: true, ...extra } : {}) }));
+  sc.rows.forEach(([spk, line, dir]) => {
+    if (line) {
+      const lines = line.split("\n");
+      P([
+        { text: spk + "  ", options: { bold: true, color: SPK[spk] } },
+        ...lines.map((t, j) => ({ text: t, options: { color: THEME.colors.dk1, ...(j ? { softBreakBefore: true } : {}) } })),
+      ], {});
+    }
+    if (dir) {
+      P([{ text: "▸ " + dir.replace(/\n/g, " "), options: { italic: true, color: SPK["지문"] } }], {});
+    }
   });
-  s.addTable([hdr, ...body], {
-    x: 0.5, y: 1.6, w: 12.33, colW: COLW,
-    fontFace: FONT, valign: "middle", margin: [0.06, 0.1, 0.06, 0.1],
-    border: { type: "solid", pt: 0.75, color: THEME.colors.accent5 },
-    fill: { color: "FFFFFF" },
-    autoPage: false,
+  if (runs.length) delete runs[runs.length - 1].options.breakLine;
+  s.addText(runs, {
+    x: x + 0.25, y: TOP + 1.2, w: CW - 0.5, h: BOT - TOP - 1.4,
+    fontSize: 15, valign: "top", margin: 0, paraSpaceAfter: 9, lineSpacingMultiple: 1.1,
+    isTextBox: true, objectName: `씬 ${sc.no} 대사`,
   });
-  s.addNotes(`씬 ${sc.no} 메모: `);
-}
-
-for (const sc of SCENES) {
-  pres.addSection({ title: `씬 ${sc.no}` });
-  const MAX = 10;
-  if (sc.rows.length > MAX + 1) {
-    const half = Math.ceil(sc.rows.length / 2);
-    sceneSlide(sc, sc.rows.slice(0, half), 0, 1, 2);
-    sceneSlide(sc, sc.rows.slice(half), half, 2, 2);
-  } else sceneSlide(sc, sc.rows, 0, 1, 1);
-}
-
-// ---- 확인 필요
-pres.addSection({ title: "확인 필요" });
-{
-  const s = pres.addSlide({ masterName: "SCENE", sectionTitle: "확인 필요" });
-  s.addText("확인이 필요한 부분", { placeholder: "title" });
-  s.addText("원본 기획에서 읽기 애매했던 곳입니다. 표에서 바로 고치면 됩니다", { placeholder: "body" });
-  const items = [
-    ["3-1", "\"롱탕임 노씨\"는 원문대로 두었습니다. '롱타임 노씨(Long time no see)'의 의도된 말장난인지 확인해 주세요."],
-    ["4-1~4-3", "씬 4 첫 부분(똑. / 의뢰인 인사 / 하이염.)의 순서는 원본 배치에서 추정했습니다."],
-    ["전체", "원본의 '클라이언트'는 모두 '의뢰인'으로 바꿨습니다. '블라블라', '이렇쿵저렇쿵'은 확정 대사가 들어갈 자리로 그대로 두었습니다."],
-  ];
-  items.forEach(([tag, txt], i) => {
-    const y = 1.8 + i * 1.45;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y, w: 12.33, h: 1.2, rectRadius: 0.1, fill: { color: THEME.colors.lt2 }, line: { color: THEME.colors.accent5 }, objectName: `확인 카드 ${i + 1}` });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.8, y: y + 0.36, w: 1.3, h: 0.48, rectRadius: 0.24, fill: { color: SPK["지문"] }, line: { color: SPK["지문"] }, objectName: `확인 태그 ${i + 1}` });
-    s.addText(tag, { x: 0.8, y: y + 0.36, w: 1.3, h: 0.48, fontSize: 13, bold: true, color: "FFFFFF", align: "center", valign: "middle", margin: 0, isTextBox: true });
-    s.addText(txt, { x: 2.4, y: y + 0.1, w: 10.1, h: 1.0, fontSize: 15, color: THEME.colors.dk1, valign: "middle", margin: 0, isTextBox: true });
-  });
-}
+});
+s.addNotes("원본 기획의 '클라이언트'는 모두 '의뢰인'으로 바꿨습니다. 연락처 이름 변화: 건물 안사신 분 → 곧 땅 사실분. '블라블라', '이렇쿵저렇쿵'은 확정 대사 자리.");
 
 (async () => {
   const out = path.join(__dirname, "storyboard_next_episode.pptx");
