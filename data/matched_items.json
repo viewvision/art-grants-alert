@@ -1,5 +1,15 @@
 [
   {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "112702",
+    "title": "한중일 사진 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112702",
+    "date": "D-30 접수중",
+    "image": null,
+    "first_seen": "2026-12-05"
+  },
+  {
     "site": "artnuri",
     "site_label": "아트누리",
     "id": "BCF_BOARD_20261204053014001",
@@ -2986,16 +2996,6 @@
     "title": "2026 강동구 숏폼 공모전 (모두가 꿈꾸는 워너비 강동)",
     "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111702",
     "date": "D-7 마감임박",
-    "image": null,
-    "first_seen": "2026-10-17"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111629",
-    "title": "2026학년도 친구사랑 3운동 학생 영상 작품 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111629",
-    "date": "D-20 접수예정",
     "image": null,
     "first_seen": "2026-10-17"
   }

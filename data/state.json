@@ -3403,6 +3403,36 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66445",
       "date": "2026.12.04 - 2026.12.10",
       "first_seen": "2026-12-03"
+    },
+    "BCF_BOARD_20261204053014001": {
+      "title": "문화예술교육 <예술 그리고, 이야기> 명사 초청 특강 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=BCF_BOARD_20261204053014001",
+      "date": "2026.12.03 - 2026.12.09",
+      "first_seen": "2026-12-05"
+    },
+    "GONGJU_BOARD_20261204044318001": {
+      "title": "2027년 공주문화예술촌 레지던시 입주작가 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=GONGJU_BOARD_20261204044318001",
+      "date": "2026.12.03 - 2026.12.14",
+      "first_seen": "2026-12-05"
+    },
+    "S66489": {
+      "title": "2027년 관악아트홀 전시실 기획대관사업 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66489",
+      "date": "2026.12.03 - 2026.12.20",
+      "first_seen": "2026-12-05"
+    },
+    "S66477": {
+      "title": "2027년 충북갤러리 서울 시·군문화예술기관 협력 초대전 공모 재공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66477",
+      "date": "2026.12.03 - 2026.12.11",
+      "first_seen": "2026-12-05"
+    },
+    "GDFAC_NOTICE_20261204013438001": {
+      "title": "2027년도 강동아트센터 공연장 1~2월 공실대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=GDFAC_NOTICE_20261204013438001",
+      "date": "2026.12.04 - 2026.12.14",
+      "first_seen": "2026-12-05"
     }
   },
   "arko_education": {
@@ -11569,6 +11599,12 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95955",
       "date": "2026-12-04",
       "first_seen": "2026-12-04"
+    },
+    "95973": {
+      "title": "[한국공학대학교] 한국공학대학교 계약직원 채용 공고(도서관) (경기도 시흥시 산기대학로 237)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95973",
+      "date": "2026-12-04",
+      "first_seen": "2026-12-05"
     }
   },
   "wevity": {
@@ -16153,6 +16189,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112732",
       "date": "D-9 접수중",
       "first_seen": "2026-12-04"
+    },
+    "112702": {
+      "title": "한중일 사진 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112702",
+      "date": "D-30 접수중",
+      "first_seen": "2026-12-05"
     }
   },
   "accf": {
