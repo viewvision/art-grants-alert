@@ -2,6 +2,16 @@
   {
     "site": "wevity_video",
     "site_label": "위비티 (영상/UCC/사진)",
+    "id": "112742",
+    "title": "2026 지역 중소기업 숏폼 영상 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112742",
+    "date": "D-19 접수중",
+    "image": null,
+    "first_seen": "2026-12-06"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
     "id": "112702",
     "title": "한중일 사진 공모전",
     "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112702",
@@ -2986,16 +2996,6 @@
     "title": "AI 서비스툴로 완성하는 시네마틱 영상제작 입문 과정",
     "url": "https://www.metaverse-campus.kr/lecture/viewAll.do?menu_idx=50&lecIdx=17&proIdx=281",
     "date": "2026.11.03 ~ 2026.11.06",
-    "image": null,
-    "first_seen": "2026-10-17"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111702",
-    "title": "2026 강동구 숏폼 공모전 (모두가 꿈꾸는 워너비 강동)",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111702",
-    "date": "D-7 마감임박",
     "image": null,
     "first_seen": "2026-10-17"
   }
