@@ -3481,6 +3481,36 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&encData=sUiBAI0l4sHqoD%2B2npmyDyZ3kjcZFP36EUXCzWw1Hv4PBZm1EJpnMlsBwvsh76BM",
       "date": "2026.12.07 - 2026.12.21",
       "first_seen": "2026-12-08"
+    },
+    "PCFAC_NOTICE_20261208073004001": {
+      "title": "포천38문화예술창작소 레지던시 2기 모집 사업설명회 개최 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=PCFAC_NOTICE_20261208073004001",
+      "date": "2026.12.07 - 2026.12.22",
+      "first_seen": "2026-12-09"
+    },
+    "MYCF_BOARD_20261208051005001": {
+      "title": "2027년 상반기 밀양아리랑아트센터 전시실 정기대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=MYCF_BOARD_20261208051005001",
+      "date": "2026.12.07 - 2026.12.18",
+      "first_seen": "2026-12-09"
+    },
+    "S66529": {
+      "title": "2026년 화성시 문화정책포럼 개최",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66529",
+      "date": "2026.12.07 - 2026.12.10",
+      "first_seen": "2026-12-09"
+    },
+    "S66530": {
+      "title": "2027년 입주 창작지원(구.2026 국내외 레지던시) 참여작가 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66530",
+      "date": "2026.12.07 - 2026.12.31",
+      "first_seen": "2026-12-09"
+    },
+    "S66520": {
+      "title": "2027년 예술지원사업 정기공모 시행 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66520",
+      "date": "2026.12.07 - 2026.12.31",
+      "first_seen": "2026-12-09"
     }
   },
   "arko_education": {
@@ -11851,6 +11881,48 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95995",
       "date": "2026-12-07",
       "first_seen": "2026-12-08"
+    },
+    "96020": {
+      "title": "[(주)피케이엠갤러리] [PKM갤러리] 리셉셔니스트(인포데스크) 채용 공고 (서울 종로구 삼청로7길 40 (삼청동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96020",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-09"
+    },
+    "96018": {
+      "title": "[관저문예회관] [관저문예회관] 2027년 계약직 채용공고(팀장급) (대전 서구 관저동로105번길 20 (관저동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96018",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-09"
+    },
+    "96017": {
+      "title": "[(주)피케이엠갤러리] [PKM갤러리] 홍보팀 채용 공고 (서울 종로구 삼청로7길 40 (삼청동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96017",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-09"
+    },
+    "96015": {
+      "title": "[아트몽땅] 문화예술 사업운영 총괄 PM(팀장.실장) 채용 (서울 중랑구 양원역로 17-13 (망우동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96015",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-09"
+    },
+    "96013": {
+      "title": "[(주)서울옥션] [서울옥션] 디자인팀 인하우스 디자이너 신규 직원 채용 (서울 종로구 평창30길 24 (평창동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96013",
+      "date": "2026-12-08",
+      "first_seen": "2026-12-09"
+    },
+    "96012": {
+      "title": "[(주)서울옥션] [서울옥션] 디자인팀 인하우스 디자이너 신규 채용 (서울 종로구 평창30길 24 (평창동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96012",
+      "date": "2026-12-08",
+      "first_seen": "2026-12-09"
+    },
+    "96011": {
+      "title": "[(주)서울옥션] [서울옥션] 디자인팀 인하우스 디자이너 신규 직원 채용 (서울 종로구 평창30길 24 (평창동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96011",
+      "date": "2026-12-08",
+      "first_seen": "2026-12-09"
     }
   },
   "wevity": {
@@ -12663,6 +12735,18 @@
       "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112777",
       "date": "D-39 접수중",
       "first_seen": "2026-12-08"
+    },
+    "112800": {
+      "title": "제 8회 상하사진전",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112800",
+      "date": "D-112 접수중",
+      "first_seen": "2026-12-09"
+    },
+    "112798": {
+      "title": "[내셔널지오그래픽 어패럴] 신학기 백팩 고등학생 숏폼 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112798",
+      "date": "D-11 접수중",
+      "first_seen": "2026-12-09"
     }
   },
   "artspoon": {
@@ -16501,6 +16585,30 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112766",
       "date": "D-14 접수중",
       "first_seen": "2026-12-08"
+    },
+    "112800": {
+      "title": "제 8회 상하사진전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112800",
+      "date": "D-112 접수중",
+      "first_seen": "2026-12-09"
+    },
+    "112785": {
+      "title": "봄날엔 Ai런 맛 어때 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112785",
+      "date": "D-22 접수중",
+      "first_seen": "2026-12-09"
+    },
+    "112784": {
+      "title": "2026년 전남광주통합특별시 아름다운 특별시 숲 사진 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112784",
+      "date": "D-4 마감임박",
+      "first_seen": "2026-12-09"
+    },
+    "112723": {
+      "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112723",
+      "date": "D-32 접수중",
+      "first_seen": "2026-12-09"
     }
   },
   "accf": {

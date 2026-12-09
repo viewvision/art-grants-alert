@@ -1,5 +1,45 @@
 [
   {
+    "site": "artmore",
+    "site_label": "아트모아",
+    "id": "96015",
+    "title": "[아트몽땅] 문화예술 사업운영 총괄 PM(팀장.실장) 채용 (서울 중랑구 양원역로 17-13 (망우동))",
+    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96015",
+    "date": "2026-12-09",
+    "image": null,
+    "first_seen": "2026-12-09"
+  },
+  {
+    "site": "wevity",
+    "site_label": "위비티",
+    "id": "112798",
+    "title": "[내셔널지오그래픽 어패럴] 신학기 백팩 고등학생 숏폼 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112798",
+    "date": "D-11 접수중",
+    "image": null,
+    "first_seen": "2026-12-09"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "112785",
+    "title": "봄날엔 Ai런 맛 어때 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112785",
+    "date": "D-22 접수중",
+    "image": null,
+    "first_seen": "2026-12-09"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "112723",
+    "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112723",
+    "date": "D-32 접수중",
+    "image": null,
+    "first_seen": "2026-12-09"
+  },
+  {
     "site": "artnuri",
     "site_label": "아트누리",
     "id": "PCFAC_NOTICE_20261208073004001",
@@ -2957,46 +2997,6 @@
     "url": "https://arko.or.kr/develop/board/view/594?bid=392&cid=717947&category=education",
     "date": "2026.09.15 ~ 2026.09.16",
     "image": "https://arko.or.kr/infra/cwsattach/image/47/717947_202610200942587610.gif",
-    "first_seen": "2026-10-20"
-  },
-  {
-    "site": "artmore",
-    "site_label": "아트모아",
-    "id": "95403",
-    "title": "[재단법인 중랑문화재단] (재)중랑문화재단 2026년 직원(전문계약직, 문화예술분야) 신규채용 공고 (서울 중랑구 망우로 353 (상봉동, 상봉 프레미어스 엠코))",
-    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95403",
-    "date": "2026-10-19",
-    "image": null,
-    "first_seen": "2026-10-20"
-  },
-  {
-    "site": "wevity",
-    "site_label": "위비티",
-    "id": "111768",
-    "title": "2026 대경권 캠퍼스 IR 챔피언십 (창업 공모전)SPECIAL",
-    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=111768",
-    "date": "D-25 접수중",
-    "image": null,
-    "first_seen": "2026-10-20"
-  },
-  {
-    "site": "wevity",
-    "site_label": "위비티",
-    "id": "111750",
-    "title": "션샤인 TIME TRAVEL 숏폼 영상 공모전SPECIAL",
-    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=111750",
-    "date": "D-24 접수중",
-    "image": null,
-    "first_seen": "2026-10-20"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111665",
-    "title": "2026 광양시 매돌이 AI 영상 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111665",
-    "date": "D-18 접수예정",
-    "image": null,
     "first_seen": "2026-10-20"
   }
 ]
