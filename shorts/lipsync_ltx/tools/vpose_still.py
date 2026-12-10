@@ -2,7 +2,7 @@
 # vpose_still.py in.mp4 out.mp4 base_frame first_frame
 # Replace frames >= first_frame with one cleaned, symmetric still of base_frame;
 # the O mouth follows each original frame's mouth size, plus a small bounce.
-import sys,subprocess,numpy as np,cv2
+import os,sys,subprocess,numpy as np,cv2
 from scipy import ndimage
 src,out,BF,FF=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4])
 W,H=1080,1920
@@ -54,7 +54,7 @@ for i in range(FF,len(fr)):
     hh=max(6,h0*r); ww=max(10,w0*min(1.15,max(0.7,np.sqrt(r))))
     cv2.ellipse(f,(int(cx*4),int(cy*4)),(int(ww/2*4),int(hh/2*4)),0,0,360,(22,17,12),-1,cv2.LINE_AA,shift=2)
     t=(i-FF)/24.0
-    s=1+0.035*np.exp(-t*3)*np.sin(t*2*np.pi*3)+0.008*np.sin(t*2*np.pi*1.2)
+    s=1 if os.environ.get("NOBOUNCE") else 1+0.035*np.exp(-t*3)*np.sin(t*2*np.pi*3)+0.008*np.sin(t*2*np.pi*1.2)
     M=np.float32([[s,0,feet[0]*(1-s)],[0,s,feet[1]*(1-s)]])
     f=cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_LINEAR,borderValue=(255,255,255))
     fr[i]=np.clip(f,0,255).astype(np.uint8)
