@@ -17,14 +17,23 @@ def key(f):
         sizes=ndimage.sum(skin,sl,range(1,sn+1)); objs=ndimage.find_objects(sl)
         cands=[(objs[k][0].start,k) for k in range(sn) if sizes[k]>3000]
         if cands: face=objs[min(cands)[1]]
+    shirt=np.zeros_like(cand)
     for k,s in enumerate(ndimage.find_objects(lab),1):
         comp=lab[s]==k; area=comp.sum()
         if k in border: bg[s]|=comp; continue
         if area<300: continue
         if face is not None:
             fy0,fy1=face[0].start,face[0].stop; fx0,fx1=face[1].start,face[1].stop
-            if fy1-40<=s[0].start<=fy1+120 and s[1].start>=fx0-60 and s[1].stop<=fx1+60: continue  # shirt
+            if fy1-40<=s[0].start<=fy1+120 and s[1].start>=fx0-60 and s[1].stop<=fx1+60:
+                shirt[s]|=comp; continue
         bg[s]|=comp
+    shirt=ndimage.binary_fill_holes(shirt)
+    f[shirt&(mn>110)]=255
+    if face is not None:
+        fm=np.zeros_like(cand); fm[face]=skin[face]
+        tone=np.median(f[fm],axis=0)
+        pale=(r>195)&(g>165)&(b>145)&~bg&~shirt&~ndimage.binary_dilation(bg,iterations=2)
+        f[pale]=tone
     # soft edge: pixels near bg get alpha from darkness, colour black
     near=ndimage.binary_dilation(bg,iterations=2)&~bg
     a=np.ones((H,W),np.float32); a[bg]=0
