@@ -4,13 +4,14 @@ import sys,subprocess,numpy as np,cv2
 from skimage.morphology import skeletonize
 src,dst,f0,f1=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4])
 W,H=1080,1920
+import os; XMIN=int(os.environ.get("XMIN",0)); XMAX=int(os.environ.get("XMAX",1080))
 raw=subprocess.run(['ffmpeg','-v','error','-i',src,'-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
 fr=np.frombuffer(raw,np.uint8).reshape(-1,H,W,3).copy()
 log=[]
 for i in range(f0,min(f1+1,len(fr))):
     f=fr[i]; d=f.max(2)<110
     sk=skeletonize(d); k=cv2.filter2D(sk.astype(np.uint8),-1,np.ones((3,3),np.float32))
-    ep=[tuple(p) for p in np.argwhere(sk&(k==2)) if 940<p[0]<1100]
+    ep=[tuple(p) for p in np.argwhere(sk&(k==2)) if 940<p[0]<1100 and XMIN<p[1]<XMAX]
     yel=cv2.dilate(((f[...,0]>180)&(f[...,2]<120)).astype(np.uint8),np.ones((9,9),np.uint8))>0
     used=set();
     for a in range(len(ep)):
