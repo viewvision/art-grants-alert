@@ -5585,6 +5585,60 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66537&source=경남문화예술진흥원&seNo=001",
       "date": "~ 2026-12-17",
       "first_seen": "2026-12-10"
+    },
+    "NSART_NOTICE_20261212082005001": {
+      "title": "2027년 광주시문화예술의전당 「공연장 상주단체 육성지원사업」광주시 관내 공연예술단체 모집 공모(정정)",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=NSART_NOTICE_20261212082005001&source=광주시문화재단&seNo=001",
+      "date": "~ 2026-12-23",
+      "first_seen": "2026-12-14"
+    },
+    "BPCF_NOTICE_20261211230010001": {
+      "title": "2027년도 상반기 부평문화사랑방 수시대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=BPCF_NOTICE_20261211230010001&source=인천시부평구문화재단&seNo=001",
+      "date": "~ 2027-06-30",
+      "first_seen": "2026-12-14"
+    },
+    "S66584": {
+      "title": "2027년 군위생활문화센터 1분기 정기 대관 신청",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66584&source=군위문화관광재단&seNo=001",
+      "date": "~ 2026-12-29",
+      "first_seen": "2026-12-14"
+    },
+    "YDPCF_BOARD_20261211062002001": {
+      "title": "2027년 영등포아트홀 수시대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=YDPCF_BOARD_20261211062002001&source=영등포문화재단&seNo=001",
+      "date": "~ 2027-12-31",
+      "first_seen": "2026-12-14"
+    },
+    "SFAC_NOTICE_20261211045409001": {
+      "title": "2027년 서울문화예술교육센터 서초 수시대관②(일반공간) 상반기 공모 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=SFAC_NOTICE_20261211045409001&source=서울문화재단&seNo=001",
+      "date": "~ 2026-12-23",
+      "first_seen": "2026-12-14"
+    },
+    "SFAC_NOTICE_20261211045409002": {
+      "title": "2027년 서울문화예술교육센터 서초 수시대관①(서울체임버홀) 공모 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=SFAC_NOTICE_20261211045409002&source=서울문화재단&seNo=001",
+      "date": "~ 2026-12-23",
+      "first_seen": "2026-12-14"
+    },
+    "S66582": {
+      "title": "2026년 관악 예술창작 지원사업 연계 강연 〈공연을 만드는 일〉",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66582&source=관악문화재단&seNo=001",
+      "date": "~ 2026-12-15",
+      "first_seen": "2026-12-14"
+    },
+    "S66580": {
+      "title": "2027년 화성시미디어센터 미디어아카데미 강사풀 모집공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66580&source=화성시문화재단&seNo=001",
+      "date": "~ 2027-01-04",
+      "first_seen": "2026-12-14"
+    },
+    "S66579": {
+      "title": "2027년 수성아트피아 예술아카데미  예술실기 강사 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66579&source=수성문화재단&seNo=001",
+      "date": "~ 2026-12-23",
+      "first_seen": "2026-12-14"
     }
   },
   "ncas": {
@@ -6049,6 +6103,24 @@
       "url": "https://www.jfac.kr/notification/notice/20679",
       "date": "2026.12.15 23:59 (D-07)",
       "first_seen": "2026-12-08"
+    },
+    "https://dgfca.or.kr/article/NOTICE/detail/19905?article_seq=&prt_seq=&flag=&pageIndex=1&searchOrderBy=&searchCondition=TA.SUBJECT&searchKeyword=": {
+      "title": "개인전시활동지원-경력",
+      "url": "https://dgfca.or.kr/article/NOTICE/detail/19905?article_seq=&prt_seq=&flag=&pageIndex=1&searchOrderBy=&searchCondition=TA.SUBJECT&searchKeyword=",
+      "date": "2027.01.04 17:59 (D-21)",
+      "first_seen": "2026-12-14"
+    },
+    "https://dcaf.or.kr/web/board.do?menuIdx=375&bbsIdx=19221": {
+      "title": "경력예술단체지원_공연예술",
+      "url": "https://dcaf.or.kr/web/board.do?menuIdx=375&bbsIdx=19221",
+      "date": "2026.12.31 17:59 (D-17)",
+      "first_seen": "2026-12-14"
+    },
+    "https://www.gjcf.or.kr/cf/Board/87439/detailView.do": {
+      "title": "2026~2027 광주문화자산콘텐츠화제작지원",
+      "url": "https://www.gjcf.or.kr/cf/Board/87439/detailView.do",
+      "date": "2027.01.22 17:59 (D-39)",
+      "first_seen": "2026-12-14"
     }
   },
   "nabi": {
@@ -12235,6 +12307,60 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96069",
       "date": "2026-12-11",
       "first_seen": "2026-12-12"
+    },
+    "96085": {
+      "title": "[재단법인 종로문화재단] 2026년 제2차 종로문화재단 고령친화직 제한경쟁 직원 공개모집 공고(환경미화) (서울 종로구 성균관로 91 (혜화동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96085",
+      "date": "2026-12-14",
+      "first_seen": "2026-12-14"
+    },
+    "96084": {
+      "title": "[재단법인 종로문화재단] 2026년 제9차 종로문화재단 직원 공개모집 공고(문화예술행정2) (서울 종로구 새문안로 41 (신문로2가))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96084",
+      "date": "2026-12-14",
+      "first_seen": "2026-12-14"
+    },
+    "96083": {
+      "title": "[재단법인 종로문화재단] 2026년 제9차 종로문화재단 직원 공개모집 공고(문화예술행정1) (서울 종로구 새문안로 41 (신문로2가))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96083",
+      "date": "2026-12-14",
+      "first_seen": "2026-12-14"
+    },
+    "96082": {
+      "title": "[(주)에이치알메이트] [두산아트센터]2027년도 하우스어셔 모집 (서울 종로구 종로33길 15 (연지동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96082",
+      "date": "2026-12-14",
+      "first_seen": "2026-12-14"
+    },
+    "96081": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 미술 작품 물류팀 채용 (서울 송파구 문정동 628)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96081",
+      "date": "2026-12-14",
+      "first_seen": "2026-12-14"
+    },
+    "96080": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 마케팅팀 신입 채용 (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96080",
+      "date": "2026-12-14",
+      "first_seen": "2026-12-14"
+    },
+    "96079": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 고객관리팀 신입 채용 (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96079",
+      "date": "2026-12-14",
+      "first_seen": "2026-12-14"
+    },
+    "96078": {
+      "title": "[재단법인 한화문화재단] 한화문화재단, 퐁피두센터 한화 아트상품 AMD (서울 영등포구 63로 50 (여의도동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96078",
+      "date": "2026-12-14",
+      "first_seen": "2026-12-14"
+    },
+    "96077": {
+      "title": "[한국문화예술위원회] 2027년 상반기 예술가의집 공간 운영 파트타이머 채용 공고 (서울 종로구 동숭길 3 (동숭동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96077",
+      "date": "2026-12-14",
+      "first_seen": "2026-12-14"
     }
   },
   "wevity": {
@@ -13101,6 +13227,18 @@
       "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112862",
       "date": "D-28 접수예정",
       "first_seen": "2026-12-13"
+    },
+    "112262": {
+      "title": "폰트 출시 기념 ㅂㅇㅅㅁ 디자인 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112262",
+      "date": "D-39 접수중",
+      "first_seen": "2026-12-14"
+    },
+    "112868": {
+      "title": "제7회 고양무빙이미지페스티벌 서포터즈 모집",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112868",
+      "date": "D-7 마감임박",
+      "first_seen": "2026-12-14"
     }
   },
   "artspoon": {
@@ -17035,6 +17173,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112816",
       "date": "D-78 접수중",
       "first_seen": "2026-12-12"
+    },
+    "112825": {
+      "title": "청소년 60초 영상 챌린지",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112825",
+      "date": "D-5 마감임박",
+      "first_seen": "2026-12-14"
     }
   },
   "accf": {
