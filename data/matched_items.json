@@ -1,5 +1,75 @@
 [
   {
+    "site": "arko_thearts",
+    "site_label": "아르코 통합플랫폼",
+    "id": "S66589",
+    "title": "2027년도 오산문화예술회관 1분기 연습실 대관공고",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66589",
+    "date": "2026.12.11 - 2026.12.17",
+    "image": null,
+    "first_seen": "2026-12-15"
+  },
+  {
+    "site": "artnuri",
+    "site_label": "아트누리",
+    "id": "SFAC_NOTICE_20261215050211001",
+    "title": "2027년 1월 서울문화예술교육센터 은평 댄스스튜디오 수시대관 신청 안내",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=SFAC_NOTICE_20261215050211001&source=서울문화재단&seNo=001",
+    "date": "~ 2026-12-20",
+    "image": null,
+    "first_seen": "2026-12-15"
+  },
+  {
+    "site": "artnuri",
+    "site_label": "아트누리",
+    "id": "SFAC_NOTICE_20261215050213001",
+    "title": "2027년 서울문화예술교육센터 은평 공간기반 협력사업(기획대관) 공고",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=SFAC_NOTICE_20261215050213001&source=서울문화재단&seNo=001",
+    "date": "~ 2027-01-07",
+    "image": null,
+    "first_seen": "2026-12-15"
+  },
+  {
+    "site": "artnuri",
+    "site_label": "아트누리",
+    "id": "S66613",
+    "title": "2027년 전주공연예술연습공간 제1차 정기대관 공모",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66613&source=전주문화재단&seNo=001",
+    "date": "~ 2026-12-20",
+    "image": null,
+    "first_seen": "2026-12-15"
+  },
+  {
+    "site": "artmore",
+    "site_label": "아트모아",
+    "id": "96094",
+    "title": "[재단법인 화성시문화재단] 2027년 제1회 (재)화성시문화관광재단 화성예술의전당 하우스부매니저 채용공고 (~12/28 16:00) (경기 화성시 동탄구 노작로 11-1 (여울동))",
+    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96094",
+    "date": "2026-12-15",
+    "image": null,
+    "first_seen": "2026-12-15"
+  },
+  {
+    "site": "bojo",
+    "site_label": "e나라도움(보조금통합포털)",
+    "id": "202641000000309100033A",
+    "title": "2026 문화기술 활용 콘텐츠개발·실증지원사업(고도화)",
+    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202641000000309100033A",
+    "date": "2026.12.15 ~ 2027.01.04",
+    "image": null,
+    "first_seen": "2026-12-15"
+  },
+  {
+    "site": "bojo",
+    "site_label": "e나라도움(보조금통합포털)",
+    "id": "202641000000309100030A",
+    "title": "2026 문화기술 활용 콘텐츠개발·실증지원사업(지정과제)",
+    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202641000000309100030A",
+    "date": "2026.12.15 ~ 2027.01.04",
+    "image": null,
+    "first_seen": "2026-12-15"
+  },
+  {
     "site": "artnuri",
     "site_label": "아트누리",
     "id": "SFAC_NOTICE_20261211045409001",
@@ -2928,75 +2998,5 @@
     "date": "D-21 접수중",
     "image": null,
     "first_seen": "2026-10-24"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111819",
-    "title": "2026 한국세라믹기술원 AI 영상 공모전 (세라믹이 사라진 세상)",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111819",
-    "date": "D-31 접수중",
-    "image": null,
-    "first_seen": "2026-10-24"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111793",
-    "title": "좋은병원들 제4회 좋은병원들 릴스왕 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111793",
-    "date": "D-8 마감임박",
-    "image": null,
-    "first_seen": "2026-10-24"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111792",
-    "title": "2026 구강보건 작품 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111792",
-    "date": "D-89 접수중",
-    "image": null,
-    "first_seen": "2026-10-24"
-  },
-  {
-    "site": "bojo",
-    "site_label": "e나라도움(보조금통합포털)",
-    "id": "202632000000022200097B",
-    "title": "2026년 야생동물에 의한 농작물 피해예방시설 설치비 지원사업(대천동)",
-    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202632000000022200097B",
-    "date": "2026.10.23 ~ 2026.11.06",
-    "image": null,
-    "first_seen": "2026-10-24"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111891",
-    "title": "DNSFF 다낭국제스마트폰영화제",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111891",
-    "date": "D-15 접수중",
-    "image": null,
-    "first_seen": "2026-10-24"
-  },
-  {
-    "site": "artskorealab",
-    "site_label": "아트코리아랩",
-    "id": "2610220002",
-    "title": "문화예술진흥법 개정을 위한 정책 토론회",
-    "url": "https://www.artskorealab.kr/bbs/view.do?key=2303300002&pstSn=2610220002",
-    "date": "2026-10-22",
-    "image": null,
-    "first_seen": "2026-10-23"
-  },
-  {
-    "site": "artskorealab",
-    "site_label": "아트코리아랩",
-    "id": "2610220001",
-    "title": "2026 아트코리아랩 오픈 프롬프트 커뮤니티 포스트모템 11월 참여자 모집(~11.1.(일)까지)",
-    "url": "https://www.artskorealab.kr/bbs/view.do?key=2303300002&pstSn=2610220001",
-    "date": "2026-10-22",
-    "image": null,
-    "first_seen": "2026-10-23"
   }
 ]

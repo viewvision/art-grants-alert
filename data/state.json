@@ -3589,6 +3589,66 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66561",
       "date": "2026.12.09 - 2026.12.15",
       "first_seen": "2026-12-11"
+    },
+    "NSART_NOTICE_20261212082005001": {
+      "title": "2027년 광주시문화예술의전당 「공연장 상주단체 육성지원사업」광주시 관내 공연예술단체 모집 공모(정정)",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=NSART_NOTICE_20261212082005001",
+      "date": "2026.12.08 - 2026.12.23",
+      "first_seen": "2026-12-15"
+    },
+    "S66593": {
+      "title": "2027년 상반기 함장생활문화센터 정기대관 신청 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66593",
+      "date": "2026.12.11 - 2026.12.21",
+      "first_seen": "2026-12-15"
+    },
+    "S66589": {
+      "title": "2027년도 오산문화예술회관 1분기 연습실 대관공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66589",
+      "date": "2026.12.11 - 2026.12.17",
+      "first_seen": "2026-12-15"
+    },
+    "UCTF_NOTICE_20261212032003001": {
+      "title": "2027년 울산예술지원 사업설명회 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=UCTF_NOTICE_20261212032003001",
+      "date": "2026.12.11 - 2026.12.18",
+      "first_seen": "2026-12-15"
+    },
+    "BPCF_NOTICE_20261211230010001": {
+      "title": "2027년도 상반기 부평문화사랑방 수시대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=BPCF_NOTICE_20261211230010001",
+      "date": "2026.12.10 - 2027.06.30",
+      "first_seen": "2026-12-15"
+    },
+    "S66584": {
+      "title": "2027년 군위생활문화센터 1분기 정기 대관 신청",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66584",
+      "date": "2026.12.10 - 2026.12.29",
+      "first_seen": "2026-12-15"
+    },
+    "YDPCF_BOARD_20261211062002001": {
+      "title": "2027년 영등포아트홀 수시대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=YDPCF_BOARD_20261211062002001",
+      "date": "2026.12.10 - 2027.12.31",
+      "first_seen": "2026-12-15"
+    },
+    "SFAC_NOTICE_20261211045409001": {
+      "title": "2027년 서울문화예술교육센터 서초 수시대관②(일반공간) 상반기 공모 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261211045409001",
+      "date": "2026.12.10 - 2026.12.23",
+      "first_seen": "2026-12-15"
+    },
+    "SFAC_NOTICE_20261211045409002": {
+      "title": "2027년 서울문화예술교육센터 서초 수시대관①(서울체임버홀) 공모 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261211045409002",
+      "date": "2026.12.10 - 2026.12.23",
+      "first_seen": "2026-12-15"
+    },
+    "S66580": {
+      "title": "2027년 화성시미디어센터 미디어아카데미 강사풀 모집공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66580",
+      "date": "2026.12.14 - 2027.01.04",
+      "first_seen": "2026-12-15"
     }
   },
   "arko_education": {
@@ -5639,6 +5699,78 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66579&source=수성문화재단&seNo=001",
       "date": "~ 2026-12-23",
       "first_seen": "2026-12-14"
+    },
+    "2612150001": {
+      "title": "2027년 [FOCUS in LIVE:서울] 아티스트 공개 모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=2612150001&source=(주)나우판코리아&seNo=002",
+      "date": "~ 2027-01-03",
+      "first_seen": "2026-12-15"
+    },
+    "SFAC_NOTICE_20261215050211001": {
+      "title": "2027년 1월 서울문화예술교육센터 은평 댄스스튜디오 수시대관 신청 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=SFAC_NOTICE_20261215050211001&source=서울문화재단&seNo=001",
+      "date": "~ 2026-12-20",
+      "first_seen": "2026-12-15"
+    },
+    "SFAC_NOTICE_20261215050213001": {
+      "title": "2027년 서울문화예술교육센터 은평 공간기반 협력사업(기획대관) 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=SFAC_NOTICE_20261215050213001&source=서울문화재단&seNo=001",
+      "date": "~ 2027-01-07",
+      "first_seen": "2026-12-15"
+    },
+    "S66617": {
+      "title": "2027년 전남문화재단 문화예술지원사업 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66617&source=전라남도문화재단&seNo=001",
+      "date": "~ 2027-01-22",
+      "first_seen": "2026-12-15"
+    },
+    "S66616": {
+      "title": "2027년도 광주문화재단 문화예술지원사업 공모 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66616&source=광주문화재단&seNo=001",
+      "date": "~ 2027-01-22",
+      "first_seen": "2026-12-15"
+    },
+    "S66613": {
+      "title": "2027년 전주공연예술연습공간 제1차 정기대관 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66613&source=전주문화재단&seNo=001",
+      "date": "~ 2026-12-20",
+      "first_seen": "2026-12-15"
+    },
+    "S66612": {
+      "title": "2027년도 상반기 잔여일정 수시대관 공고 서해구문화회관·청라블루노바홀",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66612&source=인천서구문화재단&seNo=001",
+      "date": "~ 2026-12-20",
+      "first_seen": "2026-12-15"
+    },
+    "S66607": {
+      "title": "2027년도 대구문화예술지원사업 공모 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66607&source=대구문화예술진흥원&seNo=001",
+      "date": "~ 2027-01-04",
+      "first_seen": "2026-12-15"
+    },
+    "S66606": {
+      "title": "2027년 대구핫페스티벌 시민기획단 <핫메이커스> 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66606&source=대구문화예술진흥원&seNo=001",
+      "date": "~ 2027-01-08",
+      "first_seen": "2026-12-15"
+    },
+    "S66593": {
+      "title": "2027년 상반기 함장생활문화센터 정기대관 신청 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66593&source=수성문화재단&seNo=001",
+      "date": "~ 2026-12-21",
+      "first_seen": "2026-12-15"
+    },
+    "S66589": {
+      "title": "2027년도 오산문화예술회관 1분기 연습실 대관공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66589&source=오산문화재단&seNo=001",
+      "date": "~ 2026-12-17",
+      "first_seen": "2026-12-15"
+    },
+    "UCTF_NOTICE_20261212032003001": {
+      "title": "2027년 울산예술지원 사업설명회 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=UCTF_NOTICE_20261212032003001&source=울산문화관광재단&seNo=001",
+      "date": "~ 2026-12-18",
+      "first_seen": "2026-12-15"
     }
   },
   "ncas": {
@@ -6261,6 +6393,12 @@
       "url": "https://www.nabi.or.kr/page/board_view.php?brd_idx=1456&brd_id=academy",
       "date": "2026.12.02 ~ 2026.12.10",
       "first_seen": "2026-11-26"
+    },
+    "1458": {
+      "title": "2026 방학중 방과후 프로그램 「닥터 퓨처 스튜디오」 키네틱아트 강사 연수",
+      "url": "https://www.nabi.or.kr/page/board_view.php?brd_idx=1458&brd_id=academy",
+      "date": "2026.12.15 ~ 2026.12.23",
+      "first_seen": "2026-12-15"
     }
   },
   "metaverse_campus": {
@@ -12361,6 +12499,66 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96077",
       "date": "2026-12-14",
       "first_seen": "2026-12-14"
+    },
+    "96096": {
+      "title": "[국제갤러리] 국제갤러리 부산지점 직원 모집 공고 (부산 수영구 구락로123번길 20 (망미동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96096",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
+    },
+    "96095": {
+      "title": "[서울아트쇼] 2026 서울아트쇼 스태프를 모집합니다 ( ~ 12월 18일까지) (서울 강남구 영동대로 513 (삼성동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96095",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
+    },
+    "96094": {
+      "title": "[재단법인 화성시문화재단] 2027년 제1회 (재)화성시문화관광재단 화성예술의전당 하우스부매니저 채용공고 (~12/28 16:00) (경기 화성시 동탄구 노작로 11-1 (여울동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96094",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
+    },
+    "96093": {
+      "title": "[(사)대구국제뮤지컬페스티벌] 2026년도 (사)대구국제뮤지컬페스티벌 직원 채용 공고 (대구 북구 호암로 51 (침산동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96093",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
+    },
+    "96092": {
+      "title": "[마스트미디어] ㈜마스트미디어 클래식사업본부 홍보마케팅 채용 (경력무관) (서울 강남구 삼성로 757 (청담동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96092",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
+    },
+    "96091": {
+      "title": "[마스트미디어] ㈜마스트미디어 클래식사업본부 매니지먼트 경력직 채용 (서울 강남구 삼성로 757 (청담동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96091",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
+    },
+    "96090": {
+      "title": "[여성시각장애인주간보호센터] [모집] 여성시각장애인주간보호센터 노래교실 강사 채용 공고 (서울 중구 소공로4길 15 (회현동2가))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96090",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
+    },
+    "96098": {
+      "title": "[사단법인 대구국제뮤지컬페스티벌] 2026년도 (사)대구국제뮤지컬페스티벌 직원 채용... (대구광역시 북구 호암로 51)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96098",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
+    },
+    "96097": {
+      "title": "[(주)이티에스아이앤씨] 창의력 넘치는 이벤트 기획 전문가를 모집합니다. (서울특별시 송파구 충민로 66)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96097",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
+    },
+    "96099": {
+      "title": "[(사)대한노인회천안시지회] 천안시 복지예술단 비상임단원 모집 공고(보컬,건반... (충청남도 천안시 동남구 공설시장2길 5)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96099",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
     }
   },
   "wevity": {
@@ -13239,6 +13437,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112868",
       "date": "D-7 마감임박",
       "first_seen": "2026-12-14"
+    },
+    "112932": {
+      "title": "모찌가드 제1회 전국 딴짓 변명대회",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112932",
+      "date": "D-26 접수중",
+      "first_seen": "2026-12-15"
     }
   },
   "artspoon": {
@@ -15157,6 +15361,36 @@
       "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202641000002350700001B",
       "date": "2026.12.11 ~ 2026.12.14",
       "first_seen": "2026-12-11"
+    },
+    "202633000000016500001A": {
+      "title": "2027년 문예회관 특성화 지원 사업",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202633000000016500001A",
+      "date": "2026.12.18 ~ 2027.01.13",
+      "first_seen": "2026-12-15"
+    },
+    "202641000000309100033A": {
+      "title": "2026 문화기술 활용 콘텐츠개발·실증지원사업(고도화)",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202641000000309100033A",
+      "date": "2026.12.15 ~ 2027.01.04",
+      "first_seen": "2026-12-15"
+    },
+    "202641000000309100030A": {
+      "title": "2026 문화기술 활용 콘텐츠개발·실증지원사업(지정과제)",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202641000000309100030A",
+      "date": "2026.12.15 ~ 2027.01.04",
+      "first_seen": "2026-12-15"
+    },
+    "202621000000127400030A": {
+      "title": "2026 실감형 인터랙티브 게임 제작지원 및 실증",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202621000000127400030A",
+      "date": "2026.12.15 ~ 2026.12.30",
+      "first_seen": "2026-12-15"
+    },
+    "202600008001052700002A": {
+      "title": "국제분쟁해결 지원기관 국내 인프라 확충",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202600008001052700002A",
+      "date": "2026.12.15 ~ 2026.12.18",
+      "first_seen": "2026-12-15"
     }
   },
   "gokams": {
@@ -15687,6 +15921,18 @@
       "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4614&page=1&txtKeyword=&ddlKeyfield=T",
       "date": "2026-12-09",
       "first_seen": "2026-12-10"
+    },
+    "4621": {
+      "title": "2027 지역전시 유통지원 <유형1 전시콘텐츠-공간매칭 지원> 전시공간 공모",
+      "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4621&page=1&txtKeyword=&ddlKeyfield=T",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
+    },
+    "4620": {
+      "title": "2027 지역전시 유통지원 <유형1 전시콘텐츠-공간매칭 지원> 전시콘텐츠 모집",
+      "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4620&page=1&txtKeyword=&ddlKeyfield=T",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-15"
     }
   },
   "metaverse_campus_lecture": {
