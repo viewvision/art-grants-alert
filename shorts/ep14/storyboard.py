@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+# Ep14 storyboard frames (messenger mockups) + sheet pages
+import sys, os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+FD, SRC, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+os.makedirs(OUT, exist_ok=True)
+W,H=1080,1920; BG=(166,186,206); YEL=(255,214,10); INK=(25,25,25); GREY=(70,80,95)
+def F(w,s): return ImageFont.truetype(f"{FD}/Pretendard-{w}.otf",s)
+def P(n): return os.path.join(SRC,n)
+def circ(im,size):
+    im=im.convert('RGBA').resize((size,size),Image.LANCZOS)
+    m=Image.new('L',(size*4,size*4),0); ImageDraw.Draw(m).ellipse((0,0,size*4-1,size*4-1),fill=255)
+    im.putalpha(m.resize((size,size),Image.LANCZOS)); return im
+AV_CLIENT=Image.open(P('avatar_client.png')).convert('RGBA')
+AV_EXT=None
+if os.path.exists(P('exterior.png')):
+    e=Image.open(P('exterior.png')).convert('RGB'); s=min(e.size); AV_EXT=circ(e.crop(((e.width-s)//2,(e.height-s)//2,(e.width+s)//2,(e.height+s)//2)),96)
+
+def wrap(d,text,font,maxw):
+    out=[]
+    for para in text.split('\n'):
+        cur=''
+        for ch in para:
+            if d.textlength(cur+ch,font=font)>maxw and cur: out.append(cur); cur=ch
+            else: cur+=ch
+        out.append(cur)
+    return out
+
+def char_card(name, maxw=420, label=None):
+    """crop character on white to a card"""
+    im=Image.open(P(name)).convert('RGB')
+    g=im.convert('L').point(lambda v:255 if v<235 else 0); bb=g.getbbox() or (0,0,im.width,im.height)
+    pad=60; bb=(max(0,bb[0]-pad),max(0,bb[1]-pad),min(im.width,bb[2]+pad),min(im.height,bb[3]+pad))
+    im=im.crop(bb); s=min(maxw/im.width, 560/im.height); im=im.resize((int(im.width*s),int(im.height*s)),Image.LANCZOS)
+    card=Image.new('RGB',(im.width,im.height),'white'); card.paste(im,(0,0))
+    if label:
+        d=ImageDraw.Draw(card); d.rectangle((0,0,card.width-1,card.height-1),outline=(230,60,60),width=6)
+        d.rounded_rectangle((10,10,10+d.textlength(label,font=F('Bold',26))+24,52),10,fill=(230,60,60))
+        d.text((22,16),label,font=F('Bold',26),fill='white')
+    return card
+
+def chat(title, msgs, clock='7:51', input_text=None, title_hl=False, profile='client', dim=False):
+    img=Image.new('RGB',(W,H),BG); d=ImageDraw.Draw(img)
+    fb=F('Medium',42); fn=F('Medium',32); ft=F('Regular',28)
+    # layout pass: compute blocks then keep last ones that fit
+    blocks=[]
+    last=None
+    for m in msgs:
+        k=m[0]
+        if k in ('date','sys'):
+            blocks.append(('pill',m[1],100)); last=None
+        elif k=='typing':
+            blocks.append(('typing',m[1],110)); last=None
+        elif k=='file':
+            blocks.append(('file',m,150)); last=m[2]
+        elif k=='img':
+            card=m[1]; blocks.append(('img',m,card.height+(60 if m[2]=='L' and last!='L' else 0)+30)); last=m[2]
+        else:
+            lines=wrap(d,m[1],fb,560); bh=len(lines)*56+44
+            head=50 if (k=='L' and last!='L') else 0
+            blocks.append(('msg',(m,lines,bh,head),bh+26+head)); last=k
+    top=310; bottom=1770; total=sum(b[2] for b in blocks)
+    while total>bottom-top and blocks: total-=blocks[0][2]; blocks.pop(0)
+    y=top
+    for kind,data,h in blocks:
+        if kind=='pill':
+            tw=d.textlength(data,font=fn)+60
+            d.rounded_rectangle((540-tw/2,y,540+tw/2,y+60),30,fill=(140,160,182)); d.text((540,y+30),data,font=fn,fill='white',anchor='mm')
+        elif kind=='typing':
+            side=data; x0=150 if side=='L' else W-40-160
+            if side=='L': img.paste(AV_CLIENT.resize((96,96)),(30,y),AV_CLIENT.resize((96,96)))
+            d.rounded_rectangle((x0,y,x0+160,y+84),40,fill='white' if side=='L' else YEL)
+            for i in range(3): d.ellipse((x0+40+i*30,y+34,x0+56+i*30,y+50),fill=(120,128,140))
+        elif kind=='file':
+            m=data; side=m[2]; name=m[1]
+            x0=150 if side=='L' else W-40-580
+            d.rounded_rectangle((x0,y,x0+580,y+120),36,fill='white' if side=='L' else YEL)
+            ext=name.split('.')[-1].upper()
+            col={'ZIP':(70,80,95),'PPT':(210,90,50),'PDF':(200,50,50),'JPG':(60,140,90)}.get(ext,(70,80,95))
+            d.rounded_rectangle((x0+24,y+22,x0+100,y+98),18,fill=col); d.text((x0+62,y+60),ext,font=F('Bold',24),fill='white',anchor='mm')
+            d.text((x0+122,y+30),name,font=F('SemiBold',36),fill=INK); d.text((x0+122,y+78),'파일 · 저장',font=F('Regular',26),fill=GREY)
+        elif kind=='img':
+            m=data; card=m[1]; side=m[2]; yy=y
+            if side=='L':
+                if h>card.height+30: img.paste(AV_CLIENT.resize((96,96)),(30,y),AV_CLIENT.resize((96,96))); yy=y+50
+                x0=150
+            else: x0=W-40-card.width
+            mask=Image.new('L',card.size,0); ImageDraw.Draw(mask).rounded_rectangle((0,0,card.width-1,card.height-1),30,fill=255)
+            img.paste(card,(x0,yy),mask)
+        else:
+            m,lines,bh,head=data; k=m[0]; t=m[2] if len(m)>2 else ''
+            bw=max(d.textlength(l,font=fb) for l in lines)+60
+            if k=='L':
+                if head:
+                    av=AV_EXT if (profile=='ext' and AV_EXT is not None) else AV_CLIENT.resize((96,96))
+                    img.paste(av,(30,y),av); d.text((150,y),title if len(m)<4 else m[3],font=fn,fill=INK); y+=50
+                x0=150; d.rounded_rectangle((x0,y,x0+bw,y+bh),40,fill='white')
+                for i,l in enumerate(lines): d.text((x0+30,y+22+i*56),l,font=fb,fill=INK)
+                if t: d.text((x0+bw+14,y+bh-6),t,font=ft,fill=GREY,anchor='ls')
+                y-=head
+            else:
+                x1=W-40; x0=x1-bw; d.rounded_rectangle((x0,y,x1,y+bh),40,fill=YEL)
+                for i,l in enumerate(lines): d.text((x0+30,y+22+i*56),l,font=fb,fill=INK)
+                if t: d.text((x0-14,y+bh-6),t,font=ft,fill=GREY,anchor='rs')
+        y+=h
+    # header
+    d.rectangle((0,0,W,290),fill=BG)
+    d.text((110,52),clock,font=F('SemiBold',44),fill=INK)
+    for i,hh in enumerate([14,22,30,38]): d.rounded_rectangle((800+i*16,92-hh,810+i*16,92),3,fill=INK)
+    d.rounded_rectangle((900,62,980,94),12,fill=INK)
+    d.ellipse((40,150,150,260),fill=(226,234,242),outline=(200,210,222),width=2)
+    d.line([(108,178),(80,205),(108,232)],fill=INK,width=7,joint='curve')
+    tf=F('Bold',50)
+    if title_hl:
+        tw=d.textlength(title,font=tf); d.rounded_rectangle((540-tw/2-24,168,540+tw/2+24,244),20,fill=YEL)
+    d.text((540,205),title,font=tf,fill=INK,anchor='mm')
+    d.rounded_rectangle((830,150,1040,260),55,fill=(226,234,242),outline=(200,210,222),width=2)
+    d.ellipse((868,183,904,219),outline=INK,width=6); d.line([(900,215),(915,230)],fill=INK,width=6)
+    for yy in (186,205,224): d.line([(960,yy),(1002,yy)],fill=INK,width=6)
+    # input
+    d.rectangle((0,1775,W,H),fill=BG)
+    d.rounded_rectangle((50,1800,1030,1890),45,fill=(236,241,246),outline=(205,214,224),width=2)
+    d.ellipse((66,1812,138,1878),fill='white'); d.text((102,1845),'+',font=F('Medium',56),fill=INK,anchor='mm')
+    if input_text: d.text((170,1845),input_text,font=F('Medium',42),fill=INK,anchor='lm')
+    else: d.text((170,1845),'메시지 입력',font=F('Regular',40),fill=(150,158,168),anchor='lm')
+    if dim: img=ImageEnhance.Brightness(img).enhance(0.45)
+    return img
+
+def videocall(big, small, sub, think=None, share=None, big_label='', small_label=''):
+    img=Image.new('RGB',(W,H),(38,42,50)); d=ImageDraw.Draw(img)
+    def person(name):
+        im=Image.open(P(name)).convert('RGB')
+        g=im.convert('L').point(lambda v:255 if v<235 else 0); bb=g.getbbox()
+        bh=bb[3]-bb[1]; im=im.crop((max(0,bb[0]-80),max(0,bb[1]-60),min(im.width,bb[2]+80),bb[1]+int(bh*0.62)))
+        return im
+    bg=Image.new('RGB',(W,H),(255,255,255))
+    b=person(big); s=min(1000/b.width,1150/b.height); b=b.resize((int(b.width*s),int(b.height*s)),Image.LANCZOS)
+    bg.paste(b,((W-b.width)//2,1640-b.height)); img.paste(bg,(0,0))
+    d=ImageDraw.Draw(img)
+    # top info
+    d.rectangle((0,0,W,260),fill=(38,42,50))
+    d.text((540,120),'롱탕임 노씨',font=F('Bold',50),fill='white',anchor='mm')
+    d.text((540,185),'영상통화 00:12',font=F('Regular',34),fill=(200,206,214),anchor='mm')
+    # pip
+    sm=person(small); pip=Image.new('RGB',(300,420),(255,255,255)); s=min(280/sm.width,380/sm.height); sm=sm.resize((int(sm.width*s),int(sm.height*s)),Image.LANCZOS)
+    pip.paste(sm,((300-sm.width)//2,420-sm.height)); mask=Image.new('L',(300,420),0); ImageDraw.Draw(mask).rounded_rectangle((0,0,299,419),30,fill=255)
+    img.paste(pip,(740,290),mask); d.rounded_rectangle((740,290,1039,709),30,outline='white',width=4)
+    if big_label: d.rounded_rectangle((40,290,40+d.textlength(big_label,font=F('SemiBold',30))+40,340),20,fill=(0,0,0)); d.text((60,296),big_label,font=F('SemiBold',30),fill='white')
+    if share:
+        d.rounded_rectangle((60,760,640,900),30,fill='white'); d.rounded_rectangle((84,786,164,874),16,fill=(200,50,50)); d.text((124,830),'PDF',font=F('Bold',26),fill='white',anchor='mm')
+        d.text((190,800),share,font=F('SemiBold',38),fill=INK); d.text((190,848),'화면 공유 중',font=F('Regular',28),fill=GREY)
+    if think:
+        lines=wrap(d,think,F('Medium',38),720); hh=len(lines)*52+50
+        d.ellipse((90,720,1000,720+hh+80),fill='white',outline=INK,width=4)
+        for i,l in enumerate(lines): d.text((545,760+i*52+ (80-0)//2 -10),l,font=F('Medium',38),fill=INK,anchor='mt')
+    # subtitle bubble
+    if sub:
+        lines=wrap(d,sub,F('SemiBold',44),860); hh=len(lines)*60+50
+        d.rounded_rectangle((60,1560-hh,1020,1560),36,fill=(0,0,0,)) 
+        for i,l in enumerate(lines): d.text((540,1560-hh+25+i*60),l,font=F('SemiBold',44),fill='white',anchor='mt')
+    # controls
+    d.rectangle((0,1640,W,H),fill=(38,42,50))
+    for i,(c,lab) in enumerate([((70,76,88),'마이크'),((70,76,88),'카메라'),((230,60,60),'종료')]):
+        cx=240+i*300; d.ellipse((cx-70,1690,cx+70,1830),fill=c); d.text((cx,1760),lab,font=F('SemiBold',30),fill='white',anchor='mm')
+    return img
+
+def recall():
+    m=Image.open(P('money.png')).convert('RGB').resize((W,H))
+    m=ImageEnhance.Color(m).enhance(0.35); m=ImageEnhance.Brightness(m).enhance(0.9)
+    sep=Image.new('RGB',(W,H),(112,84,50)); m=Image.blend(m,sep,0.25)
+    d=ImageDraw.Draw(m)
+    for t in range(0,40,4): d.rectangle((t,t,W-1-t,H-1-t),outline=(255,255,255))
+    d.rounded_rectangle((300,120,780,220),30,fill=(0,0,0)); d.text((540,170),'Ep09 회상',font=F('Bold',52),fill='white',anchor='mm')
+    d.rounded_rectangle((90,1560,990,1720),30,fill='white'); d.text((540,1640),'(조금만 고치면 임대료가 쭉쭉~ 나올 줄 알았던 그때..)',font=F('Medium',36),fill=INK,anchor='mm')
+    return m
+
+def ending(base):
+    img=ImageEnhance.Brightness(base).enhance(0.35).filter(ImageFilter.GaussianBlur(6)); d=ImageDraw.Draw(img)
+    d.text((540,880),'사업의 시작부터,',font=F('Bold',84),fill='white',anchor='mm')
+    d.text((540,1000),'건물의 가치까지.',font=F('Bold',84),fill='white',anchor='mm')
+    d.text((540,1140),'건축사와 함께.',font=F('Black',96),fill=YEL,anchor='mm')
+    return img
+
+def stamp(img,text):
+    d=ImageDraw.Draw(img); f=F('Bold',60); tw=d.textlength(text,font=f)
+    d.rounded_rectangle((540-tw/2-40,860,540+tw/2+40,980),40,fill=(0,0,0)); d.text((540,920),text,font=f,fill='white',anchor='mm')
+    return img
+
+# --- cards
+def CC(n,label=None): return char_card(n,label=label)
+NEW=lambda n,lab: CC(n, None) if os.path.exists(P(n)) and not n.startswith('PH_') else None
+def pick(n,fallback,label):
+    return CC(n) if os.path.exists(P(n)) else CC(fallback,label='임시: '+label)
+J_SCRATCH=pick('zz_arch_scratch.png','arch_headhold.png','머리긁기 짤')
+J_AHA=pick('zz_arch_aha.png','arch_palm.png','아하 짤')
+J_SHY=CC('client_shy.png')
+J_FIST=CC('arch_fist.png')
+J_SWEAT=pick('zz_arch_sweat.png','arch_neutral.png','땀 짤')
+J_THUMB=pick('zz_client_thumbs.png','client_gesture.png','엄지척 짤')
+J_RUN=pick('zz_client_run.png','client_gesture.png','달리기 짤')
+EXT=None
+if os.path.exists(P('exterior.png')):
+    e=Image.open(P('exterior.png')).convert('RGB'); s=480/e.width; EXT=e.resize((480,int(e.height*s)))
+else:
+    EXT=Image.new('RGB',(480,600),(200,200,200)); dd=ImageDraw.Draw(EXT); dd.text((240,300),'외관간판설치.jpg\n(이미지 예정)',font=F('Bold',34),fill=INK,anchor='mm',align='center')
+
+N1='건물 안사신 분'; N2='곧 땅 사실분'
+frames=[]
+def add(img,scene,desc): frames.append((img,scene,desc))
+s01=[('date','2026년 12월 16일 수요일'),('L','안녕.. 하세요? 건축사님','오후 7:49'),('L','그때 건물 사는거 포기한..ㅎㅎ','오후 7:49')]
+add(chat(N1,s01,'7:49'),'s01-1','건축사 폰에 메시지 도착. 대화방 이름 "건물 안사신 분" (상대 메시지 입력 중 "…" 후 말풍선 팝)')
+add(chat(N1,s01,'7:50',title_hl=True),'s01-2','대화방 이름 "건물 안사신 분" 줌인 강조 (웃음 포인트)')
+s01b=s01+[('R','누구?','오후 7:50'),('img',J_SCRATCH,'R')]
+add(chat(N1,s01b,'7:50'),'s01-3','건축사 "누구?" + 머리 긁는 짤')
+s01c=s01b+[('R','아 ㅎㅎ 그때 그..','오후 7:51'),('img',J_AHA,'R')]
+add(chat(N1,s01c,'7:51'),'s01-4','"아 ㅎㅎ 그때 그.." + 아하! 짤 → 회상으로 전환')
+add(recall(),'회상','Ep09 돈 날리는 장면 회상 (세피아톤, 1.5초)')
+s02=[('L','제가 이번에는 신축을 ㅎㅎ\n임대도 잘되고 건물도 멋졌으면 좋겠어요!!\n아직 땅도 안샀눈~~데 너무 빨리 연락했나요?','오후 7:52'),('img',J_SHY,'L')]
+add(chat(N1,[('typing','L')],'7:52'),'s02-1','상대 입력 중 "…" 표시')
+add(chat(N1,s02,'7:52'),'s02-2','건물주 신축 의뢰 + 수줍음 짤 (Ep09 영상 재사용)')
+s02b=s02+[('R','놉!\n오히려 GOOD. 땅을 한번 볼까요?\n사업계획부터 같이 GOGO','오후 7:53'),('img',J_FIST,'R')]
+add(chat(N1,s02b,'7:53'),'s02-3','건축사 "오히려 GOOD" + 주먹 불끈 짤 (Ep09 영상 재사용)')
+s02c=[('L','호호 역시 건축사님과는 말이 통할거라고 생각했어요. 후보지는 두군데에요.','오후 7:55'),('file','땅1.zip','L'),('file','땅2.zip','L'),('R','음. 딱봐도 땅1이 느좋.\n둘다 살펴보고 톡 드릴께요.','오후 7:58')]
+add(chat(N1,s02c,'7:58'),'s02-4','후보지 땅1.zip, 땅2.zip 업로드 → "딱봐도 땅1이 느좋"')
+add(stamp(chat(N1,s02c,'7:58',dim=True),'며칠 후'),'s03-1','"며칠 후" 전환')
+add(chat(N2,[('date','2026년 12월 20일 일요일')],'10:12',title_hl=True),'s03-2','대화방 이름이 지워지고 "곧 땅 사실분"으로 타이핑 (웃음 포인트)')
+s04=[('date','2026년 12월 20일 일요일'),('R','똑똑','오전 10:12'),('file','사업성검토.ppt','R'),('L','똑똑??;;;\n건축사님 연식이 ㅋㅋㅋ','오전 10:13',N2),('img',J_SWEAT,'R')]
+add(chat(N2,s04,'10:13'),'s04-1','"똑똑" + 사업성검토.ppt → "연식이 ㅋㅋㅋ" + 건축사 땀 짤')
+s04b=[('R','역시 땅1 여기가 낫겠어요.\n아파트랑 학교가 가깝고 블라블라… 의원과 학원 중심으로 계획해보죠.\n근방의 부동산하는 지인과도 시장성검토 해볼께요.','오전 10:15'),('L','꺄악~ 건축사님\n건축사님은 전에나 지금이나 참 믿음이가네요 호호','오전 10:16',N2),('img',J_THUMB,'L')]
+add(chat(N2,s04b,'10:16'),'s04-2','땅1 계획 설명 → "꺄악~" + 건물주 엄지척 짤')
+EXPB='expert.png' if os.path.exists(P('expert.png')) else 'client_gesture.png'
+add(videocall(EXPB,'arch_neutral.png','오~ 안녕하십니까^^',big_label='롱탕임 노씨'),'s05-1','며칠 후, 임대전문가와 영상통화. 전문가 손 흔들며 인사 (움직이는 캐릭터)')
+add(videocall('zz_arch_aha.png',EXPB,'지금 의원하고 학원으로 계획 중이에요.\n요즘 어느정도 면적이 수요가 있나요?',share='땅1 계획안.pdf',big_label='건축사'),'s05-2','건축사가 땅1 계획안.pdf 화면 공유하며 설명')
+add(videocall(EXPB,'arch_neutral.png','학원은 좀 더 넓게 원해요.\n임대료는 최근 계약 사례로 보면 블라블라',big_label='롱탕임 노씨'),'s05-3','전문가가 손으로 넓게 그리며 설명')
+add(videocall(EXPB,'arch_neutral.png','',think='학원면적과 의원 면적을 좀 조정하면 되겠고, 임대수요를 늘리려면 주변건물보다 차별성을…',big_label='롱탕임 노씨'),'s05-4','전문가가 말하는 중 건축사의 생각 말풍선')
+add(chat(N2,[('date','2026년 12월 27일 일요일')],'9:02',input_text='똑.'),'s06-1','며칠 후. 건축사가 "똑." 썼다가 지움 (입력창 타이핑 연출)')
+s06=[('date','2026년 12월 27일 일요일'),('R','하이염.','오전 9:03'),('file','사업성검토2차.pdf','R'),('file','기본계획.pdf','R'),('R','의원·학원 면적은 이렇궁저렇궁.\n공사비랑 대출, 공실까지 넣었어요.','오전 9:03'),('L','안녕하세요 건축사님~\n건축사님 연락만 기다리고 있었잖아요.','오전 9:05',N2)]
+add(chat(N2,s06,'9:05'),'s06-2','"하이염." + 사업성검토2차.pdf, 기본계획.pdf + 설명')
+s06b=[('L','안녕하세요 건축사님~\n건축사님 연락만 기다리고 있었잖아요.','오전 9:05',N2),('img',EXT,'R'),('R','외관은 이렇궁저렇궁 간판은 이렇게 달고.','오전 9:06'),('L','간판달면 밥티 날줄 알았는데…\n프필 바꿔야지.','오전 9:07',N2)]
+add(chat(N2,s06b,'9:07'),'s06-3','외관간판설치.jpg 전송 → "프필 바꿔야지"')
+s06c=[('sys','곧 땅 사실분님이 프로필 사진을 변경했습니다'),('L','저 그럼 땅사러 GO~~~','오전 9:08',N2),('img',J_RUN,'L')]
+add(chat(N2,s06c,'9:08',profile='ext'),'s06-4','건물주 프로필 사진이 외관 이미지로 변경 → "땅사러 GO~~~" + 달리기 짤')
+add(ending(chat(N2,s06c,'9:08',profile='ext')),'엔딩','카피: 사업의 시작부터, 건물의 가치까지. 건축사와 함께.')
+
+for i,(im,sc,ds) in enumerate(frames,1): im.save(f"{OUT}/{i:02d}_{sc}.png")
+# sheet pages: 4 per page landscape
+TW,TH=405,720; PW,PH=1900,1100
+pages=[frames[i:i+4] for i in range(0,len(frames),4)]
+for pi,pg in enumerate(pages,1):
+    pg_img=Image.new('RGB',(PW,PH),'white'); d=ImageDraw.Draw(pg_img)
+    d.text((50,30),f'Ep14 스토리보드  ({pi}/{len(pages)})',font=F('Bold',44),fill=INK)
+    d.text((PW-50,40),'건물 안 사신 분의 귀환',font=F('Medium',32),fill=GREY,anchor='ra')
+    for j,(im,sc,ds) in enumerate(pg):
+        x=50+j*(TW+60); y=120
+        t=im.resize((TW,TH),Image.LANCZOS); pg_img.paste(t,(x,y)); d.rectangle((x,y,x+TW-1,y+TH-1),outline=(180,180,180),width=2)
+        n=(pi-1)*4+j+1
+        d.text((x,y+TH+18),f'#{n:02d}  {sc}',font=F('Bold',32),fill=INK)
+        for k,l in enumerate(wrap(d,ds,F('Regular',26),TW)): d.text((x,y+TH+64+k*36),l,font=F('Regular',26),fill=(60,60,60))
+    pg_img.save(f"{OUT}/sheet_{pi:02d}.png")
+print(len(frames),'frames',len(pages),'pages')
