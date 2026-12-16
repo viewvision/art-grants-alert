@@ -26,6 +26,29 @@ def wrap(d,text,font,maxw):
         out.append(cur)
     return out
 
+def _bb(im):
+    g=im.convert('L').point(lambda v:255 if v<235 else 0); return g, (g.getbbox() or (0,0,im.width,im.height))
+def chest_box(name, aw, ah, chest=0.46, pad=40, maxw_ratio=1.25):
+    """crop chest-up box of aspect aw:ah, centered on the head"""
+    im=Image.open(P(name)).convert('RGB'); g,bb=_bb(im); bh=bb[3]-bb[1]
+    top=bb[1]-pad; hgt=int(bh*chest)+pad
+    head=g.crop((0,bb[1],im.width,bb[1]+int(bh*0.16))).getbbox(); hc=(head[0]+head[2])/2
+    reg=g.crop((0,bb[1],im.width,bb[1]+int(bh*chest))).getbbox()
+    w=max(hgt*aw/ah, (reg[2]-reg[0])+2*pad); w=min(w, hgt*aw/ah*maxw_ratio); h=w*ah/aw
+    cx=min(max(hc,(reg[0]+reg[2])/2 - 0),hc) if False else (hc+(reg[0]+reg[2])/2)/2
+    box=(int(cx-w/2),int(top),int(cx+w/2),int(top+h))
+    out=Image.new('RGB',(box[2]-box[0],box[3]-box[1]),'white'); out.paste(im.crop(box).convert('RGB'),(0,0))
+    # crop() pads outside with black: repaint outside-image regions white
+    ox,oy=-box[0],-box[1]; m=Image.new('L',out.size,255); ImageDraw.Draw(m).rectangle((ox,oy,ox+im.width-1,oy+im.height-1),fill=0); out.paste('white',mask=m)
+    return out.resize((aw,ah),Image.LANCZOS)
+def jjal(name, size=420, label=None):
+    card=chest_box(name,size,size)
+    d=ImageDraw.Draw(card); d.rounded_rectangle((0,0,size-1,size-1),30,outline=(215,220,228),width=3)
+    if label:
+        d.rectangle((0,0,size-1,size-1),outline=(230,60,60),width=6)
+        d.rounded_rectangle((10,10,10+d.textlength(label,font=F('Bold',24))+24,48),10,fill=(230,60,60)); d.text((22,14),label,font=F('Bold',24),fill='white')
+    return card
+
 def char_card(name, maxw=420, label=None):
     """crop character on white to a card"""
     im=Image.open(P(name)).convert('RGB')
@@ -126,42 +149,49 @@ def chat(title, msgs, clock='7:51', input_text=None, title_hl=False, profile='cl
     if dim: img=ImageEnhance.Brightness(img).enhance(0.45)
     return img
 
-def videocall(big, small, sub, think=None, share=None, big_label='', small_label=''):
-    img=Image.new('RGB',(W,H),(38,42,50)); d=ImageDraw.Draw(img)
-    def person(name):
-        im=Image.open(P(name)).convert('RGB')
-        g=im.convert('L').point(lambda v:255 if v<235 else 0); bb=g.getbbox()
-        bh=bb[3]-bb[1]; im=im.crop((max(0,bb[0]-80),max(0,bb[1]-60),min(im.width,bb[2]+80),bb[1]+int(bh*0.62)))
-        return im
-    bg=Image.new('RGB',(W,H),(255,255,255))
-    b=person(big); s=min(1000/b.width,1150/b.height); b=b.resize((int(b.width*s),int(b.height*s)),Image.LANCZOS)
-    bg.paste(b,((W-b.width)//2,1640-b.height)); img.paste(bg,(0,0))
+def videocall(big, small, sub, think=None, share=None, big_label='', small_label='', who=''):
+    img=Image.new('RGB',(W,H),(38,42,50))
+    b=chest_box(big,W,1380,chest=0.5,pad=50,maxw_ratio=1.0); img.paste(b,(0,260))
     d=ImageDraw.Draw(img)
-    # top info
     d.rectangle((0,0,W,260),fill=(38,42,50))
     d.text((540,120),'롱탕임 노씨',font=F('Bold',50),fill='white',anchor='mm')
     d.text((540,185),'영상통화 00:12',font=F('Regular',34),fill=(200,206,214),anchor='mm')
-    # pip
-    sm=person(small); pip=Image.new('RGB',(300,420),(255,255,255)); s=min(280/sm.width,380/sm.height); sm=sm.resize((int(sm.width*s),int(sm.height*s)),Image.LANCZOS)
-    pip.paste(sm,((300-sm.width)//2,420-sm.height)); mask=Image.new('L',(300,420),0); ImageDraw.Draw(mask).rounded_rectangle((0,0,299,419),30,fill=255)
-    img.paste(pip,(740,290),mask); d.rounded_rectangle((740,290,1039,709),30,outline='white',width=4)
+    # PIP with clear border
+    pw,ph=300,400; sm=chest_box(small,pw,ph,chest=0.5,pad=40,maxw_ratio=1.0)
+    mask=Image.new('L',(pw,ph),0); ImageDraw.Draw(mask).rounded_rectangle((0,0,pw-1,ph-1),28,fill=255)
+    X,Y=730,290
+    d.rounded_rectangle((X-10,Y-10,X+pw+9,Y+ph+9),36,fill=(38,42,50))
+    img.paste(sm,(X,Y),mask); d.rounded_rectangle((X-4,Y-4,X+pw+3,Y+ph+3),32,outline='white',width=6)
     if big_label: d.rounded_rectangle((40,290,40+d.textlength(big_label,font=F('SemiBold',30))+40,340),20,fill=(0,0,0)); d.text((60,296),big_label,font=F('SemiBold',30),fill='white')
     if share:
-        d.rounded_rectangle((60,760,640,900),30,fill='white'); d.rounded_rectangle((84,786,164,874),16,fill=(200,50,50)); d.text((124,830),'PDF',font=F('Bold',26),fill='white',anchor='mm')
+        d.rounded_rectangle((60,760,640,900),30,fill='white',outline=(200,205,212),width=3); d.rounded_rectangle((84,786,164,874),16,fill=(200,50,50)); d.text((124,830),'PDF',font=F('Bold',26),fill='white',anchor='mm')
         d.text((190,800),share,font=F('SemiBold',38),fill=INK); d.text((190,848),'화면 공유 중',font=F('Regular',28),fill=GREY)
     if think:
-        lines=wrap(d,think,F('Medium',38),720); hh=len(lines)*52+50
-        d.ellipse((90,720,1000,720+hh+80),fill='white',outline=INK,width=4)
-        for i,l in enumerate(lines): d.text((545,760+i*52+ (80-0)//2 -10),l,font=F('Medium',38),fill=INK,anchor='mt')
-    # subtitle bubble
+        lines=wrap(d,think,F('Medium',38),700); hh=len(lines)*52
+        d.ellipse((70,1130,1010,1130+hh+170),fill='white',outline=INK,width=4)
+        for r,(cx,cy) in [(22,(760,1130-30)),(14,(800,1130-80))]: d.ellipse((cx-r,cy-r,cx+r,cy+r),fill='white',outline=INK,width=4)
+        for i,l in enumerate(lines): d.text((540,1215+i*52),l,font=F('Medium',38),fill=INK,anchor='mt')
+    # subtitle: centered, bottom, caption style
     if sub:
-        lines=wrap(d,sub,F('SemiBold',44),860); hh=len(lines)*60+50
-        d.rounded_rectangle((60,1560-hh,1020,1560),36,fill=(0,0,0,)) 
-        for i,l in enumerate(lines): d.text((540,1560-hh+25+i*60),l,font=F('SemiBold',44),fill='white',anchor='mt')
-    # controls
+        f=F('Bold',50); lines=wrap(d,sub,f,940); y0=1600-len(lines)*66
+        if who: d.text((540,y0-46),who,font=F('Bold',34),fill=YEL,anchor='mt',stroke_width=5,stroke_fill=(0,0,0))
+        for i,l in enumerate(lines): d.text((540,y0+i*66),l,font=f,fill='white',anchor='mt',stroke_width=7,stroke_fill=(0,0,0))
     d.rectangle((0,1640,W,H),fill=(38,42,50))
     for i,(c,lab) in enumerate([((70,76,88),'마이크'),((70,76,88),'카메라'),((230,60,60),'종료')]):
         cx=240+i*300; d.ellipse((cx-70,1690,cx+70,1830),fill=c); d.text((cx,1760),lab,font=F('SemiBold',30),fill='white',anchor='mm')
+    return img
+
+def profile_view(name):
+    bgim=EXT.resize((W,int(EXT.height*W/EXT.width))); s2=max(W/bgim.width,H/bgim.height)
+    bgim=bgim.resize((int(bgim.width*s2)+1,int(bgim.height*s2)+1)).crop((0,0,W,H))
+    img=ImageEnhance.Brightness(bgim.filter(ImageFilter.GaussianBlur(30))).enhance(0.6); d=ImageDraw.Draw(img)
+    d.line((80,100,130,150),fill='white',width=7); d.line((130,100,80,150),fill='white',width=7)
+    av=circ(EXT_SQ,360); img.paste(av,(360,980),av); d.ellipse((356,976,724,1344),outline='white',width=6)
+    d.text((540,1420),name,font=F('Bold',64),fill='white',anchor='mm')
+    d.text((540,1500),'밥티 나는 중',font=F('Medium',38),fill=(235,238,242),anchor='mm')
+    d.line((0,1620,W,1620),fill=(255,255,255),width=2)
+    for i,lab in enumerate(['1:1 채팅','통화하기','영상통화']):
+        cx=240+i*300; d.ellipse((cx-50,1660,cx+50,1760),outline='white',width=4); d.text((cx,1800),lab,font=F('Medium',32),fill='white',anchor='mm')
     return img
 
 def recall():
@@ -181,6 +211,11 @@ def ending(base):
     d.text((540,1140),'건축사와 함께.',font=F('Black',96),fill=YEL,anchor='mm')
     return img
 
+def note(img,text,y=1670):
+    d=ImageDraw.Draw(img); f=F('Bold',38); tw=d.textlength(text,font=f)
+    d.rounded_rectangle((540-tw/2-36,y,540+tw/2+36,y+80),20,fill=(230,60,60)); d.text((540,y+40),text,font=f,fill='white',anchor='mm')
+    return img
+
 def stamp(img,text):
     d=ImageDraw.Draw(img); f=F('Bold',60); tw=d.textlength(text,font=f)
     d.rounded_rectangle((540-tw/2-40,860,540+tw/2+40,980),40,fill=(0,0,0)); d.text((540,920),text,font=f,fill='white',anchor='mm')
@@ -190,11 +225,11 @@ def stamp(img,text):
 def CC(n,label=None): return char_card(n,label=label)
 NEW=lambda n,lab: CC(n, None) if os.path.exists(P(n)) and not n.startswith('PH_') else None
 def pick(n,fallback,label):
-    return CC(n) if os.path.exists(P(n)) else CC(fallback,label='임시: '+label)
+    return jjal(n) if os.path.exists(P(n)) else jjal(fallback,label='임시: '+label)
 J_SCRATCH=pick('zz_arch_scratch.png','arch_headhold.png','머리긁기 짤')
 J_AHA=pick('zz_arch_aha.png','arch_palm.png','아하 짤')
-J_SHY=CC('client_shy.png')
-J_FIST=CC('arch_fist.png')
+J_SHY=jjal('client_shy.png')
+J_FIST=jjal('arch_fist.png')
 J_SWEAT=pick('zz_arch_sweat.png','arch_neutral.png','땀 짤')
 J_THUMB=pick('zz_client_thumbs.png','client_gesture.png','엄지척 짤')
 J_RUN=pick('zz_client_run.png','client_gesture.png','달리기 짤')
@@ -202,18 +237,22 @@ EXT=None
 if os.path.exists(P('exterior.png')):
     e=Image.open(P('exterior.png')).convert('RGB'); s=480/e.width; EXT=e.resize((480,int(e.height*s)))
 else:
-    EXT=Image.new('RGB',(480,600),(200,200,200)); dd=ImageDraw.Draw(EXT); dd.text((240,300),'외관간판설치.jpg\n(이미지 예정)',font=F('Bold',34),fill=INK,anchor='mm',align='center')
-
+    EXT=Image.new('RGB',(480,600),(120,140,160)); dd=ImageDraw.Draw(EXT)
+    dd.rectangle((110,150,370,600),fill=(225,228,232),outline=INK,width=5); dd.rectangle((110,250,370,300),fill=YEL,outline=INK,width=5)
+    for yy in (330,420,510):
+        for xx in (140,220,300): dd.rectangle((xx,yy,xx+50,yy+60),fill=(160,190,215),outline=INK,width=3)
+    dd.rounded_rectangle((60,40,420,120),16,fill=(255,255,255)); dd.text((240,80),'외관 이미지 (예정)',font=F('Bold',34),fill=INK,anchor='mm')
+_s=min(EXT.size); EXT_SQ=EXT.crop(((EXT.width-_s)//2,(EXT.height-_s)//2,(EXT.width+_s)//2,(EXT.height+_s)//2)); AV_EXT=circ(EXT_SQ,96)
 N1='건물 안사신 분'; N2='곧 땅 사실분'
 frames=[]
 def add(img,scene,desc): frames.append((img,scene,desc))
 s01=[('date','2026년 12월 16일 수요일'),('L','안녕.. 하세요? 건축사님','오후 7:49'),('L','그때 건물 사는거 포기한..ㅎㅎ','오후 7:49')]
 add(chat(N1,s01,'7:49'),'s01-1','건축사 폰에 메시지 도착. 대화방 이름 "건물 안사신 분" (상대 메시지 입력 중 "…" 후 말풍선 팝)')
-add(chat(N1,s01,'7:50',title_hl=True),'s01-2','대화방 이름 "건물 안사신 분" 줌인 강조 (웃음 포인트)')
+add(note(chat(N1,s01,'7:50'),'대화방 이름: 건물 안사신 분'),'s01-2','대화방 이름은 줌인 없이 지문(빨간 자막)으로 강조 (웃음 포인트)')
 s01b=s01+[('R','누구?','오후 7:50'),('img',J_SCRATCH,'R')]
 add(chat(N1,s01b,'7:50'),'s01-3','건축사 "누구?" + 머리 긁는 짤')
-s01c=s01b+[('R','아 ㅎㅎ 그때 그..','오후 7:51'),('img',J_AHA,'R')]
-add(chat(N1,s01c,'7:51'),'s01-4','"아 ㅎㅎ 그때 그.." + 아하! 짤 → 회상으로 전환')
+s01c=s01+[('R','누구?','오후 7:50'),('img',J_AHA,'R'),('R','아 ㅎㅎ 그때 그..','오후 7:51')]
+add(chat(N1,s01c,'7:51'),'s01-4','같은 자리의 짤이 긁적 → 아하!로 모션 변화 + "아 ㅎㅎ 그때 그.." → 회상으로 전환')
 add(recall(),'회상','Ep09 돈 날리는 장면 회상 (세피아톤, 1.5초)')
 s02=[('L','제가 이번에는 신축을 ㅎㅎ\n임대도 잘되고 건물도 멋졌으면 좋겠어요!!\n아직 땅도 안샀눈~~데 너무 빨리 연락했나요?','오후 7:52'),('img',J_SHY,'L')]
 add(chat(N1,[('typing','L')],'7:52'),'s02-1','상대 입력 중 "…" 표시')
@@ -223,15 +262,15 @@ add(chat(N1,s02b,'7:53'),'s02-3','건축사 "오히려 GOOD" + 주먹 불끈 짤
 s02c=[('L','호호 역시 건축사님과는 말이 통할거라고 생각했어요. 후보지는 두군데에요.','오후 7:55'),('file','땅1.zip','L'),('file','땅2.zip','L'),('R','음. 딱봐도 땅1이 느좋.\n둘다 살펴보고 톡 드릴께요.','오후 7:58')]
 add(chat(N1,s02c,'7:58'),'s02-4','후보지 땅1.zip, 땅2.zip 업로드 → "딱봐도 땅1이 느좋"')
 add(stamp(chat(N1,s02c,'7:58',dim=True),'며칠 후'),'s03-1','"며칠 후" 전환')
-add(chat(N2,[('date','2026년 12월 20일 일요일')],'10:12',title_hl=True),'s03-2','대화방 이름이 지워지고 "곧 땅 사실분"으로 타이핑 (웃음 포인트)')
+add(note(chat(N2,[('date','2026년 12월 20일 일요일')],'10:12'),'대화방 이름 변경: 곧 땅 사실분'),'s03-2','대화방 이름이 "곧 땅 사실분"으로 바뀜. 줌인 없이 지문으로 강조 (웃음 포인트)')
 s04=[('date','2026년 12월 20일 일요일'),('R','똑똑','오전 10:12'),('file','사업성검토.ppt','R'),('L','똑똑??;;;\n건축사님 연식이 ㅋㅋㅋ','오전 10:13',N2),('img',J_SWEAT,'R')]
 add(chat(N2,s04,'10:13'),'s04-1','"똑똑" + 사업성검토.ppt → "연식이 ㅋㅋㅋ" + 건축사 땀 짤')
 s04b=[('R','역시 땅1 여기가 낫겠어요.\n아파트랑 학교가 가깝고 블라블라… 의원과 학원 중심으로 계획해보죠.\n근방의 부동산하는 지인과도 시장성검토 해볼께요.','오전 10:15'),('L','꺄악~ 건축사님\n건축사님은 전에나 지금이나 참 믿음이가네요 호호','오전 10:16',N2),('img',J_THUMB,'L')]
 add(chat(N2,s04b,'10:16'),'s04-2','땅1 계획 설명 → "꺄악~" + 건물주 엄지척 짤')
 EXPB='expert.png' if os.path.exists(P('expert.png')) else 'client_gesture.png'
-add(videocall(EXPB,'arch_neutral.png','오~ 안녕하십니까^^',big_label='롱탕임 노씨'),'s05-1','며칠 후, 임대전문가와 영상통화. 전문가 손 흔들며 인사 (움직이는 캐릭터)')
-add(videocall('zz_arch_aha.png',EXPB,'지금 의원하고 학원으로 계획 중이에요.\n요즘 어느정도 면적이 수요가 있나요?',share='땅1 계획안.pdf',big_label='건축사'),'s05-2','건축사가 땅1 계획안.pdf 화면 공유하며 설명')
-add(videocall(EXPB,'arch_neutral.png','학원은 좀 더 넓게 원해요.\n임대료는 최근 계약 사례로 보면 블라블라',big_label='롱탕임 노씨'),'s05-3','전문가가 손으로 넓게 그리며 설명')
+add(videocall(EXPB,'arch_neutral.png','오~ 안녕하십니까^^',big_label='롱탕임 노씨',who='롱탕임 노씨'),'s05-1','며칠 후, 임대전문가와 영상통화(상반신 클로즈업). 손 흔들며 인사. 대사는 하단 중앙 자막 (실제 음성 삽입 검토)')
+add(videocall('zz_arch_aha.png',EXPB,'지금 의원하고 학원으로 계획 중이에요.\n요즘 어느정도 면적이 수요가 있나요?',share='땅1 계획안.pdf',big_label='건축사',who='건축사'),'s05-2','건축사가 땅1 계획안.pdf 화면 공유하며 설명. 작은 화면은 경계선으로 구분')
+add(videocall(EXPB,'arch_neutral.png','학원은 좀 더 넓게 원해요.\n임대료는 최근 계약 사례로 보면 블라블라',big_label='롱탕임 노씨',who='롱탕임 노씨'),'s05-3','전문가가 손으로 넓게 그리며 설명')
 add(videocall(EXPB,'arch_neutral.png','',think='학원면적과 의원 면적을 좀 조정하면 되겠고, 임대수요를 늘리려면 주변건물보다 차별성을…',big_label='롱탕임 노씨'),'s05-4','전문가가 말하는 중 건축사의 생각 말풍선')
 add(chat(N2,[('date','2026년 12월 27일 일요일')],'9:02',input_text='똑.'),'s06-1','며칠 후. 건축사가 "똑." 썼다가 지움 (입력창 타이핑 연출)')
 s06=[('date','2026년 12월 27일 일요일'),('R','하이염.','오전 9:03'),('file','사업성검토2차.pdf','R'),('file','기본계획.pdf','R'),('R','의원·학원 면적은 이렇궁저렇궁.\n공사비랑 대출, 공실까지 넣었어요.','오전 9:03'),('L','안녕하세요 건축사님~\n건축사님 연락만 기다리고 있었잖아요.','오전 9:05',N2)]
@@ -239,7 +278,8 @@ add(chat(N2,s06,'9:05'),'s06-2','"하이염." + 사업성검토2차.pdf, 기본�
 s06b=[('L','안녕하세요 건축사님~\n건축사님 연락만 기다리고 있었잖아요.','오전 9:05',N2),('img',EXT,'R'),('R','외관은 이렇궁저렇궁 간판은 이렇게 달고.','오전 9:06'),('L','간판달면 밥티 날줄 알았는데…\n프필 바꿔야지.','오전 9:07',N2)]
 add(chat(N2,s06b,'9:07'),'s06-3','외관간판설치.jpg 전송 → "프필 바꿔야지"')
 s06c=[('sys','곧 땅 사실분님이 프로필 사진을 변경했습니다'),('L','저 그럼 땅사러 GO~~~','오전 9:08',N2),('img',J_RUN,'L')]
-add(chat(N2,s06c,'9:08',profile='ext'),'s06-4','건물주 프로필 사진이 외관 이미지로 변경 → "땅사러 GO~~~" + 달리기 짤')
+add(profile_view(N2),'s06-4','(추가) 바뀐 프로필 사진 단독 화면: 외관 이미지 프로필 크게 보여주기')
+add(chat(N2,s06c,'9:08',profile='ext'),'s06-5','건물주 프로필 사진이 외관 이미지로 변경 → "땅사러 GO~~~" + 달리기 짤')
 add(ending(chat(N2,s06c,'9:08',profile='ext')),'엔딩','카피: 사업의 시작부터, 건물의 가치까지. 건축사와 함께.')
 
 for i,(im,sc,ds) in enumerate(frames,1): im.save(f"{OUT}/{i:02d}_{sc}.png")
