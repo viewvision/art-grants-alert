@@ -42,7 +42,8 @@ def chest_box(name, aw, ah, chest=0.46, pad=40, maxw_ratio=1.25):
     ox,oy=-box[0],-box[1]; m=Image.new('L',out.size,255); ImageDraw.Draw(m).rectangle((ox,oy,ox+im.width-1,oy+im.height-1),fill=0); out.paste('white',mask=m)
     return out.resize((aw,ah),Image.LANCZOS)
 def jjal(name, size=420, label=None):
-    card=chest_box(name,size,size)
+    _im=Image.open(P(name))
+    card=_im.convert('RGB').resize((size,size),Image.LANCZOS) if _im.width==_im.height else chest_box(name,size,size)
     d=ImageDraw.Draw(card); d.rounded_rectangle((0,0,size-1,size-1),30,outline=(215,220,228),width=3)
     if label:
         d.rectangle((0,0,size-1,size-1),outline=(230,60,60),width=6)
@@ -228,7 +229,7 @@ def pick(n,fallback,label):
     return jjal(n) if os.path.exists(P(n)) else jjal(fallback,label='임시: '+label)
 J_SCRATCH=pick('zz_arch_scratch.png','arch_headhold.png','머리긁기 짤')
 J_AHA=pick('zz_arch_aha.png','arch_palm.png','아하 짤')
-J_SHY=jjal('client_shy.png')
+J_SHY=pick('zz_client_shy_cat.png','client_shy.png','수줍 짤')
 J_FIST=jjal('arch_fist.png')
 J_SWEAT=pick('zz_arch_sweat.png','arch_neutral.png','땀 짤')
 J_THUMB=pick('zz_client_thumbs.png','client_gesture.png','엄지척 짤')

@@ -13,7 +13,13 @@ POP=("var t=time-inPoint; var s;"
 class Gen:
     def __init__(s,comp,fps=29.97):
         s.c=comp; s.ops=[]; s.names=[]; s.scroll=[]; s.fps=fps
-    def op(s,o,**a): a.setdefault('comp',s.c); s.ops.append({"operation":o,"args":a})
+    def op(s,o,**a):
+        if o!='comp.create': a.setdefault('comp',s.c)
+        def r(v):
+            if isinstance(v,float): return round(v,4)
+            if isinstance(v,list): return [r(x) for x in v]
+            return v
+        s.ops.append({"operation":o,"args":{k:r(v) for k,v in a.items()}})
     def text(s,name,txt,font='Pretendard-Medium',size=42,color=INK,just='left',leading=None,parent=None,pos=None,expr=None):
         s.op('layer.create_text',name=name,text=txt)
         st=dict(layer=name,font=font,fontSize=size,fillColor=color,applyStroke=False,justification=just)
