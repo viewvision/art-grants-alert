@@ -79,7 +79,7 @@ def chat(title, msgs, clock='7:51', input_text=None, title_hl=False, profile='cl
         elif k=='img':
             card=m[1]; blocks.append(('img',m,card.height+(60 if m[2]=='L' and last!='L' else 0)+30)); last=m[2]
         else:
-            lines=wrap(d,m[1],fb,560); bh=len(lines)*56+44
+            lines=wrap(d,m[1],fb,680); bh=len(lines)*56+44
             head=50 if (k=='L' and last!='L') else 0
             blocks.append(('msg',(m,lines,bh,head),bh+26+head)); last=k
     top=310; bottom=1770; total=sum(b[2] for b in blocks)
@@ -254,11 +254,11 @@ add(chat(N1,s01b,'7:50'),'s01-3','건축사 "누구?" + 머리 긁는 짤')
 s01c=s01+[('R','누구?','오후 7:50'),('img',J_AHA,'R'),('R','아 ㅎㅎ 그때 그..','오후 7:51')]
 add(chat(N1,s01c,'7:51'),'s01-4','같은 자리의 짤이 긁적 → 아하!로 모션 변화 + "아 ㅎㅎ 그때 그.." → 회상으로 전환')
 add(recall(),'회상','Ep09 돈 날리는 장면 회상 (세피아톤, 1.5초)')
-s02=[('L','제가 이번에는 신축을 ㅎㅎ\n임대도 잘되고 건물도 멋졌으면 좋겠어요!!\n아직 땅도 안샀눈~~데 너무 빨리 연락했나요?','오후 7:52'),('img',J_SHY,'L')]
+s02=[('L','그때 말씀드렸던 땅ㅎㅎㅎㅎ\n신축하려고하는데 임대도 자알 되고\n건물도 멋졌으면 좋겠어요!!\n근데 아직 땅도 안샀눈~~데\n제가 너무 빨리 연락했나요??','오후 7:52'),('img',J_SHY,'L')]
 add(chat(N1,[('typing','L')],'7:52'),'s02-1','상대 입력 중 "…" 표시')
 add(chat(N1,s02,'7:52'),'s02-2','건물주 신축 의뢰 + 수줍음 짤 (Ep09 영상 재사용)')
-s02b=s02+[('R','놉!\n오히려 GOOD. 땅을 한번 볼까요?\n사업계획부터 같이 GOGO','오후 7:53'),('img',J_FIST,'R')]
-add(chat(N1,s02b,'7:53'),'s02-3','건축사 "오히려 GOOD" + 주먹 불끈 짤 (Ep09 영상 재사용)')
+s02b=s02+[('R','높!!',''),('R','오히려 굿!!',''),('R','땅을 한번 볼까요??',''),('R','사업계획부터  같이 gogo','오후 7:53'),('img',J_FIST,'R')]
+add(chat(N1,s02b,'7:53'),'s02-3','건축사 답장 4개 말풍선으로 하나씩 팝 → 주먹 불끈 짤')
 s02c=[('L','호호 역시 건축사님과는 말이 통할거라고 생각했어요. 후보지는 두군데에요.','오후 7:55'),('file','땅1.zip','L'),('file','땅2.zip','L'),('R','음. 딱봐도 땅1이 느좋.\n둘다 살펴보고 톡 드릴께요.','오후 7:58')]
 add(chat(N1,s02c,'7:58'),'s02-4','후보지 땅1.zip, 땅2.zip 업로드 → "딱봐도 땅1이 느좋"')
 add(stamp(chat(N1,s02c,'7:58',dim=True),'며칠 후'),'s03-1','"며칠 후" 전환')
