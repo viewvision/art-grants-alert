@@ -1,5 +1,95 @@
 [
   {
+    "site": "artnuri",
+    "site_label": "아트누리",
+    "id": "S66652",
+    "title": "2026년 학교예술강사 지원사업 및 기획사업 운영기관 공모 안내",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66652&source=한국문화예술교육진흥원&seNo=001",
+    "date": "~ 2026-12-29",
+    "image": null,
+    "first_seen": "2026-12-16"
+  },
+  {
+    "site": "artnuri",
+    "site_label": "아트누리",
+    "id": "S66648",
+    "title": "2027년도 오산문화예술회관 하반기 수시 대관 공고",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66648&source=오산문화재단&seNo=001",
+    "date": "~ 2027-06-30",
+    "image": null,
+    "first_seen": "2026-12-16"
+  },
+  {
+    "site": "artnuri",
+    "site_label": "아트누리",
+    "id": "S66631",
+    "title": "2027년 상반기 군포문화예술회관 전시실 수시대관 공고",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66631&source=군포문화재단&seNo=001",
+    "date": "~ 2027-06-30",
+    "image": null,
+    "first_seen": "2026-12-16"
+  },
+  {
+    "site": "artmore",
+    "site_label": "아트모아",
+    "id": "96119",
+    "title": "[반포잠원교육지원센터] 2027년도 반포잠원교육지원센터 문화예술 강사 공개 모집 (서울 서초구 사평대로 273 (반포동))",
+    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96119",
+    "date": "2026-12-16",
+    "image": null,
+    "first_seen": "2026-12-16"
+  },
+  {
+    "site": "artmore",
+    "site_label": "아트모아",
+    "id": "96116",
+    "title": "[한국문화예술위원회] 2027년 1차 아르코·대학로예술극장 관객안내원(수료전형) 모집(~1/3 13:00) (서울 종로구 대학로10길 17 (동숭동))",
+    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96116",
+    "date": "2026-12-16",
+    "image": null,
+    "first_seen": "2026-12-16"
+  },
+  {
+    "site": "wevity",
+    "site_label": "위비티",
+    "id": "112945",
+    "title": "AI 영상 공모전 - 도보고 드라마 어워즈 2027 (총상금 3만 달러)",
+    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112945",
+    "date": "D-14 접수중",
+    "image": null,
+    "first_seen": "2026-12-16"
+  },
+  {
+    "site": "bojo",
+    "site_label": "e나라도움(보조금통합포털)",
+    "id": "202632000000015500037B",
+    "title": "2025년 스마트팜 ICT융복합확산(시설원예현대화) 지원사업(이월)",
+    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202632000000015500037B",
+    "date": "2026.12.16 ~ 2026.12.16",
+    "image": null,
+    "first_seen": "2026-12-16"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "112904",
+    "title": "프뢰벨 가족사랑 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112904",
+    "date": "D-18 접수중",
+    "image": null,
+    "first_seen": "2026-12-16"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "112881",
+    "title": "제 1회 에임무비 AI 영화 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112881",
+    "date": "D-25 접수예정",
+    "image": null,
+    "first_seen": "2026-12-16"
+  },
+  {
     "site": "arko_thearts",
     "site_label": "아르코 통합플랫폼",
     "id": "S66589",
@@ -2908,95 +2998,5 @@
     "date": "2026-10-26",
     "image": null,
     "first_seen": "2026-10-27"
-  },
-  {
-    "site": "gokams",
-    "site_label": "예술경영지원센터",
-    "id": "4591",
-    "title": "2027년 문화예술 전국 유통지원 통합 공모 안내",
-    "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4591&page=1&txtKeyword=&ddlKeyfield=T",
-    "date": "2026-10-26",
-    "image": null,
-    "first_seen": "2026-10-27"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111920",
-    "title": "[하나온 청년온] 2026 해방촌 신흥시장 AI 콘텐츠 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111920",
-    "date": "D-7 마감임박",
-    "image": null,
-    "first_seen": "2026-10-27"
-  },
-  {
-    "site": "wevity",
-    "site_label": "위비티",
-    "id": "111899",
-    "title": "농업가치 확산을 위한 농심천심 대학(원)생 논문 공모전SPECIAL",
-    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=111899",
-    "date": "D-124 접수예정",
-    "image": null,
-    "first_seen": "2026-10-25"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111898",
-    "title": "2026 제7회 평화통일 사진 & 동영상 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111898",
-    "date": "D-17 접수중",
-    "image": null,
-    "first_seen": "2026-10-25"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "BCF_BOARD_20261023053015001",
-    "title": "2026년 부천문화예술거버넌스 통합포럼 개최 및 신청안내",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=BCF_BOARD_20261023053015001",
-    "date": "2026.10.22 - 2026.11.13",
-    "image": null,
-    "first_seen": "2026-10-24"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111840",
-    "title": "부안 지방정원 제2회 가을 사진 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111840",
-    "date": "D-13 접수중",
-    "image": null,
-    "first_seen": "2026-10-24"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111834",
-    "title": "[식품의약품안전처] 식중독 예방 숏폼 영상 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111834",
-    "date": "D-31 접수예정",
-    "image": null,
-    "first_seen": "2026-10-24"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111833",
-    "title": "중구 관광홍보 콘텐츠 공모전 (중구 하루 여행)",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111833",
-    "date": "D-23 접수중",
-    "image": null,
-    "first_seen": "2026-10-24"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111829",
-    "title": "수원방문의해 관광 숏폼 영상 하반기 공모전 (수원, 다시보다. 시즌2)",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111829",
-    "date": "D-21 접수중",
-    "image": null,
-    "first_seen": "2026-10-24"
   }
 ]
