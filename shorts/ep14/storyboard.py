@@ -152,13 +152,13 @@ def chat(title, msgs, clock='7:51', input_text=None, title_hl=False, profile='cl
 
 def videocall(big, small, sub, think=None, share=None, big_label='', small_label='', who=''):
     img=Image.new('RGB',(W,H),(38,42,50))
-    b=chest_box(big,W,1380,chest=0.5,pad=50,maxw_ratio=1.0); img.paste(b,(0,260))
+    b=chest_box(big,W,1380,chest=0.36,pad=60,maxw_ratio=1.0); img.paste(b,(0,260))
     d=ImageDraw.Draw(img)
     d.rectangle((0,0,W,260),fill=(38,42,50))
     d.text((540,120),'롱탕임 노씨',font=F('Bold',50),fill='white',anchor='mm')
     d.text((540,185),'영상통화 00:12',font=F('Regular',34),fill=(200,206,214),anchor='mm')
     # PIP with clear border
-    pw,ph=300,400; sm=chest_box(small,pw,ph,chest=0.5,pad=40,maxw_ratio=1.0)
+    pw,ph=300,400; sm=chest_box(small,pw,ph,chest=0.36,pad=40,maxw_ratio=1.0)
     mask=Image.new('L',(pw,ph),0); ImageDraw.Draw(mask).rounded_rectangle((0,0,pw-1,ph-1),28,fill=255)
     X,Y=730,290
     d.rounded_rectangle((X-10,Y-10,X+pw+9,Y+ph+9),36,fill=(38,42,50))
@@ -299,3 +299,5 @@ for pi,pg in enumerate(pages,1):
         for k,l in enumerate(wrap(d,ds,F('Regular',26),TW)): d.text((x,y+TH+64+k*36),l,font=F('Regular',26),fill=(60,60,60))
     pg_img.save(f"{OUT}/sheet_{pi:02d}.png")
 print(len(frames),'frames',len(pages),'pages')
+import json as _j
+_j.dump([{'n':i,'scene':sc,'desc':ds,'file':f"{i:02d}_{sc}.png"} for i,(im,sc,ds) in enumerate(frames,1)],open(f"{OUT}/frames.json",'w'),ensure_ascii=False)
