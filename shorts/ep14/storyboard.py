@@ -212,7 +212,7 @@ def ending(base):
     d.text((540,1140),'건축사와 함께.',font=F('Black',96),fill=YEL,anchor='mm')
     return img
 
-def note(img,text,y=1264):
+def note(img,text,y=1640):
     d=ImageDraw.Draw(img); f=F('Bold',54); tw=d.textlength(text,font=f)
     d.rounded_rectangle((540-tw/2-48,y,540+tw/2+48,y+112),28,fill=(230,60,60)); d.text((540,y+56),text,font=f,fill='white',anchor='mm')
     return img

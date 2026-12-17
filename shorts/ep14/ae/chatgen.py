@@ -89,7 +89,7 @@ class Gen:
             s.text('NOTE',txt,font='Pretendard-Bold',size=54,color=[1,1,1],just='center')
             s.op('expression.set',layer='NOTE_BG',property=['Contents','bg','Contents','Rectangle Path 1','Size'],expression='var r=thisComp.layer("NOTE").sourceRectAtTime(time,false);[r.width+96,112]')
             s.op('property.set',layer='NOTE_BG',property=['Transform','Anchor Point'],value=[0,0])
-            s.op('property.set',layer='NOTE_BG',property=['Transform','Position'],value=[540,1320])
+            s.op('property.set',layer='NOTE_BG',property=['Transform','Position'],value=[540,1710])
             s.op('layer.set_parent',layer='NOTE',parentLayer='NOTE_BG',jump=True)
             s.op('property.set',layer='NOTE',property=['Transform','Position'],value=[0,19])
             s.timing('NOTE_BG',t0,t1); s.timing('NOTE',t0,t1); s.popscale('NOTE_BG')
