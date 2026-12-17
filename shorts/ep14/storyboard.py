@@ -28,7 +28,7 @@ def wrap(d,text,font,maxw):
 
 def _bb(im):
     g=im.convert('L').point(lambda v:255 if v<235 else 0); return g, (g.getbbox() or (0,0,im.width,im.height))
-def chest_box(name, aw, ah, chest=0.46, pad=40, maxw_ratio=1.25):
+def chest_box(name, aw, ah, chest=0.46, pad=40, maxw_ratio=1.25, shift=0, src=None):
     """crop chest-up box of aspect aw:ah, centered on the head"""
     im=Image.open(P(name)).convert('RGB'); g,bb=_bb(im); bh=bb[3]-bb[1]
     top=bb[1]-pad; hgt=int(bh*chest)+pad
@@ -36,7 +36,9 @@ def chest_box(name, aw, ah, chest=0.46, pad=40, maxw_ratio=1.25):
     reg=g.crop((0,bb[1],im.width,bb[1]+int(bh*chest))).getbbox()
     w=max(hgt*aw/ah, (reg[2]-reg[0])+2*pad); w=min(w, hgt*aw/ah*maxw_ratio); h=w*ah/aw
     cx=min(max(hc,(reg[0]+reg[2])/2 - 0),hc) if False else (hc+(reg[0]+reg[2])/2)/2
+    top+=int(shift*h)
     box=(int(cx-w/2),int(top),int(cx+w/2),int(top+h))
+    if src: im=Image.open(P(src)).convert('RGB')
     out=Image.new('RGB',(box[2]-box[0],box[3]-box[1]),'white'); out.paste(im.crop(box).convert('RGB'),(0,0))
     # crop() pads outside with black: repaint outside-image regions white
     ox,oy=-box[0],-box[1]; m=Image.new('L',out.size,255); ImageDraw.Draw(m).rectangle((ox,oy,ox+im.width-1,oy+im.height-1),fill=0); out.paste('white',mask=m)
@@ -153,9 +155,9 @@ def chat(title, msgs, clock='7:51', input_text=None, title_hl=False, profile='cl
     if dim: img=ImageEnhance.Brightness(img).enhance(0.45)
     return img
 
-def videocall(big, small, sub, think=None, share=None, big_label='', small_label='', who=''):
+def videocall(big, small, sub, think=None, share=None, big_label='', small_label='', who='', shift=0, src=None):
     img=Image.new('RGB',(W,H),(38,42,50))
-    b=chest_box(big,W,1380,chest=0.36,pad=60,maxw_ratio=1.0); img.paste(b,(0,260))
+    b=chest_box(big,W,1380,chest=0.36,pad=60,maxw_ratio=1.0,shift=shift,src=src); img.paste(b,(0,260))
     d=ImageDraw.Draw(img)
     d.rectangle((0,0,W,260),fill=(38,42,50))
     d.text((540,120),'롱탕임 노씨',font=F('Bold',50),fill='white',anchor='mm')
@@ -168,8 +170,9 @@ def videocall(big, small, sub, think=None, share=None, big_label='', small_label
     img.paste(sm,(X,Y),mask); d.rounded_rectangle((X-4,Y-4,X+pw+3,Y+ph+3),32,outline='white',width=6)
     if big_label: d.rounded_rectangle((40,290,40+d.textlength(big_label,font=F('SemiBold',30))+40,340),20,fill=(0,0,0)); d.text((60,296),big_label,font=F('SemiBold',30),fill='white')
     if share:
-        d.rounded_rectangle((60,760,640,900),30,fill='white',outline=(200,205,212),width=3); d.rounded_rectangle((84,786,164,874),16,fill=(200,50,50)); d.text((124,830),'PDF',font=F('Bold',26),fill='white',anchor='mm')
-        d.text((190,800),share,font=F('SemiBold',38),fill=INK); d.text((190,848),'화면 공유 중',font=F('Regular',28),fill=GREY)
+        sx,sy=440,1180
+        d.rounded_rectangle((sx,sy,sx+580,sy+140),30,fill='white',outline=(200,205,212),width=3); d.rounded_rectangle((sx+24,sy+26,sx+104,sy+114),16,fill=(200,50,50)); d.text((sx+64,sy+70),'PDF',font=F('Bold',26),fill='white',anchor='mm')
+        d.text((sx+130,sy+40),share,font=F('SemiBold',38),fill=INK); d.text((sx+130,sy+88),'화면 공유 중',font=F('Regular',28),fill=GREY)
     if think:
         lines=wrap(d,think,F('Medium',38),700); hh=len(lines)*52
         d.ellipse((70,1130,1010,1130+hh+170),fill='white',outline=INK,width=4)
@@ -295,7 +298,7 @@ EXPB='expert.png' if os.path.exists(P('expert.png')) else 'client_gesture.png'
 add(intro_card('zz_expert_hunt.png','임대전문가 : 최수집',['동네를 돌아다니며 정보를 수집하고 사람 만나는','것을 좋아해서 돈을 쫓는 사냥꾼.']),'s05-0a','임대전문가 소개 "임대전문가 : 최수집 / 동네를 돌아다니며 정보를 수집하고 사람 만나는 것을 좋아해서 돈을 쫓는 사냥꾼." (픽셀 인서트)')
 add(intro_card('zz_expert_hunt.png','임대전문가 : 최수집',['동네를 돌아다니며 정보를 수집하고 사람 만나는','것을 좋아해서 돈을 쫓는 사냥꾼.'],'며칠 후\n(임대전문가와 수요·면적·임대료 점검 화상회의)'),'s05-0b','화면이 어두워지며 그 위에 "며칠 후 (임대전문가와 수요·면적·임대료 점검 화상회의)" 등장')
 add(videocall(EXPB,'arch_neutral.png','오~ 안녕하십니까^^',big_label='롱탕임 노씨',who='롱탕임 노씨'),'s05-1','임대전문가와 영상통화(상반신 클로즈업). 손 흔들며 인사. 대사는 하단 중앙 자막 (실제 음성 삽입 검토)')
-add(videocall('zz_arch_aha.png',EXPB,'지금 의원하고 학원으로 계획 중이에요.\n요즘 어느정도 면적이 수요가 있나요?',share='땅1 계획안.pdf',big_label='건축사',who='건축사'),'s05-2','건축사가 땅1 계획안.pdf 화면 공유하며 설명. 작은 화면은 경계선으로 구분')
+add(videocall('zz_arch_aha.png',EXPB,'지금 의원하고 학원으로 계획 중이에요.\n요즘 어느정도 면적이 수요가 있나요?',share='땅1 계획안.pdf',big_label='건축사',who='건축사',shift=0.1,src='zz_arch_aha_vc.png'),'s05-2','건축사가 땅1 계획안.pdf 화면 공유하며 설명. 작은 화면은 경계선으로 구분')
 add(videocall(EXPB,'arch_neutral.png','학원은 좀 더 넓게 원해요.\n임대료는 최근 계약 사례로 보면 블라블라',big_label='롱탕임 노씨',who='롱탕임 노씨'),'s05-3','전문가가 손으로 넓게 그리며 설명')
 add(videocall(EXPB,'arch_neutral.png','',think='학원면적과 의원 면적을 좀 조정하면 되겠고, 임대수요를 늘리려면 주변건물보다 차별성을…',big_label='롱탕임 노씨'),'s05-4','전문가가 말하는 중 건축사의 생각 말풍선')
 add(chat(N2,[('date','2026년 12월 27일 일요일')],'9:02',input_text='똑.'),'s06-1','며칠 후. 건축사가 "똑." 썼다가 지움 (입력창 타이핑 연출)')

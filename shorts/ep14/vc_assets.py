@@ -37,3 +37,5 @@ e=Image.open('sb_src/exterior.png').convert('RGB'); s=min(e.size)
 g['EXT']=e.resize((480,int(e.height*480/e.width))); g['EXT_SQ']=e.crop(((e.width-s)//2,(e.height-s)//2,(e.width+s)//2,(e.height+s)//2))
 exec(compile(open('storyboard.py').read().split('def profile_view')[1].split('def recall')[0].join(['def profile_view','']),'pv','exec'),g)
 g['profile_view']('곧 땅 사실분').save(f'{out}/pf_view.png')
+# s05-2: architect raised, "!" beside face
+cb('zz_arch_aha.png',1080,1380,chest=0.36,pad=60,maxw_ratio=1.0,shift=0.1,src='zz_arch_aha_vc.png').save(f'{out}/vc2_arch_aha_up.png')
