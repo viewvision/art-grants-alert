@@ -108,8 +108,25 @@ def smear_lines(a,b):
         i=rng.integers(len(xs)); x,y=xs[i],ys[i]; Ln=rng.integers(45,80)
         d.line((x+ux*14,y+uy*14,x+ux*(14+Ln),y+uy*(14+Ln)),fill=(25,25,25,255),width=5)
     return L
-def keyf(pose,eang,qrot,qs,ph,lk,smear_from=None):
+MB=(466,532,548,600); MC=(507,566)
+_n=np.array(neu)[...,:3].astype(int)
+_ring=np.r_[_n[MB[1],MB[0]:MB[2]],_n[MB[3]-1,MB[0]:MB[2]],_n[MB[1]:MB[3],MB[0]],_n[MB[1]:MB[3],MB[2]-1]]
+YEL=tuple(int(v) for v in np.median(_ring,0))
+print('yel',YEL)
+def mouth(img,sx,sy):
+    out=img.copy(); patch=img.crop(MB); d=ImageDraw.Draw(out)
+    oa=np.array(out); reg=oa[MB[1]:MB[3],MB[0]:MB[2]]
+    dk=ndimage.binary_dilation(reg[...,:3].astype(int).sum(2)<450,iterations=4)
+    reg[dk,:3]=YEL; oa[MB[1]:MB[3],MB[0]:MB[2]]=reg; out=Image.fromarray(oa)
+    w,h=patch.size; p2=patch.resize((max(1,int(w*sx)),max(1,int(h*sy))),Image.LANCZOS)
+    # only paste the dark stroke so the yellow fill around stays clean
+    a=np.array(p2); dark=a[...,:3].astype(int).sum(2)<300; a[...,3]=np.where(dark,255,0).astype(np.uint8)
+    out.alpha_composite(Image.fromarray(a),(int(MC[0]-p2.size[0]/2),int(MC[1]-p2.size[1]/2)))
+    return out
+MOUTH=[(1,1),(0.85,1.35),(0.85,1.35),(1,1),(1.15,0.55),(1.15,0.55),(1,1),(0.85,1.35)]
+def keyf(pose,eang,qrot,qs,ph,lk,smear_from=None,mo=(1,1)):
     ch=spinL(neu,eang,LENS_A) if pose=='A' else spinL(negB,eang,LENS_B)
+    if pose=='A': ch=mouth(ch,*mo)
     L=[wave(aura,ph), T(LN,s=1.05,c=(512,560)) if lk else LN]
     if smear_from is not None:
         g=np.array(neu if smear_from=='A' else negB); cur=np.array(ch)[...,3]>40
@@ -140,7 +157,7 @@ def frame(hrot,qrot,qs,ph,lk,ghost=None,speed=0):
     return outline(c)
 seq=[]
 Qp=[(-14,1.15),(-14,1.0),(-14,1.0),(-14,1.0),(14,1.15),(14,1.0),(14,1.0),(14,1.0)]
-for k,(qr,qs) in enumerate(Qp): seq.append(keyf('A',-k*45,qr,qs,k*1.2,k%2))
+for k,(qr,qs) in enumerate(Qp): seq.append(keyf('A',-k*45,qr,qs,k*1.2,k%2,mo=MOUTH[k]))
 out=[f.resize((840,840),Image.LANCZOS) for f in seq]
 os.makedirs(f'{D}/frames_who',exist_ok=True)
 for i,f in enumerate(out): f.save(f'{D}/frames_who/who_{i:02d}.png')
