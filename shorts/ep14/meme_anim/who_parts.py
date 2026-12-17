@@ -70,6 +70,52 @@ def spin(img,ang):
         m=Image.new('L',(2*r,2*r)); ImageDraw.Draw(m).ellipse((1,1,2*r-1,2*r-1),fill=255)
         out.paste(patch,(cx-r,cy-r),m)
     return out
+def cut_all(path):
+    im=cut(path); a=np.array(im); w=(a[...,:3].astype(int).min(2)>235); a[w,3]=0; return Image.fromarray(a)
+negB=cut_all(f'{G}/poseB_1.png'); neu=cut_all(f'{G}/neutral.png')
+def find_lens(img_b,cx,cy,r,rng=70):
+    A=np.array(neu.convert('L')).astype(float); B=np.array(img_b.convert('L')).astype(float)
+    t=A[cy-r:cy+r,cx-r:cx+r]; best=(1e18,cx,cy)
+    for y in range(cy-rng,cy+rng,2):
+        for x in range(cx-rng,cx+rng,2):
+            w=B[y-r:y+r,x-r:x+r]
+            if w.shape!=t.shape: continue
+            e=((w-t)**2).sum()
+            if e<best[0]: best=(e,x,y)
+    return best[1],best[2]
+LENS_A=[(420,476,40),(568,458,44)]
+LENS_B=[(*find_lens(negB,x,y,r),r) for x,y,r in LENS_A]
+print('lensB',LENS_B)
+def spinL(img,ang,lens):
+    out=img.copy()
+    for cx,cy,r in lens:
+        patch=img.crop((cx-r,cy-r,cx+r,cy+r)).rotate(ang,resample=Image.BICUBIC)
+        m=Image.new('L',(2*r,2*r)); ImageDraw.Draw(m).ellipse((1,1,2*r-1,2*r-1),fill=255)
+        out.paste(patch,(cx-r,cy-r),m)
+    return out
+def smear_lines(a,b):
+    A=np.array(a)[...,3]>40; B=np.array(b)[...,3]>40
+    na=A&~B; nb=B&~A
+    ya,xa=np.where(na); yb,xb=np.where(nb)
+    dx,dy=xb.mean()-xa.mean(),yb.mean()-ya.mean(); n=(dx*dx+dy*dy)**.5 or 1; ux,uy=-dx/n,-dy/n
+    sh=np.roll(np.roll(B,int(round(-ux*28)),1),int(round(-uy*28)),0)
+    edge=nb&B&~sh; ys,xs=np.where(edge)
+    L=Image.new('RGBA',(S,S)); d=ImageDraw.Draw(L); rng=np.random.default_rng(3)
+    for k in range(10):
+        i=rng.integers(len(xs)); x,y=xs[i],ys[i]; Ln=rng.integers(60,130)
+        d.line((x+ux*14,y+uy*14,x+ux*(14+Ln),y+uy*(14+Ln)),fill=(25,25,25,255),width=7)
+    return L
+def keyf(pose,eang,qrot,qs,ph,lk,smear_from=None):
+    ch=spinL(neu,eang,LENS_A) if pose=='A' else spinL(negB,eang,LENS_B)
+    L=[wave(aura,ph), T(LN,s=1.05,c=(512,560)) if lk else LN]
+    if smear_from is not None:
+        g=np.array(neu if smear_from=='A' else negB); cur=np.array(ch)[...,3]>40
+        g[...,3]=np.where(cur,0,(g[...,3]*0.6)).astype(np.uint8); L.append(Image.fromarray(g))
+        L.append(smear_lines(neu if smear_from=='A' else negB, ch))
+    L+= [ch, T(Q,qrot,(540,240),qs)]
+    c=Image.new('RGBA',(S,S))
+    for l in L: c=Image.alpha_composite(c,l)
+    return outline(c)
 def frame2(eang,qrot,qs,ph,lk):
     L=[wave(aura,ph), T(LN,s=1.05,c=(512,560)) if lk else LN, spin(neu,eang), T(Q,qrot,(540,240),qs)]
     c=Image.new('RGBA',(S,S))
@@ -90,14 +136,16 @@ def frame(hrot,qrot,qs,ph,lk,ghost=None,speed=0):
             L_=60+20*(k%2); d.line((x0-speed*(10),y,x0-speed*(10+L_),y),fill=(20,20,20,255),width=7)
     return outline(c)
 seq=[]
-Qp=[(-14,1.15),(-14,1.0),(-14,1.0),(-14,1.0),(14,1.15),(14,1.0),(14,1.0),(14,1.0)]
-for k,(qr,qs) in enumerate(Qp): seq.append(frame2(-k*45,qr,qs,k*1.2,k%2))
+for k in range(4): seq.append(keyf('A',-k*45,-14,1.15 if k==0 else 1.0,k*1.2,k%2))
+seq.append(keyf('B',-180,0,1.0,5,0,smear_from='A'))
+for k in range(4): seq.append(keyf('B',-(k+5)*45,14,1.15 if k==0 else 1.0,6+k*1.2,k%2))
+seq.append(keyf('A',0,0,1.0,11,0,smear_from='B'))
 out=[f.resize((840,840),Image.LANCZOS) for f in seq]
 os.makedirs(f'{D}/frames_who',exist_ok=True)
 for i,f in enumerate(out): f.save(f'{D}/frames_who/who_{i:02d}.png')
 bg=[Image.alpha_composite(Image.new('RGBA',(840,840),(166,186,206,255)),f).convert('RGB').resize((420,420)) for f in out]
 bg[0].save(f'{D}/sample_who_parts.gif',save_all=True,append_images=bg[1:],duration=110,loop=0)
-c=Image.new('RGB',(4*420,2*420))
-for i,b in enumerate(bg): c.paste(b,((i%4)*420,(i//4)*420))
+c=Image.new('RGB',(5*420,2*420))
+for i,b in enumerate(bg): c.paste(b,((i%5)*420,(i//5)*420))
 c.save('/tmp/claude-0/-home-user-art-grants-alert/27368d57-c81f-564a-93e3-2f7181252701/scratchpad/whoparts.png')
 print(len(out))
