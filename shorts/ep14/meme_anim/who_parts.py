@@ -25,9 +25,12 @@ auraz=ndimage.binary_dilation(src_purple|purple,iterations=6)
 qmask=srcdark&(yy<250)&(xx>440)&(xx<640)
 qmask=ndimage.binary_dilation(qmask,iterations=3)&(src.min(2)<235)
 lines=srcdark&~auraz&~ndimage.binary_dilation(qmask,iterations=25)&(yy<520)
-lab,n=ndimage.label(lines); sz=ndimage.sum(lines,lab,range(1,n+1)); lines=np.isin(lab,[i+1 for i,v in enumerate(sz) if v>400])
+lab,n=ndimage.label(lines); sz=ndimage.sum(lines,lab,range(1,n+1)); cm=ndimage.center_of_mass(lines,lab,range(1,n+1))
+lines=np.isin(lab,[i+1 for i,v in enumerate(sz) if v>500 and ((cm[i][1]-540)**2+(cm[i][0]-150)**2)>110**2])
+print('lines kept',int(lines.sum()))
 def layer(mask,rgb=src):
     return Image.fromarray(np.dstack([rgb.astype(np.uint8),(mask*255).astype(np.uint8)]))
+lq,nq=ndimage.label(qmask); szq=ndimage.sum(qmask,lq,range(1,nq+1)); keep=[i+1 for i in np.argsort(szq)[::-1][:2]]; qmask=np.isin(lq,keep)
 Q=layer(qmask); LN=layer(ndimage.binary_dilation(lines,iterations=1)&(src.sum(2)<300))
 na=np.array(neu)
 head_m=((xx-509)**2+(yy-468)**2<=232**2)&(yy<640)
@@ -101,16 +104,16 @@ def smear_lines(a,b):
     sh=np.roll(np.roll(B,int(round(-ux*28)),1),int(round(-uy*28)),0)
     edge=nb&B&~sh; ys,xs=np.where(edge)
     L=Image.new('RGBA',(S,S)); d=ImageDraw.Draw(L); rng=np.random.default_rng(3)
-    for k in range(10):
-        i=rng.integers(len(xs)); x,y=xs[i],ys[i]; Ln=rng.integers(60,130)
-        d.line((x+ux*14,y+uy*14,x+ux*(14+Ln),y+uy*(14+Ln)),fill=(25,25,25,255),width=7)
+    for k in range(5):
+        i=rng.integers(len(xs)); x,y=xs[i],ys[i]; Ln=rng.integers(45,80)
+        d.line((x+ux*14,y+uy*14,x+ux*(14+Ln),y+uy*(14+Ln)),fill=(25,25,25,255),width=5)
     return L
 def keyf(pose,eang,qrot,qs,ph,lk,smear_from=None):
     ch=spinL(neu,eang,LENS_A) if pose=='A' else spinL(negB,eang,LENS_B)
     L=[wave(aura,ph), T(LN,s=1.05,c=(512,560)) if lk else LN]
     if smear_from is not None:
         g=np.array(neu if smear_from=='A' else negB); cur=np.array(ch)[...,3]>40
-        g[...,3]=np.where(cur,0,(g[...,3]*0.6)).astype(np.uint8); L.append(Image.fromarray(g))
+        g[...,3]=np.where(cur,0,(g[...,3]*0.22)).astype(np.uint8); L.append(Image.fromarray(g))
         L.append(smear_lines(neu if smear_from=='A' else negB, ch))
     L+= [ch, T(Q,qrot,(540,240),qs)]
     c=Image.new('RGBA',(S,S))
