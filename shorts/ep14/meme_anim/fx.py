@@ -91,3 +91,14 @@ def outline(img,w=10):
     a=np.array(img)[...,3]>40; d=ndimage.binary_dilation(a,iterations=w)
     base=Image.fromarray(np.dstack([np.full((S,S,3),255,np.uint8),(d*255).astype(np.uint8)]))
     return Image.alpha_composite(base,img)
+def strip_rim(img):
+    # drop the white/light-gray sticker rim connected to the transparent outside
+    a=np.array(img); A=a[...,3]
+    light=(a[...,:3].min(2)>170)&(np.ptp(a[...,:3].astype(int),axis=2)<40)
+    out=A<40
+    reg=light|out
+    lab,_=ndimage.label(reg); keep=np.unique(lab[out&(lab>0)])
+    rim=np.isin(lab,keep)&light
+    rim=ndimage.binary_dilation(rim,iterations=1)&(a[...,:3].min(2)>140)
+    a=a.copy(); a[rim,3]=0
+    return Image.fromarray(a)

@@ -43,14 +43,14 @@ def fire():
     lines=dark&~near
     lab,n=ndimage.label(lines); sz=ndimage.sum(lines,lab,range(1,n+1)); lines=np.isin(lab,[i+1 for i,v in enumerate(sz) if v>150])
     lines=ndimage.binary_dilation(lines,iterations=1)&(a[...,:3].sum(2)<500)
-    base,LN=remove(im,lines,10); FL=sprite(im,with_rim(im,flame))
+    base,LN=remove(im,lines,10); base=strip_rim(base); FL=sprite(im,flame&~white(a))
     fr=[]
     for k in range(8):
         b=base
         for (cx,cy) in [(270,268),(345,268)]: b=disc(b,cx,cy,22,s=[1.0,1.15,1.05,1.2][k%4])
         L=[T(FL,s=1+0.02*(k%2),sy=1+[0.0,0.05,0.02,0.06][k%4],c=(512,960)), wave(b,k*1.3,amp=0) if False else b]
         L.append(T(LN,s=1.035 if k%2 else 1.0,c=(512,560)))
-        fr.append(stack(L))
+        fr.append(strip_rim(stack(L)))
     # flame flicker drawn behind: alpha composite flame grown under base
     sheet('fire',save('fire',fr))
 
