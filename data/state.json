@@ -3697,6 +3697,42 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66606",
       "date": "2026.12.14 - 2027.01.08",
       "first_seen": "2026-12-16"
+    },
+    "GOKAMS_NEWS_20261216045715002": {
+      "title": "2027 지역전시 유통지원 <유형1 전시콘텐츠-공간매칭 지원> 전시콘텐츠 모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=GOKAMS_NEWS_20261216045715002",
+      "date": "2026.12.15 - 2027.01.08",
+      "first_seen": "2026-12-17"
+    },
+    "S66652": {
+      "title": "2026년 학교예술강사 지원사업 및 기획사업 운영기관 공모 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66652",
+      "date": "2026.12.15 - 2026.12.29",
+      "first_seen": "2026-12-17"
+    },
+    "S66648": {
+      "title": "2027년도 오산문화예술회관 하반기 수시 대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66648",
+      "date": "2026.12.15 - 2027.06.30",
+      "first_seen": "2026-12-17"
+    },
+    "S66647": {
+      "title": "2027년 전남문화재단 공모사업 분석 및 컨설팅데이 참여예술인(단체) 모집공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66647",
+      "date": "2026.12.15 - 2026.12.19",
+      "first_seen": "2026-12-17"
+    },
+    "S66631": {
+      "title": "2027년 상반기 군포문화예술회관 전시실 수시대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66631",
+      "date": "2026.12.15 - 2027.06.30",
+      "first_seen": "2026-12-17"
+    },
+    "S66626": {
+      "title": "2027년 상반기 용인어린이상상의숲 수시대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66626",
+      "date": "2026.12.15 - 2027.06.20",
+      "first_seen": "2026-12-17"
     }
   },
   "arko_education": {
@@ -6343,6 +6379,18 @@
       "url": "https://www.gjcf.or.kr/cf/Board/87439/detailView.do",
       "date": "2027.01.22 17:59 (D-39)",
       "first_seen": "2026-12-14"
+    },
+    "https://www.jfac.kr/notification/notice": {
+      "title": "청년 문화예술 처음발표 지원",
+      "url": "https://www.jfac.kr/notification/notice",
+      "date": "2027.01.11 17:59 (D-25)",
+      "first_seen": "2026-12-17"
+    },
+    "https://jfac.kr/notification": {
+      "title": "예술발표지원_개인_공연예술(신진/진입)",
+      "url": "https://jfac.kr/notification",
+      "date": "2027.01.11 17:59 (D-25)",
+      "first_seen": "2026-12-17"
     }
   },
   "nabi": {
@@ -12709,6 +12757,24 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96114",
       "date": "2026-12-16",
       "first_seen": "2026-12-16"
+    },
+    "96137": {
+      "title": "[(재)동작문화재단] 2027 꿈의 무용단 코디네이터 채용 공고 (서울 동작구 장승배기로 161 (노량진동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96137",
+      "date": "2026-12-17",
+      "first_seen": "2026-12-17"
+    },
+    "96136": {
+      "title": "[(재)동작문화재단] 2027 꿈의 무용단 코디네이터 채용 공고 (서울 동작구 장승배기로 161 (노량진동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96136",
+      "date": "2026-12-17",
+      "first_seen": "2026-12-17"
+    },
+    "96127": {
+      "title": "[예술의전당] 2026년도 5차 예술의전당 직원 블라인드 채용 (13개 분야, 28명 채용) (서울 서초구 남부순환로 2406 (서초동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96127",
+      "date": "2026-12-16",
+      "first_seen": "2026-12-17"
     }
   },
   "wevity": {
@@ -13599,6 +13665,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112945",
       "date": "D-14 접수중",
       "first_seen": "2026-12-16"
+    },
+    "112952": {
+      "title": "2027 RE:SSO 스토리 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112952",
+      "date": "D-25 접수예정",
+      "first_seen": "2026-12-17"
     }
   },
   "artspoon": {
@@ -17611,6 +17683,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112881",
       "date": "D-25 접수예정",
       "first_seen": "2026-12-16"
+    },
+    "112907": {
+      "title": "YCU 숏폼 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112907",
+      "date": "D-9 접수중",
+      "first_seen": "2026-12-17"
     }
   },
   "accf": {

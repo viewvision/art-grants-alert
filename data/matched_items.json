@@ -1,5 +1,55 @@
 [
   {
+    "site": "ncas",
+    "site_label": "국가문화예술지원시스템",
+    "id": "https://www.jfac.kr/notification/notice",
+    "title": "청년 예술인 성장 지원",
+    "url": "https://www.jfac.kr/notification/notice",
+    "date": "2027.01.11 17:59 (D-25)",
+    "image": null,
+    "first_seen": "2026-12-17"
+  },
+  {
+    "site": "ncas",
+    "site_label": "국가문화예술지원시스템",
+    "id": "https://jfac.kr/notification",
+    "title": "예술발표지원_단체_시각예술(중견/성장)_확장형",
+    "url": "https://jfac.kr/notification",
+    "date": "2027.01.11 17:59 (D-25)",
+    "image": null,
+    "first_seen": "2026-12-17"
+  },
+  {
+    "site": "artmore",
+    "site_label": "아트모아",
+    "id": "96127",
+    "title": "[예술의전당] 2026년도 5차 예술의전당 직원 블라인드 채용 (13개 분야, 28명 채용) (서울 서초구 남부순환로 2406 (서초동))",
+    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96127",
+    "date": "2026-12-16",
+    "image": null,
+    "first_seen": "2026-12-17"
+  },
+  {
+    "site": "wevity",
+    "site_label": "위비티",
+    "id": "112952",
+    "title": "2027 RE:SSO 스토리 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112952",
+    "date": "D-25 접수예정",
+    "image": null,
+    "first_seen": "2026-12-17"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "112907",
+    "title": "YCU 숏폼 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112907",
+    "date": "D-9 접수중",
+    "image": null,
+    "first_seen": "2026-12-17"
+  },
+  {
     "site": "artnuri",
     "site_label": "아트누리",
     "id": "S66652",
@@ -2948,55 +2998,5 @@
     "date": "D-44 접수중",
     "image": null,
     "first_seen": "2026-10-28"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "SFAC_NOTICE_20261024043800001",
-    "title": "2026년 서울국제예술포럼 SAFT 개최 안내",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261024043800001",
-    "date": "2026.10.23 - 2026.11.10",
-    "image": null,
-    "first_seen": "2026-10-27"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "S65746",
-    "title": "2027년 충북갤러리 서울관 시·군문화예술기관 협력 초대전 공모 공고",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S65746",
-    "date": "2026.10.27 - 2026.11.18",
-    "image": null,
-    "first_seen": "2026-10-27"
-  },
-  {
-    "site": "bojo",
-    "site_label": "e나라도움(보조금통합포털)",
-    "id": "20250447966",
-    "title": "2026년 사회적경제기업 시설장비 지원사업",
-    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=20250447966",
-    "date": "2026.10.23. ~ 2026.10.28.",
-    "image": null,
-    "first_seen": "2026-10-27"
-  },
-  {
-    "site": "gokams",
-    "site_label": "예술경영지원센터",
-    "id": "4593",
-    "title": "2027년 대표공연 콘텐츠 지역유통 지원사업 공모 안내",
-    "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4593&page=1&txtKeyword=&ddlKeyfield=T",
-    "date": "2026-10-26",
-    "image": null,
-    "first_seen": "2026-10-27"
-  },
-  {
-    "site": "gokams",
-    "site_label": "예술경영지원센터",
-    "id": "4592",
-    "title": "2027년 공연예술 지역유통 지원사업 공모 안내",
-    "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4592&page=1&txtKeyword=&ddlKeyfield=T",
-    "date": "2026-10-26",
-    "image": null,
-    "first_seen": "2026-10-27"
   }
 ]
