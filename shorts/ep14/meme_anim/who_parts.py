@@ -39,6 +39,15 @@ HAND=Image.fromarray(np.where(hand_m[...,None],na,0).astype(np.uint8))
 bm=(na[...,3]>0)&~(head_m&(yy<600))
 BODY=Image.fromarray(np.where(bm[...,None],na,0).astype(np.uint8))
 PIV=(509,640)
+from scipy.ndimage import map_coordinates
+def bend(img,ang,y0=500,y1=670):
+    # puppet-style bend: full rotation above y0, fading to none at y1 (no hard cut at the neck)
+    a=np.array(img).astype(float); th=np.deg2rad(ang)
+    t=np.clip((y1-yy)/(y1-y0),0,1); w=t*t*(3-2*t); th=th*w
+    dx=xx-PIV[0]; dy=yy-PIV[1]
+    sx=PIV[0]+dx*np.cos(th)-dy*np.sin(th); sy=PIV[1]+dx*np.sin(th)+dy*np.cos(th)
+    out=np.stack([map_coordinates(a[...,c],[sy,sx],order=1,cval=0) for c in range(4)],-1)
+    return Image.fromarray(np.clip(out,0,255).astype(np.uint8))
 def wave(img,ph,amp=6):
     a=np.array(img); out=np.zeros_like(a)
     for y in range(S):
@@ -58,10 +67,9 @@ def frame(hrot,qrot,qs,ph,lk,ghost=None,speed=0):
     L=[wave(aura,ph)]
     if lk: L.append(T(LN,s=1.04,c=(512,560)))
     else: L.append(LN)
-    L.append(BODY)
     if ghost is not None:
-        g=np.array(T(HEAD,ghost,PIV)); g[...,3]=(g[...,3]*0.35).astype(np.uint8); L.append(Image.fromarray(g))
-    L.append(T(HEAD,hrot,PIV)); L.append(HAND); L.append(T(Q,qrot,(540,240),qs))
+        g=np.array(bend(neu,ghost)); g[...,3]=(g[...,3]*0.35).astype(np.uint8); L.append(Image.fromarray(g))
+    L.append(bend(neu,hrot)); L.append(T(Q,qrot,(540,240),qs))
     c=Image.new('RGBA',(S,S))
     for l in L: c=Image.alpha_composite(c,l)
     if speed:
