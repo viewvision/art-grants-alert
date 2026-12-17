@@ -123,10 +123,10 @@ def mouth(img,sx,sy):
     a=np.array(p2); dark=a[...,:3].astype(int).sum(2)<300; a[...,3]=np.where(dark,255,0).astype(np.uint8)
     out.alpha_composite(Image.fromarray(a),(int(MC[0]-p2.size[0]/2),int(MC[1]-p2.size[1]/2)))
     return out
-MOUTH=[(1,1),(0.85,1.35),(0.85,1.35),(1,1),(1.15,0.55),(1.15,0.55),(1,1),(0.85,1.35)]
+MOUTH=[(1,1)]*8
 def keyf(pose,eang,qrot,qs,ph,lk,smear_from=None,mo=(1,1)):
     ch=spinL(neu,eang,LENS_A) if pose=='A' else spinL(negB,eang,LENS_B)
-    if pose=='A': ch=mouth(ch,*mo)
+    pass
     L=[wave(aura,ph), T(LN,s=1.05,c=(512,560)) if lk else LN]
     if smear_from is not None:
         g=np.array(neu if smear_from=='A' else negB); cur=np.array(ch)[...,3]>40
