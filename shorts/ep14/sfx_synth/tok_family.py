@@ -18,3 +18,15 @@ def seq(*items):
 save('sfx_who_tok.wav', seq((0,tok(900)), (0.15,tok(1010,0.035,0.16,1.25))))
 # 아하!: quick rising "톡톡톡" into a brighter, longer final tok
 save('sfx_aha_tok.wav', seq((0,tok(900)*0.7),(0.07,tok(1135)*0.8),(0.14,tok(1350)*0.9),(0.21,tok(1800,0.06,0.3))))
+rng=np.random.default_rng(7)
+# 식은땀: slow falling "톡.. 톡.. 토옥↘"
+save('sfx_sweat_tok.wav', seq((0,tok(1350)),(0.18,tok(1135)),(0.36,tok(900,0.05,0.25,0.7))))
+# 주먹불끈: fast rising burst "다다다닥↗" ending on a strong tok
+save('sfx_fire_tok.wav', seq(*[(i*0.045,tok(700*1.12**i)*(0.6+0.05*i)) for i in range(7)],(0.33,tok(1900,0.05,0.25)*1.1)))
+# 물개박수: pitter-patter cluster of toks (clapping rhythm), ~1.1s
+claps=[(i*0.11+rng.uniform(-0.01,0.01), tok(rng.uniform(1000,1300),0.01)*rng.uniform(0.7,1.0)) for i in range(10)]
+save('sfx_clap_tok.wav', seq(*claps))
+# 질주: rapid alternating toks with a downward glide at the end "다다다다-슝"
+save('sfx_run_tok.wav', seq(*[(i*0.035,tok(1200 if i%2 else 1000)*0.8) for i in range(8)],(0.3,tok(1600,0.06,0.25,0.5))))
+# 수줍음: soft high twinkle "또롱 또롱"
+save('sfx_shy_tok.wav', seq((0,tok(1600,0.03)*0.6),(0.09,tok(2000,0.03)*0.6),(0.3,tok(1700,0.03)*0.5),(0.39,tok(2150,0.05,0.2)*0.5)), peak=0.5)
