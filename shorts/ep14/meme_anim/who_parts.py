@@ -139,16 +139,14 @@ def frame(hrot,qrot,qs,ph,lk,ghost=None,speed=0):
             L_=60+20*(k%2); d.line((x0-speed*(10),y,x0-speed*(10+L_),y),fill=(20,20,20,255),width=7)
     return outline(c)
 seq=[]
-for k in range(4): seq.append(keyf('A',-k*45,-14,1.15 if k==0 else 1.0,k*1.2,k%2))
-seq.append(keyf('B',-180,0,1.0,5,0,smear_from='A'))
-for k in range(4): seq.append(keyf('B',-(k+5)*45,14,1.15 if k==0 else 1.0,6+k*1.2,k%2))
-seq.append(keyf('A',0,0,1.0,11,0,smear_from='B'))
+Qp=[(-14,1.15),(-14,1.0),(-14,1.0),(-14,1.0),(14,1.15),(14,1.0),(14,1.0),(14,1.0)]
+for k,(qr,qs) in enumerate(Qp): seq.append(keyf('A',-k*45,qr,qs,k*1.2,k%2))
 out=[f.resize((840,840),Image.LANCZOS) for f in seq]
 os.makedirs(f'{D}/frames_who',exist_ok=True)
 for i,f in enumerate(out): f.save(f'{D}/frames_who/who_{i:02d}.png')
 bg=[Image.alpha_composite(Image.new('RGBA',(840,840),(166,186,206,255)),f).convert('RGB').resize((420,420)) for f in out]
 bg[0].save(f'{D}/sample_who_parts.gif',save_all=True,append_images=bg[1:],duration=110,loop=0)
-c=Image.new('RGB',(5*420,2*420))
-for i,b in enumerate(bg): c.paste(b,((i%5)*420,(i//5)*420))
+c=Image.new('RGB',(4*420,2*420))
+for i,b in enumerate(bg): c.paste(b,((i%4)*420,(i//4)*420))
 c.save('/tmp/claude-0/-home-user-art-grants-alert/27368d57-c81f-564a-93e3-2f7181252701/scratchpad/whoparts.png')
 print(len(out))
