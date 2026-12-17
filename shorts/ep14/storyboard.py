@@ -226,6 +226,20 @@ def title_card(text):
     for i,l in enumerate(lines): d.text((540,y0+i*90),l,font=f,fill='white',anchor='mm')
     return img
 
+def intro_card(dim=False):
+    bg=(239,239,239)
+    img=Image.new('RGB',(W,H),bg); d=ImageDraw.Draw(img)
+    pic=Image.open(os.path.join(SRC,'zz_arch_plan.png')).convert('RGB').resize((760,760),Image.LANCZOS)
+    img.paste(pic,(160,520))
+    fb=F('Bold',48); fr=F('Regular',44)
+    d.text((130,1350),'건축사 : 나건축',font=fb,fill=(20,20,20))
+    d.text((130,1420),'설계를 통해 사업성을 검토하고 건물과 사업의 가치를',font=fr,fill=(20,20,20))
+    d.text((130,1480),'동시에 높이는 전문가',font=fr,fill=(20,20,20))
+    if dim:
+        img=Image.blend(img,Image.new('RGB',(W,H),(250,250,250)),0.65); d=ImageDraw.Draw(img)
+        d.text((540,900),'며칠 후',font=F('Bold',120),fill=(0,0,0),anchor='mm')
+    return img
+
 def stamp(img,text):
     d=ImageDraw.Draw(img); f=F('Bold',60); tw=d.textlength(text,font=f)
     d.rounded_rectangle((540-tw/2-40,860,540+tw/2+40,980),40,fill=(0,0,0)); d.text((540,920),text,font=f,fill='white',anchor='mm')
@@ -271,7 +285,8 @@ s02b=s02+[('R','놉!!',''),('R','오히려 굿!!',''),('R','땅을 한번 볼까
 add(chat(N1,s02b,'7:53'),'s02-3','건축사 답장 4개 말풍선으로 하나씩 팝 → 주먹 불끈 짤')
 s02c=[('L','호호 역시 건축사님과는 말이 통할거라고 생각했어요. 후보지는 두군데에요.','오후 7:55'),('file','땅1.zip','L'),('file','땅2.zip','L'),('R','음. 딱봐도 땅1이 느좋.\n둘다 살펴보고 톡 드릴께요.','오후 7:58')]
 add(chat(N1,s02c,'7:58'),'s02-4','후보지 땅1.zip, 땅2.zip 업로드 → "딱봐도 땅1이 느좋"')
-add(title_card('며칠 후'),'s03-1','블랙 간지화면 "며칠 후"')
+add(intro_card(),'s03-1a','건축사 소개 "건축사 : 나건축 / 설계를 통해 사업성을 검토하고 건물과 사업의 가치를 동시에 높이는 전문가" (밤샘 사업계획 검토 이미지)')
+add(intro_card(True),'s03-1b','화면이 흐려지며 중앙에 "며칠 후" 등장')
 add(note(chat(N2,[('date','2026년 12월 20일 일요일')],'10:12'),'대화방 이름 변경: 곧 땅 사실분'),'s03-2','대화방 이름이 "곧 땅 사실분"으로 바뀜. 줌인 없이 지문으로 강조 (웃음 포인트)')
 s04=[('date','2026년 12월 20일 일요일'),('R','똑똑','오전 10:12'),('file','사업성검토.ppt','R'),('L','똑똑??;;;\n건축사님 연식이 ㅋㅋㅋ','오전 10:13',N2),('img',J_SWEAT,'R')]
 add(chat(N2,s04,'10:13'),'s04-1','"똑똑" + 사업성검토.ppt → "연식이 ㅋㅋㅋ" + 건축사 땀 짤')
