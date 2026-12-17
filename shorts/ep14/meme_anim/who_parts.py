@@ -1,0 +1,85 @@
+# '누구?' 짤 부위별 애니: 오라(일렁임) / 효과선(깜빡) / 몸(고정) / 고개(턱 축으로 갸웃) / 손(위) / 물음표(따로 흔들)
+import numpy as np, os
+from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage
+D=os.path.dirname(os.path.abspath(__file__)); G=f'{D}/../gen/who_parts'; S=1024
+def cut(path,keep=None):
+    a=np.array(Image.open(path).convert('RGB')).astype(int)
+    white=(a.min(2)>235)
+    lab,_=ndimage.label(white); border=set(np.unique(np.r_[lab[0],lab[-1],lab[:,0],lab[:,-1]]))-{0}
+    bg=np.isin(lab,list(border))
+    al=(~bg).astype(np.uint8)*255
+    if keep is not None: al[~keep]=0
+    return Image.fromarray(np.dstack([a.astype(np.uint8),al]))
+src=np.array(Image.open(f'{G}/src.png').convert('RGB')).astype(int)
+yy,xx=np.mgrid[0:S,0:S]
+neu=cut(f'{G}/neutral.png')
+aura_a=np.array(Image.open(f'{G}/aura.png').convert('RGB')).astype(int)
+purple=(aura_a[...,2]>100)&(aura_a[...,0]<140)&(aura_a[...,1]<100)
+purple=ndimage.binary_opening(purple,iterations=2)
+aura=Image.fromarray(np.dstack([np.full((S,S),94,np.uint8),np.full((S,S),66,np.uint8),np.full((S,S),146,np.uint8),(purple*255).astype(np.uint8)]))
+# decorations from original: black strokes outside the aura
+srcdark=src.sum(2)<200
+src_purple=(src[...,2]>100)&(src[...,0]<140)&(src[...,1]<100)
+auraz=ndimage.binary_dilation(src_purple|purple,iterations=6)
+qmask=srcdark&(yy<250)&(xx>440)&(xx<640)
+qmask=ndimage.binary_dilation(qmask,iterations=3)&(src.min(2)<235)
+lines=srcdark&~auraz&~ndimage.binary_dilation(qmask,iterations=25)&(yy<520)
+lab,n=ndimage.label(lines); sz=ndimage.sum(lines,lab,range(1,n+1)); lines=np.isin(lab,[i+1 for i,v in enumerate(sz) if v>400])
+def layer(mask,rgb=src):
+    return Image.fromarray(np.dstack([rgb.astype(np.uint8),(mask*255).astype(np.uint8)]))
+Q=layer(qmask); LN=layer(ndimage.binary_dilation(lines,iterations=1)&(src.sum(2)<300))
+na=np.array(neu)
+head_m=((xx-509)**2+(yy-468)**2<=232**2)&(yy<640)
+arm=(xx>690)&(xx<770)&(yy>380)&(yy<460)
+head_m=(head_m|arm)&(na[...,3]>0)
+hand_m=(xx>390)&(xx<625)&(yy>600)&(na[...,3]>0)&~((xx-509)**2+(yy-468)**2<=200**2)
+HEAD=Image.fromarray(np.where(head_m[...,None],na,0).astype(np.uint8))
+HAND=Image.fromarray(np.where(hand_m[...,None],na,0).astype(np.uint8))
+bm=(na[...,3]>0)&~(head_m&(yy<600))
+BODY=Image.fromarray(np.where(bm[...,None],na,0).astype(np.uint8))
+PIV=(509,640)
+def wave(img,ph,amp=6):
+    a=np.array(img); out=np.zeros_like(a)
+    for y in range(S):
+        sh=int(amp*np.sin(y/40+ph)*(1-y/S)); out[y]=np.roll(a[y],sh,0)
+    return Image.fromarray(out)
+def T(img,rot=0,c=(512,512),s=1,dx=0,dy=0):
+    if s!=1:
+        w=int(S*s); r=img.resize((w,w),Image.LANCZOS); o=Image.new('RGBA',(S,S)); o.paste(r,(int(c[0]-c[0]*s),int(c[1]-c[1]*s)),r); img=o
+    if rot: img=img.rotate(rot,resample=Image.BICUBIC,center=c)
+    if dx or dy: o=Image.new('RGBA',(S,S)); o.paste(img,(dx,dy),img); img=o
+    return img
+def outline(img,w=10):
+    a=np.array(img)[...,3]>40; d=ndimage.binary_dilation(a,iterations=w)
+    base=Image.fromarray(np.dstack([np.full((S,S,3),255,np.uint8),(d*255).astype(np.uint8)]))
+    return Image.alpha_composite(base,img)
+def frame(hrot,qrot,qs,ph,lk,ghost=None,speed=0):
+    L=[wave(aura,ph)]
+    if lk: L.append(T(LN,s=1.04,c=(512,560)))
+    else: L.append(LN)
+    L.append(BODY)
+    if ghost is not None:
+        g=np.array(T(HEAD,ghost,PIV)); g[...,3]=(g[...,3]*0.35).astype(np.uint8); L.append(Image.fromarray(g))
+    L.append(T(HEAD,hrot,PIV)); L.append(HAND); L.append(T(Q,qrot,(540,240),qs))
+    c=Image.new('RGBA',(S,S))
+    for l in L: c=Image.alpha_composite(c,l)
+    if speed:
+        d=ImageDraw.Draw(c); x0=300 if speed>0 else 724
+        for k,y in enumerate([330,400,470,540]):
+            L_=60+20*(k%2); d.line((x0-speed*(10),y,x0-speed*(10+L_),y),fill=(20,20,20,255),width=7)
+    return outline(c)
+seq=[]
+for k in range(3): seq.append(frame(9,-12,1.0 if k else 1.15,k*1.3,k%2))
+seq.append(frame(0,0,1.0,4.0,0,ghost=9,speed=1))
+for k in range(3): seq.append(frame(-9,12,1.0 if k else 1.15,5+k*1.3,k%2))
+seq.append(frame(0,0,1.0,9.0,0,ghost=-9,speed=-1))
+out=[f.resize((840,840),Image.LANCZOS) for f in seq]
+os.makedirs(f'{D}/frames_who',exist_ok=True)
+for i,f in enumerate(out): f.save(f'{D}/frames_who/who_{i:02d}.png')
+bg=[Image.alpha_composite(Image.new('RGBA',(840,840),(166,186,206,255)),f).convert('RGB').resize((420,420)) for f in out]
+bg[0].save(f'{D}/sample_who_parts.gif',save_all=True,append_images=bg[1:],duration=110,loop=0)
+c=Image.new('RGB',(4*420,2*420))
+for i,b in enumerate(bg): c.paste(b,((i%4)*420,(i//4)*420))
+c.save('/tmp/claude-0/-home-user-art-grants-alert/27368d57-c81f-564a-93e3-2f7181252701/scratchpad/whoparts.png')
+print(len(out))
