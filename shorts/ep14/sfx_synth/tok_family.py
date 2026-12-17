@@ -30,3 +30,6 @@ save('sfx_clap_tok.wav', seq(*claps))
 save('sfx_run_tok.wav', seq(*[(i*0.035,tok(1200 if i%2 else 1000)*0.8) for i in range(8)],(0.3,tok(1600,0.06,0.25,0.5))))
 # 수줍음: soft high twinkle "또롱 또롱"
 save('sfx_shy_tok.wav', seq((0,tok(1600,0.03)*0.6),(0.09,tok(2000,0.03)*0.6),(0.3,tok(1700,0.03)*0.5),(0.39,tok(2150,0.05,0.2)*0.5)), peak=0.5)
+# 웃음 포인트 (ㅋㅋㅋ): bouncy laugh-cadence toks, high then tumbling down
+lp=[1700,1900,1600,1800,1500,1650,1350]
+save('sfx_laugh_tok.wav', seq(*[(i*0.075+(0.02 if i%2 else 0), tok(f,0.018)*(1-0.06*i)) for i,f in enumerate(lp)]))
