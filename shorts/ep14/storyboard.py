@@ -217,6 +217,12 @@ def note(img,text,y=1670):
     d.rounded_rectangle((540-tw/2-36,y,540+tw/2+36,y+80),20,fill=(230,60,60)); d.text((540,y+40),text,font=f,fill='white',anchor='mm')
     return img
 
+def title_card(text):
+    img=Image.new('RGB',(W,H),(0,0,0)); d=ImageDraw.Draw(img); f=F('Bold',64)
+    lines=text.split('\n'); y0=960-len(lines)*45
+    for i,l in enumerate(lines): d.text((540,y0+i*90),l,font=f,fill='white',anchor='mm')
+    return img
+
 def stamp(img,text):
     d=ImageDraw.Draw(img); f=F('Bold',60); tw=d.textlength(text,font=f)
     d.rounded_rectangle((540-tw/2-40,860,540+tw/2+40,980),40,fill=(0,0,0)); d.text((540,920),text,font=f,fill='white',anchor='mm')
@@ -262,14 +268,15 @@ s02b=s02+[('R','놉!!',''),('R','오히려 굿!!',''),('R','땅을 한번 볼까
 add(chat(N1,s02b,'7:53'),'s02-3','건축사 답장 4개 말풍선으로 하나씩 팝 → 주먹 불끈 짤')
 s02c=[('L','호호 역시 건축사님과는 말이 통할거라고 생각했어요. 후보지는 두군데에요.','오후 7:55'),('file','땅1.zip','L'),('file','땅2.zip','L'),('R','음. 딱봐도 땅1이 느좋.\n둘다 살펴보고 톡 드릴께요.','오후 7:58')]
 add(chat(N1,s02c,'7:58'),'s02-4','후보지 땅1.zip, 땅2.zip 업로드 → "딱봐도 땅1이 느좋"')
-add(stamp(chat(N1,s02c,'7:58',dim=True),'며칠 후'),'s03-1','"며칠 후" 전환')
+add(title_card('며칠 후'),'s03-1','블랙 간지화면 "며칠 후"')
 add(note(chat(N2,[('date','2026년 12월 20일 일요일')],'10:12'),'대화방 이름 변경: 곧 땅 사실분'),'s03-2','대화방 이름이 "곧 땅 사실분"으로 바뀜. 줌인 없이 지문으로 강조 (웃음 포인트)')
 s04=[('date','2026년 12월 20일 일요일'),('R','똑똑','오전 10:12'),('file','사업성검토.ppt','R'),('L','똑똑??;;;\n건축사님 연식이 ㅋㅋㅋ','오전 10:13',N2),('img',J_SWEAT,'R')]
 add(chat(N2,s04,'10:13'),'s04-1','"똑똑" + 사업성검토.ppt → "연식이 ㅋㅋㅋ" + 건축사 땀 짤')
 s04b=[('R','역시 땅1 여기가 낫겠어요.\n아파트랑 학교가 가깝고 블라블라… 의원과 학원 중심으로 계획해보죠.\n근방의 부동산하는 지인과도 시장성검토 해볼께요.','오전 10:15'),('L','꺄악~ 건축사님\n건축사님은 전에나 지금이나 참 믿음이가네요 호호','오전 10:16',N2),('img',J_THUMB,'L')]
 add(chat(N2,s04b,'10:16'),'s04-2','땅1 계획 설명 → "꺄악~" + 건물주 엄지척 짤')
 EXPB='expert.png' if os.path.exists(P('expert.png')) else 'client_gesture.png'
-add(videocall(EXPB,'arch_neutral.png','오~ 안녕하십니까^^',big_label='롱탕임 노씨',who='롱탕임 노씨'),'s05-1','며칠 후, 임대전문가와 영상통화(상반신 클로즈업). 손 흔들며 인사. 대사는 하단 중앙 자막 (실제 음성 삽입 검토)')
+add(title_card('며칠 후,\n임대전문가와 통화'),'s05-0','블랙 간지화면 "며칠 후, 임대전문가와 통화"')
+add(videocall(EXPB,'arch_neutral.png','오~ 안녕하십니까^^',big_label='롱탕임 노씨',who='롱탕임 노씨'),'s05-1','임대전문가와 영상통화(상반신 클로즈업). 손 흔들며 인사. 대사는 하단 중앙 자막 (실제 음성 삽입 검토)')
 add(videocall('zz_arch_aha.png',EXPB,'지금 의원하고 학원으로 계획 중이에요.\n요즘 어느정도 면적이 수요가 있나요?',share='땅1 계획안.pdf',big_label='건축사',who='건축사'),'s05-2','건축사가 땅1 계획안.pdf 화면 공유하며 설명. 작은 화면은 경계선으로 구분')
 add(videocall(EXPB,'arch_neutral.png','학원은 좀 더 넓게 원해요.\n임대료는 최근 계약 사례로 보면 블라블라',big_label='롱탕임 노씨',who='롱탕임 노씨'),'s05-3','전문가가 손으로 넓게 그리며 설명')
 add(videocall(EXPB,'arch_neutral.png','',think='학원면적과 의원 면적을 좀 조정하면 되겠고, 임대수요를 늘리려면 주변건물보다 차별성을…',big_label='롱탕임 노씨'),'s05-4','전문가가 말하는 중 건축사의 생각 말풍선')

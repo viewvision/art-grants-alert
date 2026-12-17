@@ -165,8 +165,8 @@ class Gen:
         n=s._name(); L=(side=='L'); ext=fname.split('.')[-1].upper()
         col={'ZIP':[70/255,80/255,95/255,1],'PPT':[210/255,90/255,50/255,1],'PDF':[200/255,50/255,50/255,1],'JPG':[60/255,140/255,90/255,1]}.get(ext,[70/255,80/255,95/255,1])
         s.op('layer.create_shape',name=n)
-        s.op('shape.add_group',layer=n,name='bubble'); s.op('shape.add_rect',layer=n,groupIndex=1,size=[580,120],position=[290,60],roundness=36); s.op('shape.add_fill',layer=n,groupIndex=1,color=WHITE if L else YEL)
-        s.op('shape.add_group',layer=n,name='icon'); s.op('shape.add_rect',layer=n,groupIndex=2,size=[76,76],position=[62,60],roundness=18); s.op('shape.add_fill',layer=n,groupIndex=2,color=col)
+        s.op('shape.add_group',layer=n,name='icon'); s.op('shape.add_rect',layer=n,groupIndex=1,size=[76,76],position=[62,60],roundness=18); s.op('shape.add_fill',layer=n,groupIndex=1,color=col)
+        s.op('shape.add_group',layer=n,name='bubble'); s.op('shape.add_rect',layer=n,groupIndex=2,size=[580,120],position=[290,60],roundness=36); s.op('shape.add_fill',layer=n,groupIndex=2,color=WHITE if L else YEL)
         s.op('property.set',layer=n,property=['Transform','Anchor Point'],value=[0 if L else 580,0])
         s.sliders(n,'120')
         s.op('layer.set_parent',layer=n,parentLayer='FEED',jump=True)
@@ -182,11 +182,12 @@ class Gen:
     def typing(s,t0,t1,side='L'):
         """typing '…' shown at the NEXT block's slot from t0 to t1 (call right before that block)"""
         n=f'TYPING_{len(s.names)+1:02d}'; L=(side=='L')
-        s.op('layer.create_shape',name=n); s.op('shape.add_group',layer=n,name='bubble')
-        s.op('shape.add_rect',layer=n,groupIndex=1,size=[160,84],position=[80,42],roundness=42); s.op('shape.add_fill',layer=n,groupIndex=1,color=WHITE if L else YEL)
+        s.op('layer.create_shape',name=n)
         for i in range(3):
-            s.op('shape.add_group',layer=n,name=f'dot{i}'); s.op('shape.add_ellipse',layer=n,groupIndex=2+i,size=[16,16]); s.op('shape.add_fill',layer=n,groupIndex=2+i,color=[120/255,128/255,140/255,1])
+            s.op('shape.add_group',layer=n,name=f'dot{i}'); s.op('shape.add_ellipse',layer=n,groupIndex=1+i,size=[16,16]); s.op('shape.add_fill',layer=n,groupIndex=1+i,color=[120/255,128/255,140/255,1])
             s.op('expression.set',layer=n,property=['Contents',f'dot{i}','Transform','Position'],expression=f'[48+{i}*32, 42-Math.max(0,Math.sin((time*2.2-{i}*0.18)*Math.PI*2))*8]')
+        s.op('shape.add_group',layer=n,name='bubble')
+        s.op('shape.add_rect',layer=n,groupIndex=4,size=[160,84],position=[80,42],roundness=42); s.op('shape.add_fill',layer=n,groupIndex=4,color=WHITE if L else YEL)
         s.op('property.set',layer=n,property=['Transform','Anchor Point'],value=[0 if L else 160,0])
         s.op('effect.add',layer=n,matchName='ADBE Slider Control',name='top'); s.op('effect.add',layer=n,matchName='ADBE Slider Control',name='h')
         prev=json.dumps(s.names)
