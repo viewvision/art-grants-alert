@@ -63,6 +63,18 @@ def outline(img,w=10):
     a=np.array(img)[...,3]>40; d=ndimage.binary_dilation(a,iterations=w)
     base=Image.fromarray(np.dstack([np.full((S,S,3),255,np.uint8),(d*255).astype(np.uint8)]))
     return Image.alpha_composite(base,img)
+def spin(img,ang):
+    out=img.copy()
+    for cx,cy,r in [(420,476,40),(568,458,44)]:
+        patch=img.crop((cx-r,cy-r,cx+r,cy+r)).rotate(ang,resample=Image.BICUBIC)
+        m=Image.new('L',(2*r,2*r)); ImageDraw.Draw(m).ellipse((1,1,2*r-1,2*r-1),fill=255)
+        out.paste(patch,(cx-r,cy-r),m)
+    return out
+def frame2(eang,qrot,qs,ph,lk):
+    L=[wave(aura,ph), T(LN,s=1.05,c=(512,560)) if lk else LN, spin(neu,eang), T(Q,qrot,(540,240),qs)]
+    c=Image.new('RGBA',(S,S))
+    for l in L: c=Image.alpha_composite(c,l)
+    return outline(c)
 def frame(hrot,qrot,qs,ph,lk,ghost=None,speed=0):
     L=[wave(aura,ph)]
     if lk: L.append(T(LN,s=1.04,c=(512,560)))
@@ -78,10 +90,8 @@ def frame(hrot,qrot,qs,ph,lk,ghost=None,speed=0):
             L_=60+20*(k%2); d.line((x0-speed*(10),y,x0-speed*(10+L_),y),fill=(20,20,20,255),width=7)
     return outline(c)
 seq=[]
-for k in range(3): seq.append(frame(9,-12,1.0 if k else 1.15,k*1.3,k%2))
-seq.append(frame(0,0,1.0,4.0,0,ghost=9,speed=1))
-for k in range(3): seq.append(frame(-9,12,1.0 if k else 1.15,5+k*1.3,k%2))
-seq.append(frame(0,0,1.0,9.0,0,ghost=-9,speed=-1))
+Qp=[(-14,1.15),(-14,1.0),(-14,1.0),(-14,1.0),(14,1.15),(14,1.0),(14,1.0),(14,1.0)]
+for k,(qr,qs) in enumerate(Qp): seq.append(frame2(-k*45,qr,qs,k*1.2,k%2))
 out=[f.resize((840,840),Image.LANCZOS) for f in seq]
 os.makedirs(f'{D}/frames_who',exist_ok=True)
 for i,f in enumerate(out): f.save(f'{D}/frames_who/who_{i:02d}.png')
