@@ -41,9 +41,9 @@ def chest_box(name, aw, ah, chest=0.46, pad=40, maxw_ratio=1.25):
     # crop() pads outside with black: repaint outside-image regions white
     ox,oy=-box[0],-box[1]; m=Image.new('L',out.size,255); ImageDraw.Draw(m).rectangle((ox,oy,ox+im.width-1,oy+im.height-1),fill=0); out.paste('white',mask=m)
     return out.resize((aw,ah),Image.LANCZOS)
-JC={'zz_arch_scratch.png':'arch_scratch','zz_arch_aha.png':'arch_aha','zz_arch_sweat.png':'arch_sweat','arch_fist.png':'arch_fist','client_shy.png':'client_shy','zz_client_shy_cat.png':'client_shy_cat','zz_client_thumbs.png':'client_thumbs','zz_client_run.png':'client_run'}
+JC={'zz_arch_scratch.png':'jm_arch_who','zz_arch_aha.png':'jm_arch_aha','zz_arch_sweat.png':'jm_arch_sweat','arch_fist.png':'jm_arch_fire','client_shy.png':'jc_client_shy','zz_client_shy_cat.png':'jc_client_shy_cat','zz_client_thumbs.png':'jm_client_clap','zz_client_run.png':'jm_client_run'}
 def jjal(name, size=420, label=None):
-    jc=os.path.join(os.path.dirname(os.path.abspath(SRC)),'ae_assets','jc_%s.png'%JC.get(name,'-'))
+    jc=os.path.join(os.path.dirname(os.path.abspath(SRC)),'ae_assets','%s.png'%JC.get(name,'-'))
     if not label and os.path.exists(jc): return Image.open(jc).convert('RGBA').resize((size,size),Image.LANCZOS)
     _im=Image.open(P(name))
     card=_im.convert('RGB').resize((size,size),Image.LANCZOS) if _im.width==_im.height else chest_box(name,size,size)
