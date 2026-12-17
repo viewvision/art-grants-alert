@@ -226,18 +226,16 @@ def title_card(text):
     for i,l in enumerate(lines): d.text((540,y0+i*90),l,font=f,fill='white',anchor='mm')
     return img
 
-def intro_card(dim=False):
-    bg=(239,239,239)
-    img=Image.new('RGB',(W,H),bg); d=ImageDraw.Draw(img)
-    pic=Image.open(os.path.join(SRC,'zz_arch_plan.png')).convert('RGB').resize((760,760),Image.LANCZOS)
+def intro_card(pic_name,name,lines,title=None):
+    img=Image.new('RGB',(W,H),(0,0,0)); d=ImageDraw.Draw(img)
+    pic=Image.open(os.path.join(SRC,pic_name)).convert('RGB').resize((760,760),Image.NEAREST)
     img.paste(pic,(160,520))
-    fb=F('Bold',48); fr=F('Regular',44)
-    d.text((130,1350),'건축사 : 나건축',font=fb,fill=(20,20,20))
-    d.text((130,1420),'설계를 통해 사업성을 검토하고 건물과 사업의 가치를',font=fr,fill=(20,20,20))
-    d.text((130,1480),'동시에 높이는 전문가',font=fr,fill=(20,20,20))
-    if dim:
-        img=Image.blend(img,Image.new('RGB',(W,H),(250,250,250)),0.65); d=ImageDraw.Draw(img)
-        d.text((540,900),'며칠 후',font=F('Bold',120),fill=(0,0,0),anchor='mm')
+    d.text((130,1350),name,font=F('Bold',48),fill='white')
+    for k,l in enumerate(lines): d.text((130,1420+k*60),l,font=F('Regular',42),fill='white')
+    if title:
+        img=Image.blend(img,Image.new('RGB',(W,H),(0,0,0)),0.65); d=ImageDraw.Draw(img)
+        tl=title.split('\n'); y0=900-(len(tl)-1)*70
+        for k,l in enumerate(tl): d.text((540,y0+k*140),l,font=F('Bold',110 if len(tl)==1 else 84),fill='white',anchor='mm')
     return img
 
 def stamp(img,text):
@@ -285,15 +283,16 @@ s02b=s02+[('R','놉!!',''),('R','오히려 굿!!',''),('R','땅을 한번 볼까
 add(chat(N1,s02b,'7:53'),'s02-3','건축사 답장 4개 말풍선으로 하나씩 팝 → 주먹 불끈 짤')
 s02c=[('L','호호 역시 건축사님과는 말이 통할거라고 생각했어요. 후보지는 두군데에요.','오후 7:55'),('file','땅1.zip','L'),('file','땅2.zip','L'),('R','음. 딱봐도 땅1이 느좋.\n둘다 살펴보고 톡 드릴께요.','오후 7:58')]
 add(chat(N1,s02c,'7:58'),'s02-4','후보지 땅1.zip, 땅2.zip 업로드 → "딱봐도 땅1이 느좋"')
-add(intro_card(),'s03-1a','건축사 소개 "건축사 : 나건축 / 설계를 통해 사업성을 검토하고 건물과 사업의 가치를 동시에 높이는 전문가" (밤샘 사업계획 검토 이미지)')
-add(intro_card(True),'s03-1b','화면이 흐려지며 중앙에 "며칠 후" 등장')
+add(intro_card('zz_arch_plan.png','건축사 : 나건축',['설계를 통해 사업성을 검토하고 건물과 사업의','가치를 동시에 높이는 전문가.']),'s03-1a','건축사 소개 "건축사 : 나건축 / 설계를 통해 사업성을 검토하고 건물과 사업의 가치를 동시에 높이는 전문가." (픽셀 인서트)')
+add(intro_card('zz_arch_plan.png','건축사 : 나건축',['설계를 통해 사업성을 검토하고 건물과 사업의','가치를 동시에 높이는 전문가.'],'며칠 후'),'s03-1b','화면이 어두워지며 그 위에 "며칠 후" 등장')
 add(note(chat(N2,[('date','2026년 12월 20일 일요일')],'10:12'),'대화방 이름 변경: 곧 땅 사실분'),'s03-2','대화방 이름이 "곧 땅 사실분"으로 바뀜. 줌인 없이 지문으로 강조 (웃음 포인트)')
 s04=[('date','2026년 12월 20일 일요일'),('R','똑똑','오전 10:12'),('file','사업성검토.ppt','R'),('L','똑똑??;;;\n건축사님 연식이 ㅋㅋㅋ','오전 10:13',N2),('img',J_SWEAT,'R')]
 add(chat(N2,s04,'10:13'),'s04-1','"똑똑" + 사업성검토.ppt → "연식이 ㅋㅋㅋ" + 건축사 땀 짤')
 s04b=[('R','역시 땅1 여기가 낫겠어요.\n아파트랑 학교가 가깝고 블라블라… 의원과 학원 중심으로 계획해보죠.\n근방의 부동산하는 지인과도 시장성검토 해볼께요.','오전 10:15'),('L','꺄악~ 건축사님\n건축사님은 전에나 지금이나 참 믿음이가네요 호호','오전 10:16',N2),('img',J_THUMB,'L')]
 add(chat(N2,s04b,'10:16'),'s04-2','땅1 계획 설명 → "꺄악~" + 건물주 엄지척 짤')
 EXPB='expert.png' if os.path.exists(P('expert.png')) else 'client_gesture.png'
-add(title_card('며칠 후,\n임대전문가와 통화'),'s05-0','블랙 간지화면 "며칠 후, 임대전문가와 통화"')
+add(intro_card('zz_expert_hunt.png','임대전문가 : 최수집',['동네를 돌아다니며 정보를 수집하고 사람 만나는 것을','좋아해서 돈을 쫓는 사냥꾼.']),'s05-0a','임대전문가 소개 "임대전문가 : 최수집 / 동네를 돌아다니며 정보를 수집하고 사람 만나는 것을 좋아해서 돈을 쫓는 사냥꾼." (픽셀 인서트)')
+add(intro_card('zz_expert_hunt.png','임대전문가 : 최수집',['동네를 돌아다니며 정보를 수집하고 사람 만나는 것을','좋아해서 돈을 쫓는 사냥꾼.'],'며칠 후,\n임대전문가와 통화'),'s05-0b','화면이 어두워지며 "며칠 후, 임대전문가와 통화" 등장')
 add(videocall(EXPB,'arch_neutral.png','오~ 안녕하십니까^^',big_label='롱탕임 노씨',who='롱탕임 노씨'),'s05-1','임대전문가와 영상통화(상반신 클로즈업). 손 흔들며 인사. 대사는 하단 중앙 자막 (실제 음성 삽입 검토)')
 add(videocall('zz_arch_aha.png',EXPB,'지금 의원하고 학원으로 계획 중이에요.\n요즘 어느정도 면적이 수요가 있나요?',share='땅1 계획안.pdf',big_label='건축사',who='건축사'),'s05-2','건축사가 땅1 계획안.pdf 화면 공유하며 설명. 작은 화면은 경계선으로 구분')
 add(videocall(EXPB,'arch_neutral.png','학원은 좀 더 넓게 원해요.\n임대료는 최근 계약 사례로 보면 블라블라',big_label='롱탕임 노씨',who='롱탕임 노씨'),'s05-3','전문가가 손으로 넓게 그리며 설명')
