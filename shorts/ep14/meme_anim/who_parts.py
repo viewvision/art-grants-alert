@@ -62,6 +62,7 @@ def T(img,rot=0,c=(512,512),s=1,dx=0,dy=0):
     if rot: img=img.rotate(rot,resample=Image.BICUBIC,center=c)
     if dx or dy: o=Image.new('RGBA',(S,S)); o.paste(img,(dx,dy),img); img=o
     return img
+from fx import strip_rim as _strip
 def outline(img,w=10):
     a=np.array(img)[...,3]>40; d=ndimage.binary_dilation(a,iterations=w)
     base=Image.fromarray(np.dstack([np.full((S,S,3),255,np.uint8),(d*255).astype(np.uint8)]))
@@ -135,12 +136,12 @@ def keyf(pose,eang,qrot,qs,ph,lk,smear_from=None,mo=(1,1)):
     L+= [ch, T(Q,qrot,(540,240),qs)]
     c=Image.new('RGBA',(S,S))
     for l in L: c=Image.alpha_composite(c,l)
-    return outline(c)
+    return _strip(c)
 def frame2(eang,qrot,qs,ph,lk):
     L=[wave(aura,ph), T(LN,s=1.05,c=(512,560)) if lk else LN, spin(neu,eang), T(Q,qrot,(540,240),qs)]
     c=Image.new('RGBA',(S,S))
     for l in L: c=Image.alpha_composite(c,l)
-    return outline(c)
+    return _strip(c)
 def frame(hrot,qrot,qs,ph,lk,ghost=None,speed=0):
     L=[wave(aura,ph)]
     if lk: L.append(T(LN,s=1.04,c=(512,560)))
@@ -154,7 +155,7 @@ def frame(hrot,qrot,qs,ph,lk,ghost=None,speed=0):
         d=ImageDraw.Draw(c); x0=300 if speed>0 else 724
         for k,y in enumerate([330,400,470,540]):
             L_=60+20*(k%2); d.line((x0-speed*(10),y,x0-speed*(10+L_),y),fill=(20,20,20,255),width=7)
-    return outline(c)
+    return _strip(c)
 seq=[]
 Qp=[(-14,1.15),(-14,1.0),(-14,1.0),(-14,1.0),(14,1.15),(14,1.0),(14,1.0),(14,1.0)]
 for k,(qr,qs) in enumerate(Qp): seq.append(keyf('A',-k*45,qr,qs,k*1.2,k%2,mo=MOUTH[k]))

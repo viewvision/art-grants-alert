@@ -46,6 +46,7 @@ def components(im):
     sz=ndimage.sum(a,lab,range(1,n+1)); main=1+int(np.argmax(sz))
     return lab,n,main
 def save(name,frames,dur=110):
+    frames=[strip_rim(f) for f in frames]
     out=[f.resize((840,840),Image.LANCZOS) for f in frames]
     os.makedirs(f'{D}/frames_fx/{name}',exist_ok=True)
     for i,f in enumerate(out): f.save(f'{D}/frames_fx/{name}/{i:02d}.png')

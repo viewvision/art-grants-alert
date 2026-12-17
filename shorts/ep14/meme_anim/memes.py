@@ -176,7 +176,7 @@ def aha2():
         L.append(c)
         if on: L.append(glow)
         L+= [T(RAY,s=1.15 if on else 1.0,c=bc), BULB]
-        fr.append(outline(stack(L)))
+        fr.append(stack(L))
     sheet('aha',save('aha',fr))
 
 def sweat2():
@@ -203,7 +203,7 @@ def sweat2():
         L.append(c)
         for j,d in enumerate(drops):
             st=(k+j*2)%4; L.append(T(d,dy=st*12))
-        fr.append(outline(stack(L)))
+        fr.append(stack(L))
     sheet('sweat',save('sweat',fr))
 
 for n in sys.argv[1:]: globals()[n](); print(n)
