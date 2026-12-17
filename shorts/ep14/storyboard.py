@@ -213,9 +213,9 @@ def recall():
 
 def ending(base):
     img=ImageEnhance.Brightness(base).enhance(0.35).filter(ImageFilter.GaussianBlur(6)); d=ImageDraw.Draw(img)
-    d.text((540,880),'사업의 시작부터,',font=F('Bold',84),fill='white',anchor='mm')
-    d.text((540,1000),'건물의 가치까지.',font=F('Bold',84),fill='white',anchor='mm')
-    d.text((540,1140),'건축사와 함께.',font=F('Black',96),fill=YEL,anchor='mm')
+    d.text((540,860),'사업의 시작부터,',font=F('Bold',104),fill='white',anchor='mm')
+    d.text((540,972),'건물의 가치까지',font=F('Bold',104),fill='white',anchor='mm')
+    d.text((540,1100),'건축사와 함께',font=F('Black',120),fill=YEL,anchor='mm')
     return img
 
 def note(img,text,y=1640):
@@ -309,7 +309,7 @@ add(chat(N2,s06b,'9:07'),'s06-3','외관간판설치.jpg 전송 → "프필 바�
 s06c=[('sys','곧 땅 사실분님이 프로필 사진을 변경했습니다'),('L','저 그럼 땅사러 GO~~~','오전 9:08',N2),('img',J_RUN,'L')]
 add(profile_view(N2),'s06-4','(추가) 바뀐 프로필 사진 단독 화면: 외관 이미지 프로필 크게 보여주기')
 add(chat(N2,s06c,'9:08',profile='ext'),'s06-5','건물주 프로필 사진이 외관 이미지로 변경 → "땅사러 GO~~~" + 달리기 짤')
-add(ending(chat(N2,s06c,'9:08',profile='ext')),'엔딩','카피: 사업의 시작부터, 건물의 가치까지. 건축사와 함께.')
+add(ending(chat(N2,s06c,'9:08',profile='ext')),'엔딩','카피: 사업의 시작부터, 건물의 가치까지 / 건축사와 함께')
 
 for i,(im,sc,ds) in enumerate(frames,1): im.save(f"{OUT}/{i:02d}_{sc}.png")
 # sheet pages: 4 per page landscape
