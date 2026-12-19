@@ -20,7 +20,7 @@
     <section class="stage" aria-label="스토리 미리보기">
       <div class="phone" id="phone">
         <div class="empty" id="empty">
-          <p>원하는 분위기를 적고<br><strong>배경 만들기</strong>를 눌러보세요</p>
+          <p>키워드를 적고<br><strong>배경 만들기</strong>를 눌러보세요</p>
         </div>
         <canvas id="canvas" width="720" height="1280" hidden></canvas>
         <video id="video" playsinline loop muted autoplay hidden></video>
@@ -43,14 +43,18 @@
     <section class="panel">
       <form id="form">
         <label class="field">
-          <span>어떤 배경을 원하세요?</span>
-          <textarea id="description" rows="3" maxlength="300"
-            placeholder="예: 비 오는 밤 창가, 벚꽃이 흩날리는 분홍 하늘, 잔잔한 바다 위 노을"></textarea>
+          <span>키워드 (쉼표로 구분, 최대 5개)</span>
+          <input id="keywords" type="text" maxlength="160" autocomplete="off"
+            placeholder="예: 커피, 창가, 커튼">
         </label>
+        <div class="field">
+          <span>추천 키워드</span>
+          <div class="chips small" id="suggestions"></div>
+        </div>
 
         <div class="field">
-          <span>분위기</span>
-          <div class="chips" id="moods" role="radiogroup"></div>
+          <span>시간 · 빛</span>
+          <div class="chips" id="lights" role="radiogroup"></div>
         </div>
         <div class="field">
           <span>색감</span>

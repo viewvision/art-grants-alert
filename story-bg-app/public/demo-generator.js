@@ -1,26 +1,21 @@
-// 데모 모드: AI 키 없이도 분위기에 맞는 9:16 루프 배경을 캔버스로 그리고 영상으로 녹화한다.
+// 데모 모드: AI 키 없이도 시간·빛에 맞는 9:16 루프 배경을 캔버스로 그리고 영상으로 녹화한다.
 // 모든 움직임은 영상 길이(T)를 주기로 하므로 처음과 끝이 이어져 자연스럽게 반복된다.
 (function () {
   const W = 720, H = 1280, TAU = Math.PI * 2;
 
-  const MOOD_COLORS = {
-    dreamy: ['#b8a1ff', '#ffb3e6', '#8fd3ff', '#2a1b4a'],
-    calm: ['#9ad1d4', '#c7e8ca', '#f4e4c1', '#1d3b47'],
-    neon: ['#ff2fd1', '#2fe6ff', '#7b2fff', '#07040f'],
-    nature: ['#9bd770', '#f6e27f', '#4fae7b', '#13301f'],
-    retro: ['#f2a65a', '#e0607e', '#f7d488', '#3a2418'],
-    minimal: ['#e9e6e1', '#cfc8bf', '#a59d93', '#f4f2ee'],
-    luxury: ['#d4af37', '#f5e6c4', '#8c6d2c', '#120e08'],
-    party: ['#ff4d6d', '#ffd60a', '#3a86ff', '#1b0b2e'],
+  // 시간·빛별 기본 색: [벽/하늘 위, 벽/하늘 아래, 빛 색]
+  const LIGHT_COLORS = {
+    morning: ['#f4efe6', '#e6dccb', '#fff4d6'],
+    afternoon: ['#efe4d2', '#d9c7ad', '#ffe2b0'],
+    sunset: ['#f2c9a0', '#b8766a', '#ffb070'],
+    cloudy: ['#d9dcdf', '#b9bec4', '#f2f3f5'],
+    rainy: ['#9aa5ae', '#5f6b75', '#cfd8df'],
+    night: ['#1c1a22', '#0e0d12', '#ffc27a'],
+    dawn: ['#7f93b3', '#3f4d6b', '#c9d6ef'],
   };
-  const PALETTE_COLORS = {
-    pastel: ['#ffd1dc', '#c1e1ff', '#d9f2d0', '#3b3552'],
-    warm: ['#ff8a5c', '#ff5d8f', '#ffc35c', '#2b0f1a'],
-    cool: ['#4cc9f0', '#4361ee', '#80ffdb', '#0a1630'],
-    mono: ['#ffffff', '#9a9a9a', '#d0d0d0', '#0b0b0b'],
-    vivid: ['#ff006e', '#00f5d4', '#fee440', '#14001f'],
-  };
-  const MOTION_CYCLES = { slow: 1, medium: 2, dynamic: 3 };
+  // 색감 선택 시 덮어쓰기
+  const PALETTE_TINT = { pastel: '#f6d6e0', warm: '#f3c9a5', cool: '#a9bdd6', mono: null, film: '#d8c7a2' };
+  const MOTION_CYCLES = { still: 1, gentle: 1, drift: 2 };
 
   function rng(seed) {
     let s = seed >>> 0 || 1;
@@ -31,100 +26,105 @@
     return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
   }
 
-  function createScene({ mood = 'dreamy', palette = 'auto', motion = 'slow', duration = 5, seed = Date.now() }) {
-    const colors = PALETTE_COLORS[palette] || MOOD_COLORS[mood] || MOOD_COLORS.dreamy;
-    const [c1, c2, c3, base] = colors;
+  // 여백이 많은 미니멀한 장면: 빈 벽/하늘 + 천천히 움직이는 빛 하나 + 아주 적은 입자
+  function createScene({ light = 'afternoon', palette = 'auto', motion = 'gentle', duration = 5, seed = Date.now() }) {
+    const [top, bottom, glow] = LIGHT_COLORS[light] || LIGHT_COLORS.afternoon;
+    const tint = PALETTE_TINT[palette];
+    const mono = palette === 'mono';
     const cycles = MOTION_CYCLES[motion] || 1;
+    const amp = motion === 'still' ? 0.4 : 1;
     const r = rng(seed);
     const T = duration;
+    const isNight = light === 'night';
+    const windowX = 120 + r() * 300;
 
-    const blobs = Array.from({ length: mood === 'minimal' ? 3 : 5 }, (_, i) => ({
-      color: [c1, c2, c3][i % 3], x: r() * W, y: r() * H, ax: 80 + r() * 180, ay: 120 + r() * 260,
-      rad: 260 + r() * 320, ph: r() * TAU, k: 1 + Math.floor(r() * 2),
-    }));
-    const pCount = { party: 90, dreamy: 60, nature: 45, neon: 26, retro: 0, minimal: 0, luxury: 30, calm: 24 }[mood] ?? 30;
-    const parts = Array.from({ length: pCount }, () => ({
-      x: r() * W, y: r() * H, size: mood === 'neon' ? 30 + r() * 70 : 2 + r() * 5,
-      ph: r() * TAU, color: [c1, c2, c3][Math.floor(r() * 3)], drift: 0.5 + r(), rot: r() * TAU,
-    }));
+    const dust = Array.from({ length: isNight ? 10 : 22 }, () => ({ x: r() * W, y: r() * H, s: 1 + r() * 2.2, ph: r() * TAU, d: 1 + Math.floor(r() * 2) }));
+    const drops = light === 'rainy' ? Array.from({ length: 28 }, () => ({ x: r() * W, y: r() * H, len: 30 + r() * 60, k: 1 + Math.floor(r() * 2) })) : [];
 
     function draw(ctx, t) {
-      const p = (t % T) / T; // 0..1, 주기적
+      const p = (t % T) / T;
       const a = p * TAU * cycles;
-
       ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = base;
-      ctx.fillRect(0, 0, W, H);
+      ctx.filter = 'none';
 
-      // 부드러운 색 덩어리
-      ctx.globalCompositeOperation = mood === 'minimal' ? 'multiply' : 'lighter';
-      for (const b of blobs) {
-        const x = b.x + Math.sin(a * b.k + b.ph) * b.ax;
-        const y = b.y + Math.cos(a + b.ph) * b.ay;
-        const g = ctx.createRadialGradient(x, y, 0, x, y, b.rad);
-        const alpha = mood === 'minimal' ? 0.35 : mood === 'neon' ? 0.45 : 0.55;
-        g.addColorStop(0, hexA(b.color, alpha));
-        g.addColorStop(1, hexA(b.color, 0));
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, top);
+      bg.addColorStop(1, bottom);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+      if (tint) { ctx.fillStyle = hexA(tint, 0.18); ctx.fillRect(0, 0, W, H); }
+
+      if (isNight) {
+        // 한쪽 구석의 따뜻한 스탠드 불빛
+        const fl = 1 + 0.03 * Math.sin(a * 3) * amp;
+        const g = ctx.createRadialGradient(W * 0.78, H * 0.72, 0, W * 0.78, H * 0.72, 520 * fl);
+        g.addColorStop(0, hexA(glow, 0.55));
+        g.addColorStop(1, hexA(glow, 0));
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
+      } else if (light !== 'cloudy' && light !== 'dawn') {
+        // 창문 모양 빛이 벽 위로 천천히 미끄러진다
+        const shift = Math.sin(a) * 60 * amp;
+        ctx.save();
+        ctx.translate(windowX + shift, H * 0.18);
+        ctx.transform(1, 0.18, -0.25, 1, 0, 0);
+        ctx.fillStyle = hexA(glow, light === 'rainy' ? 0.18 : 0.42);
+        ctx.filter = 'blur(18px)';
+        for (const [x, y] of [[0, 0], [190, 0], [0, 290], [190, 290]]) ctx.fillRect(x, y, 170, 270);
+        ctx.restore();
+        ctx.filter = 'none';
+        // 커튼처럼 흔들리는 그림자 한 줄
+        ctx.fillStyle = 'rgba(0,0,0,0.06)';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        for (let y = 0; y <= H; y += 40) ctx.lineTo(70 + Math.sin(y / 180 + a) * 18 * amp, y);
+        ctx.lineTo(0, H);
+        ctx.fill();
+      } else {
+        // 흐린 날/새벽: 아주 옅은 안개 띠
+        const y = H * 0.55 + Math.sin(a) * 40 * amp;
+        const g = ctx.createLinearGradient(0, y - 220, 0, y + 220);
+        g.addColorStop(0, hexA(glow, 0));
+        g.addColorStop(0.5, hexA(glow, 0.35));
+        g.addColorStop(1, hexA(glow, 0));
+        ctx.fillStyle = g;
+        ctx.fillRect(0, y - 220, W, 440);
       }
 
-      // 실크 물결 (고급)
-      if (mood === 'luxury' || mood === 'calm') {
-        ctx.globalCompositeOperation = 'lighter';
-        for (let i = 0; i < 6; i++) {
-          ctx.beginPath();
-          for (let x = 0; x <= W; x += 12) {
-            const y = H * (0.3 + i * 0.09) + Math.sin(x / 140 + a + i) * 60 + Math.sin(x / 61 - a * 2 + i) * 14;
-            x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-          }
-          ctx.strokeStyle = hexA(i % 2 ? c1 : c2, 0.18);
-          ctx.lineWidth = 26 - i * 3;
-          ctx.stroke();
-        }
+      // 빗줄기 (주기 안에서 정수 바퀴만큼 내려와 루프가 끊기지 않음)
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 1.5;
+      for (const d of drops) {
+        const y = (d.y + p * H * d.k) % H;
+        ctx.beginPath();
+        ctx.moveTo(d.x, y);
+        ctx.lineTo(d.x - 4, y + d.len);
+        ctx.stroke();
       }
 
-      // 입자: 루프가 끊기지 않도록 이동량을 화면 높이의 정수배로 맞춘다
-      ctx.globalCompositeOperation = mood === 'party' ? 'source-over' : 'lighter';
-      for (const q of parts) {
-        const dir = mood === 'party' || mood === 'nature' ? 1 : -1;
-        const y = ((q.y + dir * p * H * Math.round(q.drift * cycles)) % H + H) % H;
-        const x = q.x + Math.sin(a + q.ph) * 30;
-        const tw = 0.5 + 0.5 * Math.sin(a * 2 + q.ph);
-        if (mood === 'neon') {
-          const g = ctx.createRadialGradient(x, y, 0, x, y, q.size);
-          g.addColorStop(0, hexA(q.color, 0.35 * tw + 0.1));
-          g.addColorStop(1, hexA(q.color, 0));
-          ctx.fillStyle = g;
-          ctx.fillRect(x - q.size, y - q.size, q.size * 2, q.size * 2);
-        } else if (mood === 'party') {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(q.rot + a * 2);
-          ctx.fillStyle = q.color;
-          ctx.fillRect(-q.size * 1.5, -q.size, q.size * 3, q.size * 2);
-          ctx.restore();
-        } else {
-          ctx.fillStyle = hexA('#ffffff', 0.25 + 0.6 * tw);
-          ctx.beginPath();
-          ctx.arc(x, y, q.size, 0, TAU);
-          ctx.fill();
-        }
+      // 빛 속을 떠다니는 먼지
+      for (const q of dust) {
+        const y = ((q.y - p * H * 0.25 * q.d * 4) % H + H) % H;
+        const x = q.x + Math.sin(a + q.ph) * 14;
+        ctx.fillStyle = hexA(isNight ? glow : '#ffffff', 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(a * 2 + q.ph)));
+        ctx.beginPath();
+        ctx.arc(x, y, q.s, 0, TAU);
+        ctx.fill();
       }
 
-      // 레트로 필름 그레인 + 비네팅
-      ctx.globalCompositeOperation = 'source-over';
-      if (mood === 'retro') {
-        for (let i = 0; i < 1400; i++) {
-          ctx.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.08)';
-          ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
-        }
-      }
-      const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75);
+      // 필름 느낌의 가장자리 어둡게
+      const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.8);
       v.addColorStop(0, 'rgba(0,0,0,0)');
-      v.addColorStop(1, mood === 'minimal' ? 'rgba(0,0,0,0.08)' : 'rgba(0,0,0,0.45)');
+      v.addColorStop(1, 'rgba(0,0,0,0.25)');
       ctx.fillStyle = v;
       ctx.fillRect(0, 0, W, H);
+
+      if (mono) {
+        const img = ctx.getImageData(0, 0, W, H);
+        const d = img.data;
+        for (let i = 0; i < d.length; i += 4) { const g = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; d[i] = d[i + 1] = d[i + 2] = g; }
+        ctx.putImageData(img, 0, 0);
+      }
     }
 
     return { draw, duration: T };

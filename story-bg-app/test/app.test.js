@@ -1,27 +1,37 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const http = require('node:http');
-const { buildPrompt, options, MAX_USER_TEXT } = require('../lib/prompt');
+const { buildPrompt, parseKeywords, options } = require('../lib/prompt');
 
-test('프롬프트에 세로/글자없음 조건과 사용자 설명이 들어간다', () => {
-  const { prompt, negativePrompt } = buildPrompt({ mood: 'neon', palette: 'cool', motion: 'slow', description: '비 오는 밤 창가' });
-  assert.match(prompt, /비 오는 밤 창가/);
-  assert.match(prompt, /neon/);
+test('키워드 기반 감성 일상 프롬프트: 여백·요소 적음·인물 없음 규칙이 항상 붙는다', () => {
+  const { prompt, negativePrompt, keywords } = buildPrompt({ keywords: '커피, 창가 햇살, 낯선단어', light: 'rainy', palette: 'film', motion: 'gentle' });
+  assert.deepEqual(keywords, ['커피', '창가 햇살', '낯선단어']);
+  assert.match(prompt, /a cup of coffee/);
+  assert.match(prompt, /by a window, sunlight/);
+  assert.match(prompt, /낯선단어/);
+  assert.match(prompt, /negative space/);
+  assert.match(prompt, /one or two simple elements/);
+  assert.match(prompt, /no people/);
+  assert.match(prompt, /rainy day/);
   assert.match(prompt, /9:16/);
-  assert.match(prompt, /no text/);
-  assert.match(negativePrompt, /watermark/);
+  assert.match(negativePrompt, /people/);
+  assert.match(negativePrompt, /cluttered/);
 });
 
-test('모르는 값은 기본값으로, 긴 설명은 잘린다', () => {
-  const { prompt } = buildPrompt({ mood: '__proto__', palette: 'x', motion: 'y', description: 'a'.repeat(1000) });
-  assert.match(prompt, /dreamy/);
-  assert.ok(!prompt.includes('a'.repeat(MAX_USER_TEXT + 1)));
+test('키워드는 중복 제거, 최대 5개, 모르는 선택값은 기본값', () => {
+  const kws = parseKeywords('비, 비, 바다,하늘\n#별, 달, 숲, 호수');
+  assert.deepEqual(kws, ['비', '바다', '하늘', '별', '달']);
+  assert.equal(parseKeywords('').length, 0);
+  const { prompt } = buildPrompt({ light: '__proto__', palette: 'x', motion: 'y' });
+  assert.match(prompt, /ordinary day/);
+  assert.match(prompt, /afternoon/);
 });
 
-test('옵션 목록은 한글 라벨을 준다', () => {
+test('옵션 목록은 한글 라벨과 추천 키워드를 준다', () => {
   const o = options();
-  assert.equal(o.moods.neon, '네온');
+  assert.equal(o.lights.rainy, '비 오는 날');
   assert.equal(o.palettes.auto, '자동');
+  assert.ok(o.suggestions.includes('커피'));
 });
 
 function listen(server) {

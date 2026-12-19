@@ -1,13 +1,15 @@
 (function () {
   const $ = (id) => document.getElementById(id);
-  const state = { config: null, mood: 'dreamy', palette: 'auto', motion: 'slow', duration: 5, blob: null, busy: false };
+  const state = { config: null, light: 'afternoon', palette: 'auto', motion: 'gentle', duration: 5, blob: null, busy: false };
   const HISTORY_KEY = 'storybg.history';
 
   const FALLBACK_CONFIG = {
     mode: 'demo', durations: [5, 10],
-    moods: { dreamy: '몽환', calm: '잔잔', neon: '네온', nature: '자연', retro: '레트로', minimal: '미니멀', luxury: '고급', party: '파티' },
-    palettes: { auto: '자동', pastel: '파스텔', warm: '따뜻한', cool: '시원한', mono: '흑백', vivid: '쨍한' },
-    motions: { slow: '느리게', medium: '보통', dynamic: '역동적' },
+    lights: { morning: '아침 햇살', afternoon: '나른한 오후', sunset: '해질녘', cloudy: '흐린 날', rainy: '비 오는 날', night: '밤 조명', dawn: '새벽' },
+    palettes: { auto: '자동', pastel: '파스텔', warm: '따뜻한', cool: '차분한 블루', mono: '흑백', film: '필름' },
+    motions: { still: '거의 정지', gentle: '은은하게', drift: '천천히 이동' },
+    suggestions: ['커피', '창가', '커튼', '꽃병', '책', '비', '바다', '하늘', '골목', '촛불', '고양이', '벚꽃'],
+    maxKeywords: 5,
   };
 
   function chips(containerId, entries, key) {
@@ -26,7 +28,7 @@
   }
 
   function sync() {
-    for (const [id, key] of [['moods', 'mood'], ['palettes', 'palette'], ['motions', 'motion'], ['durations', 'duration']]) {
+    for (const [id, key] of [['lights', 'light'], ['palettes', 'palette'], ['motions', 'motion'], ['durations', 'duration']]) {
       for (const b of $(id).children) b.setAttribute('aria-checked', String(b.dataset.value === String(state[key])));
     }
   }
@@ -53,7 +55,7 @@
   }
 
   function settings() {
-    return { description: $('description').value.trim(), mood: state.mood, palette: state.palette, motion: state.motion, duration: state.duration };
+    return { keywords: $('keywords').value.trim(), light: state.light, palette: state.palette, motion: state.motion, duration: state.duration };
   }
 
   async function generateDemo(s) {
@@ -139,6 +141,30 @@
     }
   }
 
+  function currentKeywords() {
+    return $('keywords').value.split(/[,，\n#]+/).map((k) => k.trim()).filter(Boolean);
+  }
+  // 추천 키워드를 누르면 입력칸에 넣고, 다시 누르면 뺀다
+  function renderSuggestions() {
+    const box = $('suggestions');
+    const have = currentKeywords();
+    box.textContent = '';
+    for (const word of state.config.suggestions || []) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (have.includes(word) ? ' added' : '');
+      b.textContent = (have.includes(word) ? '✓ ' : '+ ') + word;
+      b.addEventListener('click', () => {
+        let list = currentKeywords();
+        if (list.includes(word)) list = list.filter((k) => k !== word);
+        else if (list.length < (state.config.maxKeywords || 5)) list.push(word);
+        $('keywords').value = list.join(', ');
+        renderSuggestions();
+      });
+      box.appendChild(b);
+    }
+  }
+
   function loadHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch { return []; } }
   function saveHistory(s) {
     const list = loadHistory().filter((h) => JSON.stringify(h) !== JSON.stringify(s));
@@ -154,10 +180,11 @@
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = `${h.description || '(설명 없음)'} · ${c.moods[h.mood] || ''} · ${c.palettes[h.palette] || ''} · ${h.duration}초`;
+      b.textContent = `${h.keywords || '(키워드 없음)'} · ${c.lights[h.light] || ''} · ${c.palettes[h.palette] || ''} · ${h.duration}초`;
       b.addEventListener('click', () => {
-        $('description').value = h.description || '';
-        Object.assign(state, { mood: h.mood, palette: h.palette, motion: h.motion, duration: h.duration });
+        $('keywords').value = h.keywords || '';
+        renderSuggestions();
+        Object.assign(state, { light: h.light, palette: h.palette, motion: h.motion, duration: h.duration });
         sync();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -172,12 +199,14 @@
     const badge = $('modeBadge');
     badge.textContent = c.mode === 'ai' ? 'AI 생성' : '데모 모드';
     badge.classList.toggle('ai', c.mode === 'ai');
-    chips('moods', Object.entries(c.moods), 'mood');
+    chips('lights', Object.entries(c.lights), 'light');
     chips('palettes', Object.entries(c.palettes), 'palette');
     chips('motions', Object.entries(c.motions), 'motion');
     chips('durations', c.durations.map((d) => [String(d), `${d}초`]), 'duration');
     sync();
+    renderSuggestions();
     renderHistory();
+    $('keywords').addEventListener('input', renderSuggestions);
 
     $('form').addEventListener('submit', (e) => { e.preventDefault(); generate(); });
     $('againBtn').addEventListener('click', generate);
