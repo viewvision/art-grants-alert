@@ -3757,6 +3757,24 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66637",
       "date": "2026.12.18 - 2027.01.13",
       "first_seen": "2026-12-18"
+    },
+    "JFAC_NOTICE_20261218045453001": {
+      "title": "2027년 JFAC 통합공모 예술창작지원 심의위원 추천 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=JFAC_NOTICE_20261218045453001",
+      "date": "2026.12.17 - 2027.01.11",
+      "first_seen": "2026-12-19"
+    },
+    "S66687": {
+      "title": "2027년 공연장상주단체육성지원사업 참여 공연장 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66687",
+      "date": "2026.12.17 - 2026.12.24",
+      "first_seen": "2026-12-19"
+    },
+    "S66682": {
+      "title": "2027년 생활문화센터 상반기 정기 대관 모집(정정 공고)",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66682",
+      "date": "2026.12.10 - 2026.12.20",
+      "first_seen": "2026-12-19"
     }
   },
   "arko_education": {
@@ -5951,6 +5969,24 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=2612160001&source=소요갤러리&seNo=002",
       "date": "~ 2027-02-15",
       "first_seen": "2026-12-18"
+    },
+    "JFAC_NOTICE_20261218045453001": {
+      "title": "2027년 JFAC 통합공모 예술창작지원 심의위원 추천 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=JFAC_NOTICE_20261218045453001&source=제주문화예술재단&seNo=001",
+      "date": "~ 2027-01-11",
+      "first_seen": "2026-12-19"
+    },
+    "S66687": {
+      "title": "2027년 공연장상주단체육성지원사업 참여 공연장 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66687&source=광주문화재단&seNo=001",
+      "date": "~ 2026-12-24",
+      "first_seen": "2026-12-19"
+    },
+    "S66682": {
+      "title": "2027년 생활문화센터 상반기 정기 대관 모집(정정 공고)",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66682&source=연수문화재단&seNo=001",
+      "date": "~ 2026-12-20",
+      "first_seen": "2026-12-19"
     }
   },
   "ncas": {
@@ -12913,6 +12949,66 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96139",
       "date": "2026-12-17",
       "first_seen": "2026-12-18"
+    },
+    "96176": {
+      "title": "[(주)오픈갤러리] [오픈갤러리]AX 개발자-산업기능요원 채용(12월 즉시 병특 시작) (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96176",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-19"
+    },
+    "96175": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 미술 작품 물류팀 채용 (서울 송파구 문정동 628)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96175",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-19"
+    },
+    "96174": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 마케팅팀 채용 (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96174",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-19"
+    },
+    "96173": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 고객관리팀 채용 (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96173",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-19"
+    },
+    "96172": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 학예팀 채용 (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96172",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-19"
+    },
+    "96171": {
+      "title": "[미쓰잭슨 주식회사] 서울 중구 공연장 조명감독 모집 (서울 중구 퇴계로 212 (필동2가))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96171",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-19"
+    },
+    "96170": {
+      "title": "[재단법인 고흥문화재단] 2027년도 (재)고흥문화재단 팀장 채용 재공고 (전남광주통합특별시 고흥군 고흥읍 흥양길 20)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96170",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-19"
+    },
+    "96169": {
+      "title": "[에스비성보] [SB성보] 브랜드본부 체험프로그램 매니저(도슨트) 경력직 채용 (서울 종로구 삼청로 65)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96169",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-19"
+    },
+    "96168": {
+      "title": "[(재)GS문화재단] [GS문화재단] GS아트센터 하우스어셔 모집 공고(~12/25 서류 접수 마감) (서울 강남구 논현로 508 (역삼동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96168",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-19"
+    },
+    "96166": {
+      "title": "[예술의전당] 2027 예술의전당 기획전시 전시장 스태프 모집공고(~2027.1.4) (서울 서초구 남부순환로 2406 (서초동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96166",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-19"
     }
   },
   "wevity": {
@@ -15775,6 +15871,12 @@
       "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202632000000015500037B",
       "date": "2026.12.16 ~ 2026.12.16",
       "first_seen": "2026-12-16"
+    },
+    "202632000000017500013B": {
+      "title": "수급조절용 벼 관리비",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202632000000017500013B",
+      "date": "2026.12.18 ~ 2026.12.21",
+      "first_seen": "2026-12-19"
     }
   },
   "gokams": {
@@ -17839,6 +17941,18 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112933",
       "date": "D-54 접수중",
       "first_seen": "2026-12-18"
+    },
+    "112993": {
+      "title": "VIVID RE:PLAY 2.5 AI 영상 창작 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112993",
+      "date": "D-24 접수예정",
+      "first_seen": "2026-12-19"
+    },
+    "112948": {
+      "title": "제15회 디아스포라영화제 출품작 공모",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112948",
+      "date": "D-28 접수중",
+      "first_seen": "2026-12-19"
     }
   },
   "accf": {

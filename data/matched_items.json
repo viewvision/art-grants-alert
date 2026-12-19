@@ -2,6 +2,56 @@
   {
     "site": "arko_thearts",
     "site_label": "아르코 통합플랫폼",
+    "id": "JFAC_NOTICE_20261218045453001",
+    "title": "2027년 JFAC 통합공모 예술창작지원 심의위원 추천 공모",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=JFAC_NOTICE_20261218045453001",
+    "date": "2026.12.17 - 2027.01.11",
+    "image": null,
+    "first_seen": "2026-12-19"
+  },
+  {
+    "site": "arko_thearts",
+    "site_label": "아르코 통합플랫폼",
+    "id": "S66687",
+    "title": "2027년 공연장상주단체육성지원사업 참여 공연장 모집 공고",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66687",
+    "date": "2026.12.17 - 2026.12.24",
+    "image": null,
+    "first_seen": "2026-12-19"
+  },
+  {
+    "site": "artmore",
+    "site_label": "아트모아",
+    "id": "96166",
+    "title": "[예술의전당] 2027 예술의전당 기획전시 전시장 스태프 모집공고(~2027.1.4) (서울 서초구 남부순환로 2406 (서초동))",
+    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96166",
+    "date": "2026-12-18",
+    "image": null,
+    "first_seen": "2026-12-19"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "112993",
+    "title": "VIVID RE:PLAY 2.5 AI 영상 창작 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112993",
+    "date": "D-24 접수예정",
+    "image": null,
+    "first_seen": "2026-12-19"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "112948",
+    "title": "제15회 디아스포라영화제 출품작 공모",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112948",
+    "date": "D-28 접수중",
+    "image": null,
+    "first_seen": "2026-12-19"
+  },
+  {
+    "site": "arko_thearts",
+    "site_label": "아르코 통합플랫폼",
     "id": "CRL3600",
     "title": "2027년 공연예술대관료지원",
     "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=CRL3600",
@@ -2948,55 +2998,5 @@
     "date": "D-33 접수예정",
     "image": null,
     "first_seen": "2026-10-29"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "111894",
-    "title": "2026 공학페스티벌 E²SODE 쇼츠 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111894",
-    "date": "D-11 접수중",
-    "image": null,
-    "first_seen": "2026-10-29"
-  },
-  {
-    "site": "artskorealab",
-    "site_label": "아트코리아랩",
-    "id": "2610270001",
-    "title": "2026 아트코리아랩 AI-융합 페스티벌(ARTS KOREA LAB FESTIVAL)",
-    "url": "https://www.artskorealab.kr/bbs/view.do?key=2303300002&pstSn=2610270001",
-    "date": "2026-10-27",
-    "image": null,
-    "first_seen": "2026-10-28"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "NOWON_NOTICE_20261027043543001",
-    "title": "노원 전문예술인 AI 실무 특강 참여자 모집 N",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=NOWON_NOTICE_20261027043543001",
-    "date": "2026.10.26 - 2026.11.05",
-    "image": null,
-    "first_seen": "2026-10-28"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "SFAC_NOTICE_20261027043402001",
-    "title": "무대를 꿈꾸는 예술가들을 위한 6개의 창작 클래스",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261027043402001",
-    "date": "2026.10.26 - 2026.10.31",
-    "image": null,
-    "first_seen": "2026-10-28"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "SFAC_NOTICE_20261027043401001",
-    "title": "2026년 서울의 예술이 세계와 연결될 기회, <서울형 국제 예술 유통 플랫폼: Gather Seoul>",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261027043401001",
-    "date": "2026.10.26 - 2026.11.17",
-    "image": null,
-    "first_seen": "2026-10-28"
   }
 ]
