@@ -3775,6 +3775,24 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66682",
       "date": "2026.12.10 - 2026.12.20",
       "first_seen": "2026-12-19"
+    },
+    "SFAC_NOTICE_20261218045411001": {
+      "title": "2027년 1월 서울무용센터 추가대관 운영 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261218045411001",
+      "date": "2026.12.20 - 2026.12.22",
+      "first_seen": "2026-12-20"
+    },
+    "SFAC_NOTICE_20261217045010001": {
+      "title": "2027년 서울거리예술창작센터 1월 수시대관 신청 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261217045010001",
+      "date": "2026.12.20 - 2026.12.22",
+      "first_seen": "2026-12-20"
+    },
+    "S66650": {
+      "title": "2027년 1분기 달서생활문화센터 대관 신청 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66650",
+      "date": "2026.12.20 - 2026.12.28",
+      "first_seen": "2026-12-20"
     }
   },
   "arko_education": {
@@ -5987,6 +6005,24 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66682&source=연수문화재단&seNo=001",
       "date": "~ 2026-12-20",
       "first_seen": "2026-12-19"
+    },
+    "SFAC_NOTICE_20261218045411001": {
+      "title": "2027년 1월 서울무용센터 추가대관 운영 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=SFAC_NOTICE_20261218045411001&source=서울문화재단&seNo=001",
+      "date": "~ 2026-12-22",
+      "first_seen": "2026-12-20"
+    },
+    "SFAC_NOTICE_20261217045010001": {
+      "title": "2027년 서울거리예술창작센터 1월 수시대관 신청 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=SFAC_NOTICE_20261217045010001&source=서울문화재단&seNo=001",
+      "date": "~ 2026-12-22",
+      "first_seen": "2026-12-20"
+    },
+    "S66650": {
+      "title": "2027년 1분기 달서생활문화센터 대관 신청 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66650&source=달서문화재단&seNo=001",
+      "date": "~ 2026-12-28",
+      "first_seen": "2026-12-20"
     }
   },
   "ncas": {
@@ -13009,6 +13045,12 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96166",
       "date": "2026-12-18",
       "first_seen": "2026-12-19"
+    },
+    "96184": {
+      "title": "[주식회사 에피파니모먼츠] [에피파니모먼츠] 2027 국립심포니오케스트라 교육파트 채용(기획/무대) (서울 서초구 남부순환로335길 15 (서초동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96184",
+      "date": "2026-12-19",
+      "first_seen": "2026-12-20"
     }
   },
   "wevity": {
@@ -17953,6 +17995,18 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112948",
       "date": "D-28 접수중",
       "first_seen": "2026-12-19"
+    },
+    "112965": {
+      "title": "왕건카레 AI 숏폼 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112965",
+      "date": "D-23 접수중",
+      "first_seen": "2026-12-20"
+    },
+    "112964": {
+      "title": "대한중환자의학회 2027 중환자실 사랑방 기고문 및 사진공모",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112964",
+      "date": "D-43 접수중",
+      "first_seen": "2026-12-20"
     }
   },
   "accf": {
