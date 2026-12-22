@@ -3799,6 +3799,36 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=JFAC_NOTICE_20261218045455001",
       "date": "2026.12.21 - 2027.01.11",
       "first_seen": "2026-12-21"
+    },
+    "CRL3597": {
+      "title": "2027년 공연예술창작산실(대본공모)",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=CRL3597",
+      "date": "2027.01.05 - 2027.01.28",
+      "first_seen": "2026-12-22"
+    },
+    "UCTF_NOTICE_20261219045023001": {
+      "title": "2027년 울산예술지원 공모 안내 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=UCTF_NOTICE_20261219045023001",
+      "date": "2026.12.18 - 2027.01.13",
+      "first_seen": "2026-12-22"
+    },
+    "GGCF_ARTICLES_20261219044958001": {
+      "title": "2027년 경기창작캠퍼스 정규 레지던시 입주예술인 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=GGCF_ARTICLES_20261219044958001",
+      "date": "2026.12.18 - 2026.12.31",
+      "first_seen": "2026-12-22"
+    },
+    "S66694": {
+      "title": "2027년 상반기 화성시문화관광재단 공연장 수시대관 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66694",
+      "date": "2026.12.21 - 2026.12.30",
+      "first_seen": "2026-12-22"
+    },
+    "S66691": {
+      "title": "2027년 충북문화재단 문화예술지원사업 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66691",
+      "date": "2026.12.18 - 2027.02.26",
+      "first_seen": "2026-12-22"
     }
   },
   "arko_education": {
@@ -6035,6 +6065,36 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=JFAC_NOTICE_20261218045455001&source=제주문화예술재단&seNo=001",
       "date": "~ 2027-01-11",
       "first_seen": "2026-12-21"
+    },
+    "UCTF_NOTICE_20261219045023001": {
+      "title": "2027년 울산예술지원 공모 안내 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=UCTF_NOTICE_20261219045023001&source=울산문화관광재단&seNo=001",
+      "date": "~ 2027-01-13",
+      "first_seen": "2026-12-22"
+    },
+    "GGCF_ARTICLES_20261219044958001": {
+      "title": "2027년 경기창작캠퍼스 정규 레지던시 입주예술인 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=GGCF_ARTICLES_20261219044958001&source=경기문화재단&seNo=001",
+      "date": "~ 2026-12-31",
+      "first_seen": "2026-12-22"
+    },
+    "S66694": {
+      "title": "2027년 상반기 화성시문화관광재단 공연장 수시대관 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66694&source=화성시문화재단&seNo=001",
+      "date": "~ 2026-12-30",
+      "first_seen": "2026-12-22"
+    },
+    "S66691": {
+      "title": "2027년 충북문화재단 문화예술지원사업 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66691&source=충북문화재단&seNo=001",
+      "date": "~ 2027-02-26",
+      "first_seen": "2026-12-22"
+    },
+    "2612180001": {
+      "title": "2027년 상반기 입주 크리에이터 모집 <송곡 은행나무 창작마루>",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=2612180001&source=(재)아산문화재단&seNo=002",
+      "date": "~ 2026-12-24",
+      "first_seen": "2026-12-22"
     }
   },
   "ncas": {
@@ -6553,6 +6613,36 @@
       "url": "https://www.jfac.kr/notification/notice/20712?page=1",
       "date": "2027.01.11 17:59 (D-24)",
       "first_seen": "2026-12-18"
+    },
+    "https://gwcf.or.kr/ko/culture-business/business.html?bbsId=BBSMSTR_000000000002&nttId=56916&pageIndex=1&action=read": {
+      "title": "원로예술인지원(원로예술공연지원-개인)",
+      "url": "https://gwcf.or.kr/ko/culture-business/business.html?bbsId=BBSMSTR_000000000002&nttId=56916&pageIndex=1&action=read",
+      "date": "2027.01.25 18:00 (D-34)",
+      "first_seen": "2026-12-22"
+    },
+    "https://gwcf.or.kr/ko/culture-business/business.html?bbsId=BBSMSTR_000000000002&nttId=56917&pageIndex=1&action=read": {
+      "title": "원로예술인지원(원로예술아카이빙지원)",
+      "url": "https://gwcf.or.kr/ko/culture-business/business.html?bbsId=BBSMSTR_000000000002&nttId=56917&pageIndex=1&action=read",
+      "date": "2027.01.25 18:00 (D-34)",
+      "first_seen": "2026-12-22"
+    },
+    "https://www.gwcf.or.kr/ko/culture-business/business.html?bbsId=BBSMSTR_000000000002&nttId=56914&pageIndex=1&action=read": {
+      "title": "전문예술단체 정기예술활동지원",
+      "url": "https://www.gwcf.or.kr/ko/culture-business/business.html?bbsId=BBSMSTR_000000000002&nttId=56914&pageIndex=1&action=read",
+      "date": "2027.01.25 18:00 (D-34)",
+      "first_seen": "2026-12-22"
+    },
+    "https://www.gwcf.or.kr/ko/culture-business/business.html?bbsId=BBSMSTR_000000000002&nttId=56915&pageIndex=1&action=read": {
+      "title": "전문에술지원(문학-단체-10백만원)",
+      "url": "https://www.gwcf.or.kr/ko/culture-business/business.html?bbsId=BBSMSTR_000000000002&nttId=56915&pageIndex=1&action=read",
+      "date": "2027.01.25 18:00 (D-34)",
+      "first_seen": "2026-12-22"
+    },
+    "https://www.gcaf.or.kr/bbs/board.php?bo_table=sub3_7&wr_id=2268": {
+      "title": "창작기반_다원(단체)",
+      "url": "https://www.gcaf.or.kr/bbs/board.php?bo_table=sub3_7&wr_id=2268",
+      "date": "2027.01.15 16:59 (D-24)",
+      "first_seen": "2026-12-22"
     }
   },
   "nabi": {
@@ -13069,6 +13159,66 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96185",
       "date": "2026-12-20",
       "first_seen": "2026-12-21"
+    },
+    "96203": {
+      "title": "[서울특별시서대문구도시관리공단] 서대문구도시관리공단 무대기계3급 채용공고 (서울 서대문구 백련사길 39 (홍은동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96203",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-22"
+    },
+    "96199": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] AX 개발자-산업기능요원 채용(12월 즉시 병특 시작) (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96199",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-22"
+    },
+    "96198": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 미술 작품 물류팀 채용 (서울 송파구 문정동 628)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96198",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-22"
+    },
+    "96197": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 마케팅팀 채용 (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96197",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-22"
+    },
+    "96196": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 고객관리팀 채용 (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96196",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-22"
+    },
+    "96195": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 학예팀 채용 (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96195",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-22"
+    },
+    "96194": {
+      "title": "[은평문화원] 은평문화원 신규직원(주임) 채용 (서울 은평구 수색로 282 (수색동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96194",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-22"
+    },
+    "96193": {
+      "title": "[플라잉웨일] 브랜드 커뮤니케이션 전문 기업 <플라잉웨일> 경력직원 채용 (14071)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96193",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-22"
+    },
+    "96192": {
+      "title": "[주식회사 컬처브릿지] 2027년 제1차 주식회사 컬처브릿지 서울 남산국악당 및 돈화문국악당 직원 채용 (서울 중구 퇴계로34길 28 (필동2가))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96192",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-22"
+    },
+    "96191": {
+      "title": "[고양문화재단] 2027년 고양생활문화센터 (초)단시간 근로자 채용 (경기 고양시 일산동구 중앙로 1286 (마두동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96191",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-22"
     }
   },
   "wevity": {
@@ -13983,6 +14133,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113004",
       "date": "D-7 마감임박",
       "first_seen": "2026-12-21"
+    },
+    "113011": {
+      "title": "대성 AI영상광고 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113011",
+      "date": "D-27 접수중",
+      "first_seen": "2026-12-22"
     }
   },
   "artspoon": {
@@ -15949,6 +16105,18 @@
       "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202632000000017500013B",
       "date": "2026.12.18 ~ 2026.12.21",
       "first_seen": "2026-12-19"
+    },
+    "202641000000086500008B": {
+      "title": "2026년 디지털 도서물류 지원(3차)",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202641000000086500008B",
+      "date": "2026.12.22 ~ 2027.01.19",
+      "first_seen": "2026-12-22"
+    },
+    "202600002500113000004A": {
+      "title": "2027년 방송통신시장 서비스분야별 시장모니터링 실시 사업  수행기관 공모",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202600002500113000004A",
+      "date": "2026.12.21 ~ 2026.12.28",
+      "first_seen": "2026-12-22"
     }
   },
   "gokams": {
@@ -18037,6 +18205,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112964",
       "date": "D-43 접수중",
       "first_seen": "2026-12-20"
+    },
+    "113011": {
+      "title": "대성 AI영상광고 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113011",
+      "date": "D-27 접수중",
+      "first_seen": "2026-12-22"
     }
   },
   "accf": {
