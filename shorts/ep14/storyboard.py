@@ -196,7 +196,7 @@ def profile_view(name):
     d.line((80,100,130,150),fill='white',width=7); d.line((130,100,80,150),fill='white',width=7)
     av=circ(EXT_SQ,360); img.paste(av,(360,980),av); d.ellipse((356,976,724,1344),outline='white',width=6)
     d.text((540,1420),name,font=F('Bold',64),fill='white',anchor='mm')
-    d.text((540,1500),'밥티 나는 중',font=F('Medium',38),fill=(235,238,242),anchor='mm')
+    d.text((540,1500),'밤티 탈출 중',font=F('Medium',38),fill=(235,238,242),anchor='mm')
     d.line((0,1620,W,1620),fill=(255,255,255),width=2)
     for i,lab in enumerate(['1:1 채팅','통화하기','영상통화']):
         cx=240+i*300; d.ellipse((cx-50,1660,cx+50,1760),outline='white',width=4); d.text((cx,1800),lab,font=F('Medium',32),fill='white',anchor='mm')
