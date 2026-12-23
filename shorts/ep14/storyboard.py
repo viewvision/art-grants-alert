@@ -262,7 +262,7 @@ J_SHY=pick('zz_client_shy_cat.png','client_shy.png','수줍 짤')
 J_FIST=jjal('arch_fist.png')
 J_SWEAT=pick('zz_arch_sweat.png','arch_neutral.png','땀 짤')
 J_THUMB=pick('zz_client_thumbs.png','client_gesture.png','엄지척 짤')
-J_CHEOK=jjal('zz_cheok_factory.png')
+J_CHEOK=jjal('zz_cheok_bm.png')
 J_RUN=pick('zz_client_run.png','client_gesture.png','달리기 짤')
 EXT=None
 if os.path.exists(P('exterior.png')):
@@ -321,7 +321,7 @@ add(chat(N2,s04,'10:13'),'s04-1','"똑똑" + 사업성검토.ppt → "연식이 
 s04b=[('R','역시 땅1 여기가 낫겠어요.\n아파트랑 학교가 가깝고 블라블라… 의원과 학원 중심으로 계획해보죠.','오전 10:15'),('L','꺄악~ 건축사님 (엄지척)\n건축사님은 전에나 지금이나 참 믿음이가네요 호호','오전 10:16',N2)]
 add(chat(N2,s04b,'10:16'),'s04-2','땅1 계획 설명 → "꺄악~ 건축사님 (엄지척)"')
 s04c=s04b+[('R','임대전문가와도 검토 해볼께요.','오전 10:17'),('img',J_CHEOK,'L')]
-add(chat(N2,s04c,'10:17'),'s04-3','"임대전문가와도 검토 해볼께요." → 건물주 "척척척척척" 움짤(인물 없음): 공장 기계 컨베이어에 서류가 차례로 지나가며 도장이 체크를 척척 찍고 완료 서류가 쌓임 (톱니바퀴 회전 반복)')
+add(chat(N2,s04c,'10:17'),'s04-3','"임대전문가와도 검토 해볼께요." → 건물주 "척척척척척" 병맛 움짤(인물 없음): 서류 캐릭터가 덜덜 떨며 뛰고, CHECK!가 박자마다 들어와 한 칸씩 쌓여 올라감 + 배경색 번쩍·펀치 줌 (0.9초 반복)')
 s04d=s04c+[('img',J_THUMB,'L')]
 add(chat(N2,s04d,'10:17'),'s04-4','이어서 물개박수 짤 (척척 진행되는 것에 대한 감탄)')
 EXPB='expert.png' if os.path.exists(P('expert.png')) else 'client_gesture.png'

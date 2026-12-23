@@ -7,9 +7,10 @@ random.seed(3)
 S=600; BEAT=5; COL=[(236,32,72),(255,170,20),(30,190,90),(40,110,240)]
 BGC=[(20,214,205),(255,105,180),(255,222,40),(140,90,255)]
 F=ImageFont.truetype(f'{FD}/Pretendard-Black.otf',100)
-a=np.array(Image.open(SRC).convert('RGB')); w=a.min(2)>238
+a=np.array(Image.open(SRC).convert('RGB')); w=a.min(2)>170
 lab,_=ndimage.label(w); e=set(lab[0])|set(lab[-1])|set(lab[:,0])|set(lab[:,-1]); e.discard(0)
-al=np.where(np.isin(lab,list(e)),0,255).astype(np.uint8)
+bgm=ndimage.binary_dilation(np.isin(lab,list(e)),iterations=2)&(a.min(2)>120)
+al=np.where(bgm,0,255).astype(np.uint8)
 ch=Image.fromarray(np.dstack([a,al])); ch=ch.crop(ch.getbbox()); ch.thumbnail((330,330),Image.LANCZOS)
 TILT=[-9,7,-5,10]; DX=[-30,25,-10,35]
 WORD={}
