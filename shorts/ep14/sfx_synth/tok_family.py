@@ -33,3 +33,12 @@ save('sfx_shy_tok.wav', seq((0,tok(1600,0.03)*0.6),(0.09,tok(2000,0.03)*0.6),(0.
 # 웃음 포인트 (ㅋㅋㅋ): bouncy laugh-cadence toks, high then tumbling down
 lp=[1700,1900,1600,1800,1500,1650,1350]
 save('sfx_laugh_tok.wav', seq(*[(i*0.075+(0.02 if i%2 else 0), tok(f,0.018)*(1-0.06*i)) for i,f in enumerate(lp)]))
+# 계약서 도장 "쾅!": low thump + tok sparkle
+t=np.arange(int(SR*0.35))/SR
+thump=np.exp(-t/0.07)*np.sin(2*np.pi*(120*np.exp(-t/0.08)+55)*t)*np.minimum(1,t/0.001)
+save('sfx_stamp_tok.wav', seq((0,thump*1.2),(0.02,tok(520,0.02)*0.6),(0.12,tok(1800,0.04,0.2)*0.4)))
+# CHECK! 루프 (0.9초): beat마다 오르는 톡 4개, 루프 길이 정확히 맞춤
+L=int(SR*0.9); out=np.zeros(L)
+for i,f in enumerate([1000,1190,1340,1590]):
+    x=tok(f,0.02,0.1)*0.9; s=int(i*0.225*SR); out[s:s+len(x)]+=x[:L-s]
+save('sfx_check_loop_tok.wav', out)
