@@ -163,7 +163,7 @@ class Gen:
         return n
     def file(s,side,fname,t,ts=''):
         n=s._name(); L=(side=='L'); ext=fname.split('.')[-1].upper()
-        col={'ZIP':[70/255,80/255,95/255,1],'PPT':[210/255,90/255,50/255,1],'PDF':[200/255,50/255,50/255,1],'JPG':[60/255,140/255,90/255,1]}.get(ext,[70/255,80/255,95/255,1])
+        col={'ZIP':[70/255,80/255,95/255,1],'PPT':[210/255,90/255,50/255,1],'PDF':[200/255,50/255,50/255,1],'JPG':[60/255,140/255,90/255,1],'DOCX':[40/255,90/255,180/255,1]}.get(ext,[70/255,80/255,95/255,1])
         s.op('layer.create_shape',name=n)
         s.op('shape.add_group',layer=n,name='icon'); s.op('shape.add_rect',layer=n,groupIndex=1,size=[76,76],position=[62,60],roundness=18); s.op('shape.add_fill',layer=n,groupIndex=1,color=col)
         s.op('shape.add_group',layer=n,name='bubble'); s.op('shape.add_rect',layer=n,groupIndex=2,size=[580,120],position=[290,60],roundness=36); s.op('shape.add_fill',layer=n,groupIndex=2,color=WHITE if L else YEL)
@@ -202,4 +202,16 @@ class Gen:
         # typing layers also drive scroll
         return s.ops
 
+def sfx(g,item,t,name,vol=None):
+    g.op('layer.create_footage',sourceItemId=item,name=name)
+    g.op('layer.set_timing',layer=name,startTime=t)
+    if vol is not None: g.op('property.set',layer=name,property=['Audio','Audio Levels'],value=[vol,vol])
+def chunk(ops,prefix,lim=12500):
+    ch=[];cur=[]
+    for o in ops:
+        cur.append(o)
+        if len(json.dumps(cur,ensure_ascii=False).encode())>lim: ch.append(cur[:-1]); cur=[o]
+    ch.append(cur)
+    for i,x in enumerate(ch): json.dump(x,open(f'{prefix}_c{i}.json','w'),ensure_ascii=False,separators=(',',':'))
+    return [len(x) for x in ch]
 def dump(ops,path): json.dump(ops,open(path,'w'),ensure_ascii=False)
