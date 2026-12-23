@@ -3829,6 +3829,42 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66691",
       "date": "2026.12.18 - 2027.02.26",
       "first_seen": "2026-12-22"
+    },
+    "SFAC_NOTICE_20261222044206001": {
+      "title": "2026년 서울 예술인 라운드테이블 참여 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261222044206001",
+      "date": "2026.12.22 - 2026.12.24",
+      "first_seen": "2026-12-23"
+    },
+    "S66715": {
+      "title": "2027년 지역문화예술육성지원사업 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66715",
+      "date": "2026.12.21 - 2027.01.15",
+      "first_seen": "2026-12-23"
+    },
+    "S66716": {
+      "title": "2026년 동남아트센터 상반기 수시 대관(전시홀) 모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66716",
+      "date": "2026.12.21 - 2027.05.31",
+      "first_seen": "2026-12-23"
+    },
+    "S66710": {
+      "title": "2027년 지동예술샘터 레지던시 프로그램  참여작가 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66710",
+      "date": "2026.12.21 - 2027.01.04",
+      "first_seen": "2026-12-23"
+    },
+    "S66712": {
+      "title": "2027년 수원전통문화관 기획전시실 정기대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66712",
+      "date": "2026.12.21 - 2027.01.20",
+      "first_seen": "2026-12-23"
+    },
+    "S66708": {
+      "title": "2027년 전남문화재단 공모사업 분석 및 컨설팅데이 참여예술인(단체) 모집공고(변경)",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66708",
+      "date": "2026.12.15 - 2026.12.29",
+      "first_seen": "2026-12-23"
     }
   },
   "arko_education": {
@@ -6095,6 +6131,42 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=2612180001&source=(재)아산문화재단&seNo=002",
       "date": "~ 2026-12-24",
       "first_seen": "2026-12-22"
+    },
+    "SFAC_NOTICE_20261222044206001": {
+      "title": "2026년 서울 예술인 라운드테이블 참여 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=SFAC_NOTICE_20261222044206001&source=서울문화재단&seNo=001",
+      "date": "~ 2026-12-24",
+      "first_seen": "2026-12-23"
+    },
+    "S66715": {
+      "title": "2027년 지역문화예술육성지원사업 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66715&source=경남문화예술진흥원&seNo=001",
+      "date": "~ 2027-01-15",
+      "first_seen": "2026-12-23"
+    },
+    "S66716": {
+      "title": "2026년 동남아트센터 상반기 수시 대관(전시홀) 모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66716&source=경남문화예술진흥원&seNo=001",
+      "date": "~ 2027-05-31",
+      "first_seen": "2026-12-23"
+    },
+    "S66710": {
+      "title": "2027년 지동예술샘터 레지던시 프로그램  참여작가 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66710&source=수원문화재단&seNo=001",
+      "date": "~ 2027-01-04",
+      "first_seen": "2026-12-23"
+    },
+    "S66712": {
+      "title": "2027년 수원전통문화관 기획전시실 정기대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66712&source=수원문화재단&seNo=001",
+      "date": "~ 2027-01-20",
+      "first_seen": "2026-12-23"
+    },
+    "S66708": {
+      "title": "2027년 전남문화재단 공모사업 분석 및 컨설팅데이 참여예술인(단체) 모집공고(변경)",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66708&source=순천문화재단&seNo=001",
+      "date": "~ 2026-12-29",
+      "first_seen": "2026-12-23"
     }
   },
   "ncas": {
@@ -6643,6 +6715,12 @@
       "url": "https://www.gcaf.or.kr/bbs/board.php?bo_table=sub3_7&wr_id=2268",
       "date": "2027.01.15 16:59 (D-24)",
       "first_seen": "2026-12-22"
+    },
+    "https://www.cacf.or.kr/site/board/index.php?table_nm=tbl_culture&page=1": {
+      "title": "공연장상주단체 육성지원",
+      "url": "https://www.cacf.or.kr/site/board/index.php?table_nm=tbl_culture&page=1",
+      "date": "2027.01.25 23:59 (D-33)",
+      "first_seen": "2026-12-23"
     }
   },
   "nabi": {
@@ -13219,6 +13297,66 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96191",
       "date": "2026-12-21",
       "first_seen": "2026-12-22"
+    },
+    "96229": {
+      "title": "[한국장애인문화예술원] 한국장애인문화예술원 26년 3차 채용(대관, 공연기획, 전시기획 등) (서울 종로구 대학로 112 (동숭동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96229",
+      "date": "2026-12-23",
+      "first_seen": "2026-12-23"
+    },
+    "96220": {
+      "title": "[국민일보] [모집공고] 국민일보 아르브뤼미술상 수상전 《너를 읽고 싶어 / Do You Read Me?》 도슨트 (3명) (서울 종로구 대학로 112 (동숭동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96220",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23"
+    },
+    "96219": {
+      "title": "[오푸스] 앙상블오푸스 직원 채용 공고 (공연제작 PD, 운영·기획) (서울 서초구 서초대로34길 8 (방배동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96219",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23"
+    },
+    "96218": {
+      "title": "[(재)국립심포니오케스트라] 2027 KNCO(국립심포니콘서트오케스트라) 단원 모집 (세종특별자치시 국립박물관로 21 (나성동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96218",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23"
+    },
+    "96217": {
+      "title": "[여성시각장애인주간보호센터] [모집] 여성시각장애인 다이어트댄스 강사 모집 공고 (서울 중구 소공로4길 15 (회현동2가))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96217",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23"
+    },
+    "96216": {
+      "title": "[(재)국립심포니오케스트라] 2027 KNCO(국립심포니콘서트오케스트라) 행정인력 모집(책임/기획/홍보/무대) (세종특별자치시 국립박물관로 21 (나성동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96216",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23"
+    },
+    "96215": {
+      "title": "[(재)용인문화재단] (재)용인문화재단 사업기간제 근로자 채용 공고 (경기 용인시 수지구 포은대로 499 (죽전동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96215",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23"
+    },
+    "96213": {
+      "title": "[삼성문화재단] [삼성문화재단] 음악 지원사업 코디네이터 채용 (서울 용산구 이태원로55길 60-16 (한남동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96213",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23"
+    },
+    "96211": {
+      "title": "[예술의전당] 예술의전당 리드  하우스 어텐던트 2026년 12월 모집 (12/18~12/29) (서울 서초구 남부순환로 2406 (서초동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96211",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23"
+    },
+    "96210": {
+      "title": "[예술의전당] 예술의전당 오페라하우스 하우스 어텐던트 2026년 12월 2차 모집 (12/18~12/29) (서울 서초구 남부순환로 2406 (서초동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96210",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23"
     }
   },
   "wevity": {
@@ -16117,6 +16255,24 @@
       "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202600002500113000004A",
       "date": "2026.12.21 ~ 2026.12.28",
       "first_seen": "2026-12-22"
+    },
+    "202633000000012000018A": {
+      "title": "2027 꿈의 전통예술단 예비거점기관 공모",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202633000000012000018A",
+      "date": "2026.12.22 ~ 2027.01.21",
+      "first_seen": "2026-12-23"
+    },
+    "202600002500112700005A": {
+      "title": "2027년 인터넷 불편광고 금지행위 모니터링 사업 수행기관 공모 재공고",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202600002500112700005A",
+      "date": "2026.12.22 ~ 2026.12.29",
+      "first_seen": "2026-12-23"
+    },
+    "202600002500112700006A": {
+      "title": "2027년 모바일 앱 결제 피해예방 및 이용자보호 사업 수행기관 공모 재공고",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202600002500112700006A",
+      "date": "2026.12.22 ~ 2026.12.29",
+      "first_seen": "2026-12-23"
     }
   },
   "gokams": {
