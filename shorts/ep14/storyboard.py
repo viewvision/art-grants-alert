@@ -105,7 +105,7 @@ def chat(title, msgs, clock='7:51', input_text=None, title_hl=False, profile='cl
             x0=150 if side=='L' else W-40-580
             d.rounded_rectangle((x0,y,x0+580,y+120),36,fill='white' if side=='L' else YEL)
             ext=name.split('.')[-1].upper()
-            col={'ZIP':(70,80,95),'PPT':(210,90,50),'PDF':(200,50,50),'JPG':(60,140,90)}.get(ext,(70,80,95))
+            col={'DOCX':(40,90,180),'ZIP':(70,80,95),'PPT':(210,90,50),'PDF':(200,50,50),'JPG':(60,140,90)}.get(ext,(70,80,95))
             d.rounded_rectangle((x0+24,y+22,x0+100,y+98),18,fill=col); d.text((x0+62,y+60),ext,font=F('Bold',24),fill='white',anchor='mm')
             d.text((x0+122,y+30),name,font=F('SemiBold',36),fill=INK); d.text((x0+122,y+78),'파일 · 저장',font=F('Regular',26),fill=GREY)
         elif kind=='img':
@@ -140,6 +140,7 @@ def chat(title, msgs, clock='7:51', input_text=None, title_hl=False, profile='cl
     d.ellipse((40,150,150,260),fill=(226,234,242),outline=(200,210,222),width=2)
     d.line([(108,178),(80,205),(108,232)],fill=INK,width=7,joint='curve')
     tf=F('Bold',50)
+    if d.textlength(title,font=tf)>560: tf=F('Bold',int(50*560/d.textlength(title,font=tf)))
     if title_hl:
         tw=d.textlength(title,font=tf); d.rounded_rectangle((540-tw/2-24,168,540+tw/2+24,244),20,fill=YEL)
     d.text((540,205),title,font=tf,fill=INK,anchor='mm')
@@ -155,12 +156,12 @@ def chat(title, msgs, clock='7:51', input_text=None, title_hl=False, profile='cl
     if dim: img=ImageEnhance.Brightness(img).enhance(0.45)
     return img
 
-def videocall(big, small, sub, think=None, share=None, big_label='', small_label='', who='', shift=0, src=None):
+def videocall(big, small, sub, think=None, share=None, big_label='', small_label='', who='', shift=0, src=None, share_sub='화면 공유 중', name='최수집'):
     img=Image.new('RGB',(W,H),(38,42,50))
     b=chest_box(big,W,1380,chest=0.36,pad=60,maxw_ratio=1.0,shift=shift,src=src); img.paste(b,(0,260))
     d=ImageDraw.Draw(img)
     d.rectangle((0,0,W,260),fill=(38,42,50))
-    d.text((540,120),'롱탕임 노씨',font=F('Bold',50),fill='white',anchor='mm')
+    d.text((540,120),name,font=F('Bold',50),fill='white',anchor='mm')
     d.text((540,185),'영상통화 00:12',font=F('Regular',34),fill=(200,206,214),anchor='mm')
     # PIP with clear border
     pw,ph=300,400; sm=chest_box(small,pw,ph,chest=0.36,pad=40,maxw_ratio=1.0)
@@ -170,9 +171,9 @@ def videocall(big, small, sub, think=None, share=None, big_label='', small_label
     img.paste(sm,(X,Y),mask); d.rounded_rectangle((X-4,Y-4,X+pw+3,Y+ph+3),32,outline='white',width=6)
     if big_label: d.rounded_rectangle((40,290,40+d.textlength(big_label,font=F('SemiBold',30))+40,340),20,fill=(0,0,0)); d.text((60,296),big_label,font=F('SemiBold',30),fill='white')
     if share:
-        sx,sy=440,1180
+        sx,sy=(440,900) if think else (440,1180)
         d.rounded_rectangle((sx,sy,sx+580,sy+140),30,fill='white',outline=(200,205,212),width=3); d.rounded_rectangle((sx+24,sy+26,sx+104,sy+114),16,fill=(200,50,50)); d.text((sx+64,sy+70),'PDF',font=F('Bold',26),fill='white',anchor='mm')
-        d.text((sx+130,sy+40),share,font=F('SemiBold',38),fill=INK); d.text((sx+130,sy+88),'화면 공유 중',font=F('Regular',28),fill=GREY)
+        d.text((sx+130,sy+40),share,font=F('SemiBold',38),fill=INK); d.text((sx+130,sy+88),share_sub,font=F('Regular',28),fill=(200,50,50) if share_sub!='화면 공유 중' else GREY)
     if think:
         lines=wrap(d,think,F('Medium',38),700); hh=len(lines)*52
         d.ellipse((70,1130,1010,1130+hh+170),fill='white',outline=INK,width=4)
@@ -214,12 +215,13 @@ def recall():
 def ending(base):
     img=ImageEnhance.Brightness(base).enhance(0.35).filter(ImageFilter.GaussianBlur(6)); d=ImageDraw.Draw(img)
     d.text((540,850),'사업의 시작부터',font=F('Bold',104),fill='white',anchor='mm')
-    d.text((540,972),'건물의 가치까지',font=F('Bold',104),fill='white',anchor='mm')
+    d.text((540,972),'건물의 완성까지',font=F('Bold',104),fill='white',anchor='mm')
     d.text((540,1122),'건축사와 함께',font=F('Black',120),fill=YEL,anchor='mm')
     return img
 
 def note(img,text,y=1640):
     d=ImageDraw.Draw(img); f=F('Bold',54); tw=d.textlength(text,font=f)
+    if tw>900: f=F('Bold',int(54*900/tw)); tw=d.textlength(text,font=f)
     d.rounded_rectangle((540-tw/2-48,y,540+tw/2+48,y+112),28,fill=(230,60,60)); d.text((540,y+56),text,font=f,fill='white',anchor='mm')
     return img
 
@@ -269,7 +271,26 @@ else:
         for xx in (140,220,300): dd.rectangle((xx,yy,xx+50,yy+60),fill=(160,190,215),outline=INK,width=3)
     dd.rounded_rectangle((60,40,420,120),16,fill=(255,255,255)); dd.text((240,80),'외관 이미지 (예정)',font=F('Bold',34),fill=INK,anchor='mm')
 _s=min(EXT.size); EXT_SQ=EXT.crop(((EXT.width-_s)//2,(EXT.height-_s)//2,(EXT.width+_s)//2,(EXT.height+_s)//2)); AV_EXT=circ(EXT_SQ,96)
-N1='건물 안사신 분'; N2='곧 땅 사실분'
+N1='건물 안사신 분'; N2='곧 땅사실 건축주'; N3='땅 사도 될 것 같은 건축주'
+
+def contract_card():
+    c=Image.new('RGB',(620,820),'white'); d=ImageDraw.Draw(c)
+    d.rectangle((0,0,619,819),outline=(190,195,205),width=4)
+    d.text((310,90),'기획업무 계약서',font=F('Bold',52),fill=INK,anchor='mm')
+    for i in range(9): d.rounded_rectangle((70,190+i*50,550 if i%3 else 430,206+i*50),8,fill=(215,220,228))
+    d.text((80,700),'건축주  고드림',font=F('Medium',34),fill=INK)
+    sx,sy=440,660; d.ellipse((sx-80,sy-80,sx+80,sy+80),outline=(220,40,40),width=10)
+    d.text((sx,sy),'쾅!',font=F('Black',60),fill=(220,40,40),anchor='mm')
+    return c.rotate(-4,expand=True,fillcolor=(0,0,0))
+def add_contract():
+    s02d=[('R','음. 딱봐도 땅1이 느좋.','오후 7:58'),('R','먼저 기획업무 범위와 비용 췍 플리즈','오후 7:58'),('file','기획업무계약서.docx','R'),('file','비용내역서.pdf','R'),('L','헐 이렇게 자세하게 할수 있었네요^^^^\n그럼 기획부터 맡아주세요!!','오후 8:01')]
+    add(chat(N1,s02d,'8:01'),'s02-5','(추가) 기획업무 범위·비용 → 기획업무계약서.docx, 비용내역서.pdf 전송 → "그럼 기획부터 맡아주세요!!"')
+    s02e=s02d[1:]+[('L','잘 부탁드립니다~~~','오후 8:02')]
+    base=ImageEnhance.Brightness(chat(N1,s02e,'8:02')).enhance(0.4); cc=contract_card()
+    base.paste(cc,((W-cc.width)//2,(H-cc.height)//2-60))
+    add(base,'s02-6','(추가) "잘 부탁드립니다~~~" + 계약서에 도장 쾅 찍는 연출')
+    s02f=s02e+[('R','ㅎㅎ 네. 구체적으로 살펴보고\n톡 드릴께요.','오후 8:03')]
+    add(chat(N1,s02f,'8:03'),'s02-7','(추가) "ㅎㅎ 네. 구체적으로 살펴보고 톡 드릴께요."')
 frames=[]
 def add(img,scene,desc): frames.append((img,scene,desc))
 s01=[('date','2026년 12월 16일 수요일'),('L','안녕.. 하세요? 건축사님','오후 7:49'),('L','그때 건물 사는거 포기한..ㅎㅎ','오후 7:49')]
@@ -280,36 +301,43 @@ add(chat(N1,s01b,'7:50'),'s01-3','건축사 "누구?" + 머리 긁는 짤')
 s01c=s01+[('R','누구?','오후 7:50'),('img',J_AHA,'R'),('R','아 ㅎㅎ 그때 그..','오후 7:51')]
 add(chat(N1,s01c,'7:51'),'s01-4','같은 자리의 짤이 긁적 → 아하!로 모션 변화 + "아 ㅎㅎ 그때 그.." → 회상으로 전환')
 add(recall(),'회상','Ep09 돈 날리는 장면 회상 (세피아톤, 1.5초)')
-s02=[('L','그때 말씀드렸던 땅ㅎㅎㅎㅎ\n신축하려고하는데 임대도 자알 되고\n건물도 멋졌으면 좋겠어요!!\n근데 아직 땅도 안샀눈~~데\n제가 너무 빨리 연락했나요??','오후 7:52'),('img',J_SHY,'L')]
+s02=[('L','제가 이번에는 신축을 ㅎㅎ\n임대도 잘되고 건물도 멋졌으면\n좋겠어요!!\n아직 땅도 안샀눈~~데\n너무 빨리 연락했나요?','오후 7:52'),('img',J_SHY,'L')]
 add(chat(N1,[('typing','L')],'7:52'),'s02-1','상대 입력 중 "…" 표시')
 add(chat(N1,s02,'7:52'),'s02-2','건물주 신축 의뢰 + 수줍음 짤 (Ep09 영상 재사용)')
-s02b=s02+[('R','놉!!',''),('R','오히려 굿!!',''),('R','땅을 한번 볼까요??',''),('R','사업계획부터  같이 gogo','오후 7:53'),('img',J_FIST,'R')]
-add(chat(N1,s02b,'7:53'),'s02-3','건축사 답장 4개 말풍선으로 하나씩 팝 → 주먹 불끈 짤')
-s02c=[('L','호호 역시 건축사님과는 말이 통할거라고 생각했어요. 후보지는 두군데에요.','오후 7:55'),('file','땅1.zip','L'),('file','땅2.zip','L'),('R','음. 딱봐도 땅1이 느좋.\n둘다 살펴보고 톡 드릴께요.','오후 7:58')]
-add(chat(N1,s02c,'7:58'),'s02-4','후보지 땅1.zip, 땅2.zip 업로드 → "딱봐도 땅1이 느좋"')
+s02b=s02+[('R','놉!',''),('R','오히려 GOOD. 땅을 한번 볼까요?',''),('R','사업계획부터 같이 GOGO','오후 7:53'),('img',J_FIST,'R')]
+add(chat(N1,s02b,'7:53'),'s02-3','건축사 답장 3개 말풍선으로 하나씩 팝 → 주먹 불끈 짤')
+s02c=[('L','호호 역시 건축사님과는 말이 통할거라고 생각했어요. 후보지는 두군데에요.','오후 7:55'),('file','땅1.zip','L'),('file','땅2.zip','L'),('R','음. 딱봐도 땅1이 느좋.','오후 7:58')]
+add(chat(N1,s02c,'7:58'),'s02-4','후보지 땅1.zip, 땅2.zip 각각 따로 업로드 → "딱봐도 땅1이 느좋"')
+add_contract()
 add(intro_card('zz_arch_plan.png','건축사 : 나건축',['설계를 통해 사업성을 검토하고 건물과 사업의','가치를 동시에 높이는 전문가.']),'s03-1a','건축사 소개 "건축사 : 나건축 / 설계를 통해 사업성을 검토하고 건물과 사업의 가치를 동시에 높이는 전문가." (픽셀 인서트)')
 add(intro_card('zz_arch_plan.png','건축사 : 나건축',['설계를 통해 사업성을 검토하고 건물과 사업의','가치를 동시에 높이는 전문가.'],'며칠 후'),'s03-1b','화면이 어두워지며 그 위에 "며칠 후" 등장')
-add(note(chat(N2,[('date','2026년 12월 20일 일요일')],'10:12'),'대화방 이름 변경: 곧 땅 사실분'),'s03-2','대화방 이름이 "곧 땅 사실분"으로 바뀜. 줌인 없이 지문으로 강조 (웃음 포인트)')
+add(note(chat(N2,[('date','2026년 12월 20일 일요일')],'10:12'),'대화방 이름 변경: 곧 땅사실 건축주'),'s03-2','대화방 이름이 "곧 땅사실 건축주"로 바뀜. 줌인 없이 지문으로 강조 (웃음 포인트)')
 s04=[('date','2026년 12월 20일 일요일'),('R','똑똑','오전 10:12'),('file','사업성검토.ppt','R'),('L','똑똑??;;;\n건축사님 연식이 ㅋㅋㅋ','오전 10:13',N2),('img',J_SWEAT,'R')]
 add(chat(N2,s04,'10:13'),'s04-1','"똑똑" + 사업성검토.ppt → "연식이 ㅋㅋㅋ" + 건축사 땀 짤')
-s04b=[('R','역시 땅1 여기가 낫겠어요.\n아파트랑 학교가 가깝고 블라블라… 의원과 학원 중심으로 계획해보죠.\n근방의 부동산하는 지인과도 시장성검토 해볼께요.','오전 10:15'),('L','꺄악~ 건축사님\n건축사님은 전에나 지금이나 참 믿음이가네요 호호','오전 10:16',N2),('img',J_THUMB,'L')]
-add(chat(N2,s04b,'10:16'),'s04-2','땅1 계획 설명 → "꺄악~" + 건물주 엄지척 짤')
+s04b=[('R','역시 땅1 여기가 낫겠어요.\n아파트랑 학교가 가깝고 블라블라… 의원과 학원 중심으로 계획해보죠.','오전 10:15'),('L','꺄악~ 건축사님 (엄지척)\n건축사님은 전에나 지금이나 참 믿음이가네요 호호','오전 10:16',N2)]
+add(chat(N2,s04b,'10:16'),'s04-2','땅1 계획 설명 → "꺄악~ 건축사님 (엄지척)"')
+s04c=s04b+[('R','임대전문가와도 검토 해볼께요.','오전 10:17'),('img',J_THUMB,'L')]
+add(chat(N2,s04c,'10:17'),'s04-3','"임대전문가와도 검토 해볼께요." → 건물주 "척척척척척"은 텍스트 대신 물개박수 짤(이모티콘)로')
 EXPB='expert.png' if os.path.exists(P('expert.png')) else 'client_gesture.png'
 add(intro_card('zz_expert_hunt.png','임대전문가 : 최수집',['동네를 돌아다니며 정보를 수집하고 사람 만나는','것을 좋아해서 돈을 쫓는 사냥꾼.']),'s05-0a','임대전문가 소개 "임대전문가 : 최수집 / 동네를 돌아다니며 정보를 수집하고 사람 만나는 것을 좋아해서 돈을 쫓는 사냥꾼." (픽셀 인서트)')
 add(intro_card('zz_expert_hunt.png','임대전문가 : 최수집',['동네를 돌아다니며 정보를 수집하고 사람 만나는','것을 좋아해서 돈을 쫓는 사냥꾼.'],'며칠 후\n(임대전문가와 수요·면적·임대료 점검 화상회의)'),'s05-0b','화면이 어두워지며 그 위에 "며칠 후 (임대전문가와 수요·면적·임대료 점검 화상회의)" 등장')
-add(videocall(EXPB,'arch_neutral.png','오~ 안녕하십니까^^',big_label='롱탕임 노씨',who='롱탕임 노씨'),'s05-1','임대전문가와 영상통화(상반신 클로즈업). 손 흔들며 인사. 대사는 하단 중앙 자막 (실제 음성 삽입 검토)')
-add(videocall('zz_arch_aha.png',EXPB,'지금 의원하고 학원으로 계획 중이에요.\n요즘 어느정도 면적이 수요가 있나요?',share='땅1 계획안.pdf',big_label='건축사',who='건축사',shift=0.1,src='zz_arch_aha_vc.png'),'s05-2','건축사가 땅1 계획안.pdf 화면 공유하며 설명. 작은 화면은 경계선으로 구분')
-add(videocall(EXPB,'arch_neutral.png','학원은 좀 더 넓게 원해요.\n임대료는 최근 계약 사례로 보면 블라블라',big_label='롱탕임 노씨',who='롱탕임 노씨'),'s05-3','전문가가 손으로 넓게 그리며 설명')
-add(videocall(EXPB,'arch_neutral.png','',think='학원면적과 의원 면적을 좀 조정하면 되겠고, 임대수요를 늘리려면 주변건물보다 차별성을…',big_label='롱탕임 노씨'),'s05-4','전문가가 말하는 중 건축사의 생각 말풍선')
-add(chat(N2,[('date','2026년 12월 27일 일요일')],'9:02',input_text='똑.'),'s06-1','며칠 후. 건축사가 "똑." 썼다가 지움 (입력창 타이핑 연출)')
-s06=[('date','2026년 12월 27일 일요일'),('R','하이염.','오전 9:03'),('file','사업성검토2차.pdf','R'),('file','기본계획.pdf','R'),('R','의원·학원 면적은 이렇궁저렇궁.\n공사비랑 대출, 공실까지 넣었어요.','오전 9:03'),('L','안녕하세요 건축사님~\n건축사님 연락만 기다리고 있었잖아요.','오전 9:05',N2)]
-add(chat(N2,s06,'9:05'),'s06-2','"하이염." + 사업성검토2차.pdf, 기본계획.pdf + 설명')
-s06b=[('L','안녕하세요 건축사님~\n건축사님 연락만 기다리고 있었잖아요.','오전 9:05',N2),('img',EXT,'R'),('R','외관은 이렇궁저렇궁 간판은 이렇게 달고.','오전 9:06'),('L','간판달면 밥티 날줄 알았는데…\n프필 바꿔야지.','오전 9:07',N2)]
-add(chat(N2,s06b,'9:07'),'s06-3','외관간판설치.jpg 전송 → "프필 바꿔야지"')
-s06c=[('sys','곧 땅 사실분님이 프로필 사진을 변경했습니다'),('L','저 그럼 땅사러 GO~~~','오전 9:08',N2),('img',J_RUN,'L')]
-add(profile_view(N2),'s06-4','(추가) 바뀐 프로필 사진 단독 화면: 외관 이미지 프로필 크게 보여주기')
-add(chat(N2,s06c,'9:08',profile='ext'),'s06-5','건물주 프로필 사진이 외관 이미지로 변경 → "땅사러 GO~~~" + 달리기 짤')
-add(ending(chat(N2,s06c,'9:08',profile='ext')),'엔딩','카피: 사업의 시작부터 / 건물의 가치까지 / 건축사와 함께')
+add(videocall('zz_arch_aha.png',EXPB,'안녕하세요. 오랜만 입니다.',big_label='건축사',who='건축사',shift=0.1,src='zz_arch_aha_vc.png'),'s05-1a','최수집님과의 화상회의. 건축사가 먼저 인사 (보이스 추가)')
+add(videocall(EXPB,'arch_neutral.png','오~ 안녕하십니까^^',big_label='최수집',who='최수집'),'s05-1','임대전문가와 영상통화(상반신 클로즈업). 손 흔들며 인사. 대사는 하단 중앙 자막 (실제 음성 삽입 검토)')
+add(videocall('zz_arch_aha.png',EXPB,'지금 의원하고 학원으로 계획 중\n요즘 어느정도 면적이 수요가 있나요?',share='땅1 면적표.pdf',big_label='건축사',who='건축사',shift=0.1,src='zz_arch_aha_vc.png'),'s05-2','건축사가 땅1 면적표.pdf 화면 공유하며 설명. 작은 화면은 경계선으로 구분')
+add(videocall(EXPB,'arch_neutral.png','학원은 좀 더 넓게 원해요.\n임대료는 최근 계약 사례로 보면 블라블라',big_label='최수집',who='최수집'),'s05-3','전문가가 손으로 넓게 그리며 설명')
+add(videocall(EXPB,'arch_neutral.png','',think='학원면적과 의원 면적을 좀 조정하면 되겠고, 임대수요를 늘리려면 주변건물보다 차별성을…',big_label='최수집',share='땅1 면적표.pdf',share_sub='면적표 수정 중…'),'s05-4','전문가가 말하는 중 건축사의 생각 말풍선 + 공유 중인 임대면적표가 수정됨')
+add(intro_card('zz_client_dream.png','건축주 : 고드림.',['부동산 찾아보기를 즐기며, 사업을 꿈꾸는 드리머.']),'s06-0a','건축주 소개 "건축주 : 고드림. / 부동산 찾아보기를 즐기며, 사업을 꿈꾸는 드리머." (픽셀 인서트)')
+add(intro_card('zz_client_dream.png','건축주 : 고드림.',['부동산 찾아보기를 즐기며, 사업을 꿈꾸는 드리머.'],'며칠 후'),'s06-0b','화면이 어두워지며 그 위에 "며칠 후" 등장')
+add(note(chat(N3,[('date','2026년 12월 27일 일요일')],'9:02'),'대화방 이름 변경: 땅 사도 될 것 같은 건축주'),'s06-0c','대화방 이름이 "땅 사도 될 것 같은 건축주"로 바뀜. 지문으로 강조 (웃음 포인트)')
+add(chat(N3,[('date','2026년 12월 27일 일요일')],'9:02',input_text='똑.'),'s06-1','며칠 후. 건축사가 "똑." 썼다가 지움 (입력창 타이핑 연출)')
+s06=[('date','2026년 12월 27일 일요일'),('R','하이염.','오전 9:03'),('L','안녕하세요 건축사님~\n건축사님 연락만 기다리고 있었잖아요.','오전 9:04',N3),('file','예상사업수지2차.pdf','R'),('file','공간계획.pdf','R'),('R','의원·학원 면적은 이렇궁저렇궁.\n공사비랑 대출, 공실까지 반영했어요.','오전 9:05')]
+add(chat(N3,s06,'9:05'),'s06-2','"하이염." → 건축주 인사 → 예상사업수지2차.pdf, 공간계획.pdf + 설명')
+s06b=[('R','의원·학원 면적은 이렇궁저렇궁.\n공사비랑 대출, 공실까지 반영했어요.','오전 9:05'),('img',EXT,'R'),('R','외관은 이렇궁저렇궁 간판은 이렇게 달고.','오전 9:06'),('L','우와 이렇게 까지…전 생각도 못했는데.\n간판달면 밥티 날줄 알았는데…\n프필 바꿔야지.','오전 9:07',N3)]
+add(chat(N3,s06b,'9:07'),'s06-3','설계제안이미지.jpg 전송 → "우와 이렇게 까지…" + "프필 바꿔야지"')
+s06c=[('sys',N3+'님이 프로필 사진을 변경했습니다'),('L','진짜 처음부터 같이 보길 잘했네요!!!\n저 그럼 땅사러 GO~~~','오전 9:08',N3),('img',J_RUN,'L')]
+add(profile_view(N3),'s06-4','(추가) 바뀐 프로필 사진 단독 화면: 외관 이미지 프로필 크게 보여주기')
+add(chat(N3,s06c,'9:08',profile='ext'),'s06-5','건물주 프로필 사진이 설계제안 이미지로 변경 → "진짜 처음부터 같이 보길 잘했네요!!!" + "땅사러 GO~~~" + 달리기 짤')
+add(ending(chat(N3,s06c,'9:08',profile='ext')),'엔딩','카피: 사업의 시작부터 / 건물의 완성까지 / 건축사와 함께')
 
 for i,(im,sc,ds) in enumerate(frames,1): im.save(f"{OUT}/{i:02d}_{sc}.png")
 # sheet pages: 4 per page landscape
