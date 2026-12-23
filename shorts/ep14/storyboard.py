@@ -349,6 +349,8 @@ s06c=[('sys',N3+'님이 프로필 사진을 변경했습니다'),('L','진짜 �
 add(profile_view(N3),'s06-4','(추가) 바뀐 프로필 사진 단독 화면: 외관 이미지 프로필 크게 보여주기')
 add(chat(N3,s06c,'9:08',profile='ext'),'s06-5','건물주 프로필 사진이 설계제안 이미지로 변경 → "진짜 처음부터 같이 보길 잘했네요!!!" + "땅사러 GO~~~" + 달리기 짤')
 add(ending(chat(N3,s06c,'9:08',profile='ext')),'엔딩','카피 3줄 모두 강조 (박스 없이 화이트+옐로우, 키워드 시작·완성·건축사 옐로우): 사업의 시작부터 / 건물의 완성까지 / 건축사와 함께')
+add(Image.open(P('end_card_hips.png')).convert('RGB').resize((W,H)),'엔딩카드-1','엔딩 카드 (이전 회차와 동일 구성): 노란 문구 "땅을 살 때도" + "건축엔 건축사가 있습니다" + 서울특별시건축사회 로고. 캐릭터는 양손 허리 자세로 시작 (아래에서 올라오는 등장 없음)')
+add(Image.open(P('end_card_point.png')).convert('RGB').resize((W,H)),'엔딩카드-2','1초에 팔을 올려 "있습니다"를 가리키는 자세로 바로 전환 (잔상 없이 컷 전환 + 살짝 튕김)')
 
 for i,(im,sc,ds) in enumerate(frames,1): im.save(f"{OUT}/{i:02d}_{sc}.png")
 # sheet pages: 4 per page landscape
