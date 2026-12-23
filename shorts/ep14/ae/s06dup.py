@@ -22,7 +22,7 @@ op('expression.set',layer='FEED',property=['Transform','Position'],expression=f'
 op('expression.set',layer='CLOCK',property=['Text','Source Text'],expression='time<4.1?"9:02":time<5.1?"9:03":time<7.2?"9:04":time<10.1?"9:05":time<11.5?"9:06":"9:07"')
 for l,t in [('M06_name',N3),('M09_name',N3),('M06_ts','오전 9:04'),('M05_ts','오전 9:05'),('M03_t','예상사업수지2차.pdf'),('M04_t','공간계획.pdf'),
             ('M05_t','의원·학원 면적은 이렇궁저렇궁.\r공사비랑 대출, 공실까지 반영했어요.'),
-            ('M09_t','우와 이렇게 까지…전 생각도 못했는데.\r간판달면 밥티 날줄 알았는데…\r프필 바꿔야지.')]:
+            ('M09_t','우와 이렇게 까지…전 생각도 못했는데.\r간판달면 밤티 날줄 알았는데…\r프필 바꿔야지.')]:
     op('text.set_content',layer=l,text=t)
 # room-name note + laugh copied from s03s04_v2
 for n in ['NOTE_BG','NOTE','SFX_laugh']:

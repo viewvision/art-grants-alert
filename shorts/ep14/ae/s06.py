@@ -12,7 +12,7 @@ g.msg('L','안녕하세요 건축사님~\n건축사님 연락만 기다리고 �
 g.img('R',EXT,7.2)
 g.msg('R','외관은 이렇궁저렇궁 간판은 이렇게 달고.',8.3,'오전 9:06')
 g.typing(9.1,9.7)
-g.msg('L','간판달면 밥티 날줄 알았는데…\n프필 바꿔야지.',9.7,'오전 9:07',head=N2,avatar_item=AV)
+g.msg('L','간판달면 밤티 날줄 알았는데…\n프필 바꿔야지.',9.7,'오전 9:07',head=N2,avatar_item=AV)
 ops=g.finish(UI2)
 c=g.c
 ops+=[{'operation':'layer.create_text','args':{'comp':c,'name':'TYPED','text':'똑.'}},
