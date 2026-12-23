@@ -43,7 +43,7 @@ def chest_box(name, aw, ah, chest=0.46, pad=40, maxw_ratio=1.25, shift=0, src=No
     # crop() pads outside with black: repaint outside-image regions white
     ox,oy=-box[0],-box[1]; m=Image.new('L',out.size,255); ImageDraw.Draw(m).rectangle((ox,oy,ox+im.width-1,oy+im.height-1),fill=0); out.paste('white',mask=m)
     return out.resize((aw,ah),Image.LANCZOS)
-JC={'zz_arch_scratch.png':'jm_arch_who','zz_arch_aha.png':'jm_arch_aha','zz_arch_sweat.png':'jm_arch_sweat','arch_fist.png':'jm_arch_fire','client_shy.png':'jc_client_shy','zz_client_shy_cat.png':'jc_client_shy_cat','zz_client_thumbs.png':'jm_client_clap','zz_client_run.png':'jm_client_run','zz_client_cheok.png':'jm_client_cheok','zz_cheok_factory.png':'jm_cheok_factory','zz_client_bow.png':'jc_client_bow'}
+JC={'zz_client_kooo.png':'jc_kooo','zz_arch_thumb.png':'jm_arch_thumb','zz_arch_scratch.png':'jm_arch_who','zz_arch_aha.png':'jm_arch_aha','zz_arch_sweat.png':'jm_arch_sweat','arch_fist.png':'jm_arch_fire','client_shy.png':'jc_client_shy','zz_client_shy_cat.png':'jc_client_shy_cat','zz_client_thumbs.png':'jm_client_clap','zz_client_run.png':'jm_client_run','zz_client_cheok.png':'jm_client_cheok','zz_cheok_factory.png':'jm_cheok_factory','zz_client_bow.png':'jc_client_bow'}
 def jjal(name, size=420, label=None):
     jc=os.path.join(os.path.dirname(os.path.abspath(SRC)),'ae_assets','%s.png'%JC.get(name,'-'))
     if not label and os.path.exists(jc): return Image.open(jc).convert('RGBA').resize((size,size),Image.LANCZOS)
@@ -263,6 +263,8 @@ J_FIST=jjal('arch_fist.png')
 J_SWEAT=pick('zz_arch_sweat.png','arch_neutral.png','땀 짤')
 J_THUMB=pick('zz_client_thumbs.png','client_gesture.png','엄지척 짤')
 J_CHEOK=jjal('zz_cheok_bm.png')
+J_KOOO=jjal('zz_client_kooo.png')
+J_ATHUMB=jjal('zz_arch_thumb.png')
 J_BOW=jjal('zz_client_bow.png')
 J_RUN=pick('zz_client_run.png','client_gesture.png','달리기 짤')
 EXT=None
@@ -321,16 +323,18 @@ s04=[('date','2026년 12월 20일 일요일'),('R','똑똑','오전 10:12'),('fi
 add(chat(N2,s04,'10:13'),'s04-1','"똑똑" + 사업성검토.ppt → "연식이 ㅋㅋㅋ" + 건축사 땀 짤')
 s04b=[('R','역시 땅1 여기가 낫겠어요.\n아파트랑 학교가 가깝고 블라블라… 의원과 학원 중심으로 계획해보죠.','오전 10:15'),('L','꺄악~ 건축사님 (엄지척)\n건축사님은 전에나 지금이나 참 믿음이가네요 호호','오전 10:16',N2)]
 add(chat(N2,s04b,'10:16'),'s04-2','땅1 계획 설명 → "꺄악~ 건축사님 (엄지척)"')
-s04c=s04b+[('R','임대전문가와도 검토 해볼께요.','오전 10:17'),('img',J_CHEOK,'L')]
-add(chat(N2,s04c,'10:17'),'s04-3','"임대전문가와도 검토 해볼께요." → 건물주 "척척척척척" 병맛 움짤(인물 없음): 서류 캐릭터가 덜덜 떨며 뛰고, CHECK!가 박자마다 들어와 한 칸씩 쌓여 올라감 + 배경색 번쩍·펀치 줌 (0.9초 반복)')
-s04d=s04c+[('img',J_THUMB,'L')]
+s04c=s04b+[('R','임대전문가와도 검토 해볼께요.','오전 10:17'),('img',J_KOOO,'L')]
+add(chat(N2,s04c,'10:17'),'s04-3','"임대전문가와도 검토 해볼께요." → 건축주 "크으으으오오오" 짤: 눈 질끈 감고 엄지척, 자막 "크으으으 / 오오오"가 한 글자씩 쌓임 (흰 글씨+보라 테두리, 1.2초 반복)')
+s04c2=s04c+[('img',J_ATHUMB,'R')]
+add(chat(N2,s04c2,'10:17'),'s04-3b','(추가) 이어서 건축사 엄지척 짤 (반짝이 깜박)')
+s04d=s04c2+[('img',J_THUMB,'L')]
 add(chat(N2,s04d,'10:17'),'s04-4','이어서 물개박수 짤 (척척 진행되는 것에 대한 감탄)')
 EXPB='expert.png' if os.path.exists(P('expert.png')) else 'client_gesture.png'
 add(intro_card('zz_expert_hunt.png','임대전문가 : 최수집',['동네를 돌아다니며 정보를 수집하고 사람 만나는','것을 좋아해서 돈을 쫓는 사냥꾼.']),'s05-0a','임대전문가 소개 "임대전문가 : 최수집 / 동네를 돌아다니며 정보를 수집하고 사람 만나는 것을 좋아해서 돈을 쫓는 사냥꾼." (픽셀 인서트)')
 add(intro_card('zz_expert_hunt.png','임대전문가 : 최수집',['동네를 돌아다니며 정보를 수집하고 사람 만나는','것을 좋아해서 돈을 쫓는 사냥꾼.'],'며칠 후\n(임대전문가와 수요·면적·임대료 점검 화상회의)'),'s05-0b','화면이 어두워지며 그 위에 "며칠 후 (임대전문가와 수요·면적·임대료 점검 화상회의)" 등장')
 add(videocall('zz_arch_aha.png',EXPB,'안녕하세요. 오랜만 입니다.',big_label='건축사',who='건축사',shift=0.1,src='zz_arch_aha_vc.png'),'s05-1a','최수집님과의 화상회의. 건축사가 먼저 인사 (보이스 추가)')
 add(videocall(EXPB,'arch_neutral.png','오~ 안녕하십니까^^',big_label='최수집',who='최수집'),'s05-1','임대전문가와 영상통화(상반신 클로즈업). 손 흔들며 인사. 대사는 하단 중앙 자막 (실제 음성 삽입 검토)')
-add(videocall('zz_arch_aha.png',EXPB,'지금 의원하고 학원으로 계획 중\n요즘 어느정도 면적이 수요가 있나요?',share='땅1 면적표.pdf',big_label='건축사',who='건축사',shift=0.1,src='zz_arch_aha_vc.png'),'s05-2','건축사가 땅1 면적표.pdf 화면 공유하며 설명. 작은 화면은 경계선으로 구분')
+add(videocall('zz_arch_aha.png',EXPB,'지금 의원하고 학원으로 계획 중인데\n요즘 어느 정도 면적이 수요가 있나요?',share='땅1 면적표.pdf',big_label='건축사',who='건축사',shift=0.1,src='zz_arch_aha_vc.png'),'s05-2','건축사가 땅1 면적표.pdf 화면 공유하며 설명. 작은 화면은 경계선으로 구분')
 add(videocall(EXPB,'arch_neutral.png','학원은 좀 더 넓게 원해요.\n임대료는 최근 계약 사례로 보면 블라블라',big_label='최수집',who='최수집'),'s05-3','전문가가 손으로 넓게 그리며 설명')
 add(videocall(EXPB,'arch_neutral.png','',think='학원면적과 의원 면적을 좀 조정하면 되겠고, 임대수요를 늘리려면 주변건물보다 차별성을…',big_label='최수집',share='땅1 면적표.pdf',share_sub='면적표 수정 중…'),'s05-4','전문가가 말하는 중 건축사의 생각 말풍선. 공유 중인 면적표의 "면적표 수정 중…" 표시가 깜박깜박 (모션)')
 add(intro_card('zz_client_dream.png','건축주 : 고드림.',['부동산 찾아보기를 즐기며, 사업을 꿈꾸는 드리머.']),'s06-0a','건축주 소개 "건축주 : 고드림. / 부동산 찾아보기를 즐기며, 사업을 꿈꾸는 드리머." (픽셀 인서트)')
