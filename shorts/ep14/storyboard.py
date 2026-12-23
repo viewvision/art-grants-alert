@@ -43,7 +43,7 @@ def chest_box(name, aw, ah, chest=0.46, pad=40, maxw_ratio=1.25, shift=0, src=No
     # crop() pads outside with black: repaint outside-image regions white
     ox,oy=-box[0],-box[1]; m=Image.new('L',out.size,255); ImageDraw.Draw(m).rectangle((ox,oy,ox+im.width-1,oy+im.height-1),fill=0); out.paste('white',mask=m)
     return out.resize((aw,ah),Image.LANCZOS)
-JC={'zz_arch_scratch.png':'jm_arch_who','zz_arch_aha.png':'jm_arch_aha','zz_arch_sweat.png':'jm_arch_sweat','arch_fist.png':'jm_arch_fire','client_shy.png':'jc_client_shy','zz_client_shy_cat.png':'jc_client_shy_cat','zz_client_thumbs.png':'jm_client_clap','zz_client_run.png':'jm_client_run','zz_client_cheok.png':'jm_client_cheok'}
+JC={'zz_arch_scratch.png':'jm_arch_who','zz_arch_aha.png':'jm_arch_aha','zz_arch_sweat.png':'jm_arch_sweat','arch_fist.png':'jm_arch_fire','client_shy.png':'jc_client_shy','zz_client_shy_cat.png':'jc_client_shy_cat','zz_client_thumbs.png':'jm_client_clap','zz_client_run.png':'jm_client_run','zz_client_cheok.png':'jm_client_cheok','zz_cheok_factory.png':'jm_cheok_factory'}
 def jjal(name, size=420, label=None):
     jc=os.path.join(os.path.dirname(os.path.abspath(SRC)),'ae_assets','%s.png'%JC.get(name,'-'))
     if not label and os.path.exists(jc): return Image.open(jc).convert('RGBA').resize((size,size),Image.LANCZOS)
@@ -214,10 +214,11 @@ def recall():
 
 def ending(base):
     img=ImageEnhance.Brightness(base).enhance(0.35).filter(ImageFilter.GaussianBlur(6)); d=ImageDraw.Draw(img)
-    for k,(t,yy) in enumerate([('사업의 시작부터',840),('건물의 완성까지',990),('건축사와 함께',1140)]):
-        f=F('Black',116); tw=d.textlength(t,font=f)
-        d.rounded_rectangle((540-tw/2-30,yy-72,540+tw/2+30,yy+72),24,fill=YEL)
-        d.text((540,yy),t,font=f,fill=INK,anchor='mm')
+    f=F('Black',116)
+    for parts,yy in [([('사업의 ','w'),('시작','y'),('부터','w')],840),([('건물의 ','w'),('완성','y'),('까지','w')],990),([('건축사','y'),('와 함께','w')],1140)]:
+        tw=sum(d.textlength(t,font=f) for t,_ in parts); x=540-tw/2
+        for t,c in parts:
+            d.text((x,yy),t,font=f,fill=YEL if c=='y' else 'white',anchor='lm',stroke_width=4,stroke_fill=(0,0,0)); x+=d.textlength(t,font=f)
     return img
 
 def note(img,text,y=1640):
@@ -261,7 +262,7 @@ J_SHY=pick('zz_client_shy_cat.png','client_shy.png','수줍 짤')
 J_FIST=jjal('arch_fist.png')
 J_SWEAT=pick('zz_arch_sweat.png','arch_neutral.png','땀 짤')
 J_THUMB=pick('zz_client_thumbs.png','client_gesture.png','엄지척 짤')
-J_CHEOK=jjal('zz_client_cheok.png')
+J_CHEOK=jjal('zz_cheok_factory.png')
 J_RUN=pick('zz_client_run.png','client_gesture.png','달리기 짤')
 EXT=None
 if os.path.exists(P('exterior.png')):
@@ -289,9 +290,9 @@ def add_contract():
     add(chat(N1,s02d,'8:01'),'s02-5','(추가) 기획업무 범위·비용 → 기획업무계약서.docx, 비용내역서.pdf 전송 → "그럼 기획부터 맡아주세요!!"')
     s02e=s02d[1:]+[('L','잘 부탁드립니다~~~','오후 8:02')]
     add(chat(N1,s02e,'8:02'),'s02-6a','(추가) "잘 부탁드립니다~~~"')
-    base=ImageEnhance.Brightness(chat(N1,s02e,'8:02')).enhance(0.4); cc=Image.open(P('zz_contract_px.png')).convert('RGBA').resize((64*12,64*12),Image.NEAREST)
+    base=ImageEnhance.Brightness(chat(N1,s02e,'8:02')).enhance(0.4); cc=Image.open(P('zz_contract_px.png')).convert('RGBA').resize((768,768),Image.NEAREST)
     base.paste(cc,((W-cc.width)//2+78,(H-cc.height)//2-40),cc)
-    add(base,'s02-6b','(추가) 톡 화면이 어두워지고 그 위에 픽셀 계약서 인서트 등장 → 도장이 쾅! 찍힘 (충격선 깜박)')
+    add(base,'s02-6b','(추가) 톡 화면이 어두워지고 그 위에 "기획업무 계약서" 픽셀 인서트 등장 → 도장이 쾅! 찍힘 (충격선 깜박)')
     s02f=s02e+[('R','ㅎㅎ 네. 구체적으로 살펴보고\n톡 드릴께요.','오후 8:03')]
     add(chat(N1,s02f,'8:03'),'s02-7','(추가) "ㅎㅎ 네. 구체적으로 살펴보고 톡 드릴께요."')
 frames=[]
@@ -320,7 +321,7 @@ add(chat(N2,s04,'10:13'),'s04-1','"똑똑" + 사업성검토.ppt → "연식이 
 s04b=[('R','역시 땅1 여기가 낫겠어요.\n아파트랑 학교가 가깝고 블라블라… 의원과 학원 중심으로 계획해보죠.','오전 10:15'),('L','꺄악~ 건축사님 (엄지척)\n건축사님은 전에나 지금이나 참 믿음이가네요 호호','오전 10:16',N2)]
 add(chat(N2,s04b,'10:16'),'s04-2','땅1 계획 설명 → "꺄악~ 건축사님 (엄지척)"')
 s04c=s04b+[('R','임대전문가와도 검토 해볼께요.','오전 10:17'),('img',J_CHEOK,'L')]
-add(chat(N2,s04c,'10:17'),'s04-3','"임대전문가와도 검토 해볼께요." → 건물주 "척척척척척" 짤: 체크리스트에 체크가 하나씩 척척 순서대로 찍힘')
+add(chat(N2,s04c,'10:17'),'s04-3','"임대전문가와도 검토 해볼께요." → 건물주 "척척척척척" 움짤(인물 없음): 공장 기계 컨베이어에 서류가 차례로 지나가며 도장이 체크를 척척 찍고 완료 서류가 쌓임 (톱니바퀴 회전 반복)')
 s04d=s04c+[('img',J_THUMB,'L')]
 add(chat(N2,s04d,'10:17'),'s04-4','이어서 물개박수 짤 (척척 진행되는 것에 대한 감탄)')
 EXPB='expert.png' if os.path.exists(P('expert.png')) else 'client_gesture.png'
@@ -342,7 +343,7 @@ add(chat(N3,s06b,'9:07'),'s06-3','설계제안이미지.jpg 전송 → "우와 �
 s06c=[('sys',N3+'님이 프로필 사진을 변경했습니다'),('L','진짜 처음부터 같이 보길 잘했네요!!!\n저 그럼 땅사러 GO~~~','오전 9:08',N3),('img',J_RUN,'L')]
 add(profile_view(N3),'s06-4','(추가) 바뀐 프로필 사진 단독 화면: 외관 이미지 프로필 크게 보여주기')
 add(chat(N3,s06c,'9:08',profile='ext'),'s06-5','건물주 프로필 사진이 설계제안 이미지로 변경 → "진짜 처음부터 같이 보길 잘했네요!!!" + "땅사러 GO~~~" + 달리기 짤')
-add(ending(chat(N3,s06c,'9:08',profile='ext')),'엔딩','카피 3줄 모두 강조 (노란 하이라이트 박스 + 굵게): 사업의 시작부터 / 건물의 완성까지 / 건축사와 함께')
+add(ending(chat(N3,s06c,'9:08',profile='ext')),'엔딩','카피 3줄 모두 강조 (박스 없이 화이트+옐로우, 키워드 시작·완성·건축사 옐로우): 사업의 시작부터 / 건물의 완성까지 / 건축사와 함께')
 
 for i,(im,sc,ds) in enumerate(frames,1): im.save(f"{OUT}/{i:02d}_{sc}.png")
 # sheet pages: 4 per page landscape
