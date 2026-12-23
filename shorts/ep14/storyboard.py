@@ -289,8 +289,9 @@ def add_contract():
     add(chat(N1,s02d,'8:01'),'s02-5','(추가) 기획업무 범위·비용 → 기획업무계약서.docx, 비용내역서.pdf 전송 → "그럼 기획부터 맡아주세요!!"')
     s02e=s02d[1:]+[('L','잘 부탁드립니다~~~','오후 8:02')]
     add(chat(N1,s02e,'8:02'),'s02-6a','(추가) "잘 부탁드립니다~~~"')
-    pi=Image.new('RGB',(W,H),(0,0,0)); pi.paste(Image.open(P('zz_contract_stamp.png')).convert('RGB').resize((960,960),Image.NEAREST),(60,480))
-    add(pi,'s02-6b','(추가) 픽셀 인서트: 건축주가 계약서에 도장 쾅! (충격선·불꽃 깜박), 건축사는 옆에서 엄지척')
+    base=ImageEnhance.Brightness(chat(N1,s02e,'8:02')).enhance(0.4); cc=Image.open(P('zz_contract_px.png')).convert('RGBA').resize((64*12,64*12),Image.NEAREST)
+    base.paste(cc,((W-cc.width)//2+78,(H-cc.height)//2-40),cc)
+    add(base,'s02-6b','(추가) 톡 화면이 어두워지고 그 위에 픽셀 계약서 인서트 등장 → 도장이 쾅! 찍힘 (충격선 깜박)')
     s02f=s02e+[('R','ㅎㅎ 네. 구체적으로 살펴보고\n톡 드릴께요.','오후 8:03')]
     add(chat(N1,s02f,'8:03'),'s02-7','(추가) "ㅎㅎ 네. 구체적으로 살펴보고 톡 드릴께요."')
 frames=[]
