@@ -196,8 +196,7 @@ def sweat2():
     LN=sprite(im,ndimage.binary_dilation(lines,iterations=1)&(a[...,:3].sum(2)<450))
     fr=[]
     for k in range(8):
-        c=CH
-        for (cx,cy) in [(258,250),(392,256)]: c=disc(c,cx,cy,22,dy=[0,4,8,4][k%4])
+        c=CH   # mild sheepish face: no teary-eye jiggle
         L=[wave(T(AU,s=1+0.02*(k%2),c=(512,1000)),k*1.3,4)]
         L.append(LN if k%2==0 else T(LN,s=1.04,c=(512,512)))
         L.append(c)
