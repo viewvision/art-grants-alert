@@ -43,7 +43,7 @@ def chest_box(name, aw, ah, chest=0.46, pad=40, maxw_ratio=1.25, shift=0, src=No
     # crop() pads outside with black: repaint outside-image regions white
     ox,oy=-box[0],-box[1]; m=Image.new('L',out.size,255); ImageDraw.Draw(m).rectangle((ox,oy,ox+im.width-1,oy+im.height-1),fill=0); out.paste('white',mask=m)
     return out.resize((aw,ah),Image.LANCZOS)
-JC={'zz_arch_scratch.png':'jm_arch_who','zz_arch_aha.png':'jm_arch_aha','zz_arch_sweat.png':'jm_arch_sweat','arch_fist.png':'jm_arch_fire','client_shy.png':'jc_client_shy','zz_client_shy_cat.png':'jc_client_shy_cat','zz_client_thumbs.png':'jm_client_clap','zz_client_run.png':'jm_client_run','zz_client_cheok.png':'jm_client_cheok','zz_cheok_factory.png':'jm_cheok_factory'}
+JC={'zz_arch_scratch.png':'jm_arch_who','zz_arch_aha.png':'jm_arch_aha','zz_arch_sweat.png':'jm_arch_sweat','arch_fist.png':'jm_arch_fire','client_shy.png':'jc_client_shy','zz_client_shy_cat.png':'jc_client_shy_cat','zz_client_thumbs.png':'jm_client_clap','zz_client_run.png':'jm_client_run','zz_client_cheok.png':'jm_client_cheok','zz_cheok_factory.png':'jm_cheok_factory','zz_client_bow.png':'jc_client_bow'}
 def jjal(name, size=420, label=None):
     jc=os.path.join(os.path.dirname(os.path.abspath(SRC)),'ae_assets','%s.png'%JC.get(name,'-'))
     if not label and os.path.exists(jc): return Image.open(jc).convert('RGBA').resize((size,size),Image.LANCZOS)
@@ -263,6 +263,7 @@ J_FIST=jjal('arch_fist.png')
 J_SWEAT=pick('zz_arch_sweat.png','arch_neutral.png','땀 짤')
 J_THUMB=pick('zz_client_thumbs.png','client_gesture.png','엄지척 짤')
 J_CHEOK=jjal('zz_cheok_bm.png')
+J_BOW=jjal('zz_client_bow.png')
 J_RUN=pick('zz_client_run.png','client_gesture.png','달리기 짤')
 EXT=None
 if os.path.exists(P('exterior.png')):
@@ -288,8 +289,8 @@ def contract_card():
 def add_contract():
     s02d=[('R','음. 딱봐도 땅1이 느좋.','오후 7:58'),('R','먼저 기획업무 범위와 비용 췍 플리즈','오후 7:58'),('file','기획업무계약서.docx','R'),('file','비용내역서.pdf','R'),('L','헐 이렇게 자세하게 할수 있었네요^^^^\n그럼 기획부터 맡아주세요!!','오후 8:01')]
     add(chat(N1,s02d,'8:01'),'s02-5','(추가) 기획업무 범위·비용 → 기획업무계약서.docx, 비용내역서.pdf 전송 → "그럼 기획부터 맡아주세요!!"')
-    s02e=s02d[1:]+[('L','잘 부탁드립니다~~~','오후 8:02')]
-    add(chat(N1,s02e,'8:02'),'s02-6a','(추가) "잘 부탁드립니다~~~"')
+    s02e=s02d[2:]+[('L','잘 부탁드립니다~~~','오후 8:02'),('img',J_BOW,'L')]
+    add(chat(N1,s02e,'8:02'),'s02-6a','(추가) "잘 부탁드립니다~~~" + 건축주 꾸벅 인사 짤')
     base=ImageEnhance.Brightness(chat(N1,s02e,'8:02')).enhance(0.4); cc=Image.open(P('zz_contract_px.png')).convert('RGBA').resize((768,768),Image.NEAREST)
     base.paste(cc,((W-cc.width)//2+78,(H-cc.height)//2-40),cc)
     add(base,'s02-6b','(추가) 톡 화면이 어두워지고 그 위에 "기획업무 계약서" 픽셀 인서트 등장 → 도장이 쾅! 찍힘 (충격선 깜박)')
