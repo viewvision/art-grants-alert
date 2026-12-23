@@ -17,7 +17,14 @@ YEL=(253,202,1)
 DOC=(7,15,22,26); COIN=(7,15,31,36); BULB=(6,15,40,46)
 def icon_up(img,ic,n=1): r0,r1,c0,c1=ic; return move(img,r0,r1,c0,c1,-n,0)
 def body_up(img): return move(img,16,60,8,59,-1,0)
-def paper_up(img,n=1): return move(img,38,59,40,58,-n,0,fill=YEL)
+def paper_up(img,n=1):
+    # vacated area: body yellow only where the body actually is (cols 40-42), black outside it
+    y0,y1=px(38),px(60); keep=img[y0:y1,px(40):px(43)].copy()
+    move(img,38,59,40,58,-n,0,fill=(0,0,0))
+    if n==0: return img
+    reg=img[y0:y1,px(40):px(43)]; vac=(reg.sum(2)<=40)
+    reg[vac]=np.array(YEL,dtype=reg.dtype)
+    return img
 def rays(img,cx,cy):
     for dx,dy in [(-4,0),(4,0),(-3,-3),(3,-3),(0,-4)]:
         x,y=px(cx+dx),px(cy+dy); img[y:y+P,x:x+P]=(255,255,255)
