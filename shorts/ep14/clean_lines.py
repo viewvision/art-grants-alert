@@ -8,7 +8,9 @@ def clean(src, dst, k=4, thr=95, w=28):
     col=cv2.medianBlur(up,9); col=cv2.bilateralFilter(col,9,40,9)
     g=cv2.cvtColor(up,cv2.COLOR_BGR2GRAY).astype(np.float32)
     g=cv2.GaussianBlur(g,(0,0),k*1.4)
-    a=np.clip((thr+w-g)/(2*w),0,1)[...,None]
+    a=np.clip((thr+w-g)/(2*w),0,1)
+    upf=up.astype(np.float32); chroma=cv2.GaussianBlur(upf.max(2)-upf.min(2),(0,0),k)
+    a=(a*np.clip((45-chroma)/20,0,1))[...,None]
     ink=np.array([12,12,12],np.float32)
     out=col.astype(np.float32)*(1-a)+ink*a
     out=cv2.resize(out.clip(0,255).astype(np.uint8),(wd,h),interpolation=cv2.INTER_AREA)
