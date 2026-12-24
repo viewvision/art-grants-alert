@@ -1,5 +1,65 @@
 [
   {
+    "site": "artnuri",
+    "site_label": "아트누리",
+    "id": "ARTE_BUSINESS_20261223044140001",
+    "title": "2027년 꿈의 전통예술단 예비거점기관 공모 안내",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=ARTE_BUSINESS_20261223044140001&source=한국문화예술교육진흥원&seNo=001",
+    "date": "~ 2027-01-21",
+    "image": null,
+    "first_seen": "2026-12-24"
+  },
+  {
+    "site": "artnuri",
+    "site_label": "아트누리",
+    "id": "KCDF_MENU_20261223044128001",
+    "title": "2027 공예청년 인턴십 지원사업 참여기관 모집공고",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=KCDF_MENU_20261223044128001&source=한국공예디자인문화진흥원 &seNo=001",
+    "date": "~ 2027-01-22",
+    "image": null,
+    "first_seen": "2026-12-24"
+  },
+  {
+    "site": "ncas",
+    "site_label": "국가문화예술지원시스템",
+    "id": "https://www.sjcf.or.kr/bbsctt/view.do?bbscttSn=2612240001&key=2111060075&pageIndex=1&orderBy=registDe+desc&sc=&sw=",
+    "title": "공연장상주단체 육성지원사업",
+    "url": "https://www.sjcf.or.kr/bbsctt/view.do?bbscttSn=2612240001&key=2111060075&pageIndex=1&orderBy=registDe+desc&sc=&sw=",
+    "date": "2027.01.12 17:59 (D-19)",
+    "image": null,
+    "first_seen": "2026-12-24"
+  },
+  {
+    "site": "artmore",
+    "site_label": "아트모아",
+    "id": "96239",
+    "title": "[놀유니버스] [놀유니버스] 예술의전당 매표소 운영 담당자 (계약직) (서울 서초구 남부순환로 2406 (서초동))",
+    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96239",
+    "date": "2026-12-23",
+    "image": null,
+    "first_seen": "2026-12-24"
+  },
+  {
+    "site": "wevity",
+    "site_label": "위비티",
+    "id": "113058",
+    "title": "VIVID RE:PLAY 2.5 AI 영상 창작 공모전SPECIAL",
+    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113058",
+    "date": "D-19 접수중",
+    "image": null,
+    "first_seen": "2026-12-24"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "113019",
+    "title": "제24회 서울국제환경영화제 출품 공모",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113019",
+    "date": "D-40 접수중",
+    "image": null,
+    "first_seen": "2026-12-24"
+  },
+  {
     "site": "arko_thearts",
     "site_label": "아르코 통합플랫폼",
     "id": "SFAC_NOTICE_20261222044206001",
@@ -2938,65 +2998,5 @@
     "date": "D-27 접수중",
     "image": null,
     "first_seen": "2026-11-03"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "112046",
-    "title": "밀양 매운맛 쇼츠 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112046",
-    "date": "D-4 마감임박",
-    "image": null,
-    "first_seen": "2026-11-03"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "S65891",
-    "title": "2026년 과천시민회관 예술강좌실·연습실 상시대관 신청 안내(11월)",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S65891",
-    "date": "2026.11.02 - 2026.11.30",
-    "image": null,
-    "first_seen": "2026-11-02"
-  },
-  {
-    "site": "wevity",
-    "site_label": "위비티",
-    "id": "112073",
-    "title": "[제3회] 매경 AI 광고 공모전 대한민국 AI 광고대상SPECIAL",
-    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112073",
-    "date": "D-29 접수예정",
-    "image": null,
-    "first_seen": "2026-11-02"
-  },
-  {
-    "site": "wevity",
-    "site_label": "위비티",
-    "id": "112065",
-    "title": "소싱인마켓 급부상 AI광고제",
-    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112065",
-    "date": "D-10 접수중",
-    "image": null,
-    "first_seen": "2026-11-02"
-  },
-  {
-    "site": "bojo",
-    "site_label": "e나라도움(보조금통합포털)",
-    "id": "20260448878",
-    "title": "2026년 수출농업단지 모종 지원사업",
-    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=20260448878",
-    "date": "2026.10.27. ~ 2026.11.06.",
-    "image": null,
-    "first_seen": "2026-11-02"
-  },
-  {
-    "site": "bojo",
-    "site_label": "e나라도움(보조금통합포털)",
-    "id": "20260448880",
-    "title": "2026년 수출딸기 생산단지 육성 지원사업",
-    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=20260448880",
-    "date": "2026.10.27. ~ 2026.11.06.",
-    "image": null,
-    "first_seen": "2026-11-02"
   }
 ]
