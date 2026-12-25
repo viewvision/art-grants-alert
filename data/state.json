@@ -3865,6 +3865,66 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66708",
       "date": "2026.12.15 - 2026.12.29",
       "first_seen": "2026-12-23"
+    },
+    "GEOJE_NOTICE_20261224084002001": {
+      "title": "2027년 지역문화예술육성지원사업 찾아가는 사업 설명회",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=GEOJE_NOTICE_20261224084002001",
+      "date": "2026.12.23 - 2026.12.28",
+      "first_seen": "2026-12-25"
+    },
+    "GEOJE_NOTICE_20261224084002002": {
+      "title": "[경남문화예술진흥원] 2027년 지역문화예술육성지원사업 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=GEOJE_NOTICE_20261224084002002",
+      "date": "2026.12.21 - 2027.12.15",
+      "first_seen": "2026-12-25"
+    },
+    "GURI_LIST_20261224044538001": {
+      "title": "2027년 문예회관 특성화 지원 사업 지원을 위한 지역문화자원 활용 신작 공연콘텐츠 공개모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=GURI_LIST_20261224044538001",
+      "date": "2026.12.23 - 2027.01.04",
+      "first_seen": "2026-12-25"
+    },
+    "ARTE_INFO_20261224044351001": {
+      "title": "2027년 인문정신문화 사회적 확산 지원사업 통합 설명회 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=ARTE_INFO_20261224044351001",
+      "date": "2026.12.23 - 2026.12.29",
+      "first_seen": "2026-12-25"
+    },
+    "S66747": {
+      "title": "2027~2028년도 재단법인 전라남도문화재단 공모사업 심의위원 인력풀 모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66747",
+      "date": "2026.12.23 - 2027.01.22",
+      "first_seen": "2026-12-25"
+    },
+    "S66745": {
+      "title": "2027년 충북문화재단 문화예술지원사업 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66745",
+      "date": "2026.12.18 - 2026.12.30",
+      "first_seen": "2026-12-25"
+    },
+    "S66732": {
+      "title": "2027년 전막공연 유통 지원사업 공모 안내 한국문화예술회관연합회-국립합창단",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66732",
+      "date": "2026.12.23 - 2027.01.22",
+      "first_seen": "2026-12-25"
+    },
+    "S66729": {
+      "title": "2027년 세종 예술지원사업 심의위원 후보자 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66729",
+      "date": "2026.12.23 - 2027.01.07",
+      "first_seen": "2026-12-25"
+    },
+    "ARTE_BUSINESS_20261223044140001": {
+      "title": "2027년 꿈의 전통예술단 예비거점기관 공모 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=ARTE_BUSINESS_20261223044140001",
+      "date": "2026.12.22 - 2027.01.21",
+      "first_seen": "2026-12-25"
+    },
+    "KCDF_MENU_20261223044128001": {
+      "title": "2027 공예청년 인턴십 지원사업 참여기관 모집공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=KCDF_MENU_20261223044128001",
+      "date": "2026.12.22 - 2027.01.22",
+      "first_seen": "2026-12-25"
     }
   },
   "arko_education": {
@@ -6185,6 +6245,54 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66725&source=고양문화재단&seNo=001",
       "date": "~ 2027-01-04",
       "first_seen": "2026-12-24"
+    },
+    "GEOJE_NOTICE_20261224084002001": {
+      "title": "2027년 지역문화예술육성지원사업 찾아가는 사업 설명회",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=GEOJE_NOTICE_20261224084002001&source=거제시문화예술재단&seNo=001",
+      "date": "~ 2026-12-28",
+      "first_seen": "2026-12-25"
+    },
+    "GEOJE_NOTICE_20261224084002002": {
+      "title": "[경남문화예술진흥원] 2027년 지역문화예술육성지원사업 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=GEOJE_NOTICE_20261224084002002&source=거제시문화예술재단&seNo=001",
+      "date": "~ 2027-12-15",
+      "first_seen": "2026-12-25"
+    },
+    "GURI_LIST_20261224044538001": {
+      "title": "2027년 문예회관 특성화 지원 사업 지원을 위한 지역문화자원 활용 신작 공연콘텐츠 공개모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=GURI_LIST_20261224044538001&source=구리문화재단&seNo=001",
+      "date": "~ 2027-01-04",
+      "first_seen": "2026-12-25"
+    },
+    "ARTE_INFO_20261224044351001": {
+      "title": "2027년 인문정신문화 사회적 확산 지원사업 통합 설명회 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=ARTE_INFO_20261224044351001&source=한국문화예술교육진흥원&seNo=001",
+      "date": "~ 2026-12-29",
+      "first_seen": "2026-12-25"
+    },
+    "S66747": {
+      "title": "2027~2028년도 재단법인 전라남도문화재단 공모사업 심의위원 인력풀 모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66747&source=전라남도문화재단&seNo=001",
+      "date": "~ 2027-01-22",
+      "first_seen": "2026-12-25"
+    },
+    "S66745": {
+      "title": "2027년 충북문화재단 문화예술지원사업 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66745&source=청주시문화산업진흥재단&seNo=001",
+      "date": "~ 2026-12-30",
+      "first_seen": "2026-12-25"
+    },
+    "S66732": {
+      "title": "2027년 전막공연 유통 지원사업 공모 안내 한국문화예술회관연합회-국립합창단",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66732&source=한국문화예술회관연합회&seNo=001",
+      "date": "~ 2027-01-22",
+      "first_seen": "2026-12-25"
+    },
+    "S66729": {
+      "title": "2027년 세종 예술지원사업 심의위원 후보자 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66729&source=세종시문화관광재단&seNo=001",
+      "date": "~ 2027-01-07",
+      "first_seen": "2026-12-25"
     }
   },
   "ncas": {
@@ -13441,6 +13549,60 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96236",
       "date": "2026-12-23",
       "first_seen": "2026-12-24"
+    },
+    "96261": {
+      "title": "[(재))2027서울세계청년대] (재)2027 서울 세계청년대회 조직위원회 행사부 매니저(프로젝트 계약직) 모집 (서울시 중구 명동길74)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96261",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25"
+    },
+    "96260": {
+      "title": "[한성백제박물관(서울백제어린이박물관)] 한성백제박물관｢박물관 학예전문직 연수과정」참여자 모집 공고 (서울 송파구 위례성대로 71 (방이동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96260",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25"
+    },
+    "96259": {
+      "title": "[(주)씨에이치수박] [뮤지컬 빨래] 33차 프로덕션 하우스매니저 채용 공고 (서울 종로구 율곡로 191-1 (연건동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96259",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25"
+    },
+    "96258": {
+      "title": "[(주)씨에이치수박] [뮤지컬 빨래] 33차 프로덕션 하우스어셔 채용 공고 (서울 종로구 율곡로 191-1 (연건동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96258",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25"
+    },
+    "96257": {
+      "title": "[롯데문화재단] 롯데콘서트홀 하우스어텐던트(공연장 안내원) 모집 공고 (서울 송파구 올림픽로 300 (신천동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96257",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25"
+    },
+    "96256": {
+      "title": "[씨엔씨티에너지] [CN씨티에너지] 전시운영 매니저(계약직) 채용 (대전 동구 대전로 735 (인동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96256",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25"
+    },
+    "96255": {
+      "title": "[미디어앤아트] [주식회사 미디어앤아트] 그라운드시소 전시 IP 기반  본사상품기획 MD 채용 (서울 서초구 양재천로21길 19 (양재동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96255",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25"
+    },
+    "96254": {
+      "title": "[예술의전당] 예술의전당 리드  하우스 어텐던트 2026년 12월 모집 (12/18~12/29) (서울 서초구 남부순환로 2406 (서초동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96254",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25"
+    },
+    "96253": {
+      "title": "[예술의전당] 예술의전당 오페라하우스 하우스 어텐던트 2026년 12월 2차 모집 (12/18~12/29) (서울 서초구 남부순환로 2406 (서초동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96253",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25"
     }
   },
   "wevity": {
@@ -14367,6 +14529,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113058",
       "date": "D-19 접수중",
       "first_seen": "2026-12-24"
+    },
+    "113089": {
+      "title": "6주만에 책쓰기 프로젝트 60기 모집 (2027 신년 작가 모집)SPECIAL",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113089",
+      "date": "D-11 접수중",
+      "first_seen": "2026-12-25"
     }
   },
   "artspoon": {
@@ -16387,6 +16555,12 @@
       "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202632000000023100058A",
       "date": "2026.12.23 ~ 2026.12.24",
       "first_seen": "2026-12-24"
+    },
+    "202633000000006500014A": {
+      "title": "2027년 물기업 사업화 지원사업(도약기) 모집 공고",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202633000000006500014A",
+      "date": "2026.12.24 ~ 2027.01.25",
+      "first_seen": "2026-12-25"
     }
   },
   "gokams": {
@@ -16929,6 +17103,12 @@
       "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4620&page=1&txtKeyword=&ddlKeyfield=T",
       "date": "2026-12-15",
       "first_seen": "2026-12-15"
+    },
+    "4622": {
+      "title": "[기업성장][아트코리아랩 아트부스트] \"내 예술,어떻게 사업이 될까?멘토와 함께하는 오픈 토크\"",
+      "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4622&page=1&txtKeyword=&ddlKeyfield=T",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25"
     }
   },
   "metaverse_campus_lecture": {
@@ -18499,6 +18679,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113014",
       "date": "D-53 접수예정",
       "first_seen": "2026-12-24"
+    },
+    "113085": {
+      "title": "우분투하우스 AI 영상 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113085",
+      "date": "D-76 접수중",
+      "first_seen": "2026-12-25"
     }
   },
   "accf": {

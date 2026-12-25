@@ -1,5 +1,65 @@
 [
   {
+    "site": "arko_thearts",
+    "site_label": "아르코 통합플랫폼",
+    "id": "GEOJE_NOTICE_20261224084002001",
+    "title": "2027년 지역문화예술육성지원사업 찾아가는 사업 설명회",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=GEOJE_NOTICE_20261224084002001",
+    "date": "2026.12.23 - 2026.12.28",
+    "image": null,
+    "first_seen": "2026-12-25"
+  },
+  {
+    "site": "arko_thearts",
+    "site_label": "아르코 통합플랫폼",
+    "id": "ARTE_INFO_20261224044351001",
+    "title": "2027년 인문정신문화 사회적 확산 지원사업 통합 설명회 안내",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=ARTE_INFO_20261224044351001",
+    "date": "2026.12.23 - 2026.12.29",
+    "image": null,
+    "first_seen": "2026-12-25"
+  },
+  {
+    "site": "arko_thearts",
+    "site_label": "아르코 통합플랫폼",
+    "id": "S66732",
+    "title": "2027년 전막공연 유통 지원사업 공모 안내 한국문화예술회관연합회-국립합창단",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66732",
+    "date": "2026.12.23 - 2027.01.22",
+    "image": null,
+    "first_seen": "2026-12-25"
+  },
+  {
+    "site": "bojo",
+    "site_label": "e나라도움(보조금통합포털)",
+    "id": "202633000000006500014A",
+    "title": "2027년 물기업 사업화 지원사업(도약기) 모집 공고",
+    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202633000000006500014A",
+    "date": "2026.12.24 ~ 2027.01.25",
+    "image": null,
+    "first_seen": "2026-12-25"
+  },
+  {
+    "site": "gokams",
+    "site_label": "예술경영지원센터",
+    "id": "4622",
+    "title": "[기업성장][아트코리아랩 아트부스트] \"내 예술,어떻게 사업이 될까?멘토와 함께하는 오픈 토크\"",
+    "url": "https://www.gokams.or.kr/01_news/notice_view.aspx?Idx=4622&page=1&txtKeyword=&ddlKeyfield=T",
+    "date": "2026-12-24",
+    "image": null,
+    "first_seen": "2026-12-25"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "113085",
+    "title": "우분투하우스 AI 영상 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113085",
+    "date": "D-76 접수중",
+    "image": null,
+    "first_seen": "2026-12-25"
+  },
+  {
     "site": "artnuri",
     "site_label": "아트누리",
     "id": "ARTE_BUSINESS_20261223044140001",
@@ -2936,66 +2996,6 @@
     "title": "2026 제1회 KIBE 융합디자인 공모전",
     "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=110826",
     "date": "D-58 접수예정",
-    "image": null,
-    "first_seen": "2026-11-03"
-  },
-  {
-    "site": "wevity",
-    "site_label": "위비티",
-    "id": "112110",
-    "title": "2026 PAC 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112110",
-    "date": "D-15 접수중",
-    "image": null,
-    "first_seen": "2026-11-03"
-  },
-  {
-    "site": "bojo",
-    "site_label": "e나라도움(보조금통합포털)",
-    "id": "202633000002012300008B",
-    "title": "2026년 항만 무탄소화 전환 지원사업 민간사업자 모집 3차 공고",
-    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202633000002012300008B",
-    "date": "2026.11.02 ~ 2026.11.16",
-    "image": null,
-    "first_seen": "2026-11-03"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "112093",
-    "title": "2026 시선ON 학생 미디어 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112093",
-    "date": "D-4 마감임박",
-    "image": null,
-    "first_seen": "2026-11-03"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "112069",
-    "title": "새만금환경생태단지 가을 숏폼 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112069",
-    "date": "D-27 접수중",
-    "image": null,
-    "first_seen": "2026-11-03"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "112066",
-    "title": "2026–27 스토리리그 AI 영상 예고편 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112066",
-    "date": "D-88 접수예정",
-    "image": null,
-    "first_seen": "2026-11-03"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "112048",
-    "title": "제18회 3·15 청소년 영상제 UCC 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112048",
-    "date": "D-27 접수중",
     "image": null,
     "first_seen": "2026-11-03"
   }
