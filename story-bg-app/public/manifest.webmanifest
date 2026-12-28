@@ -1,0 +1,10 @@
+{
+  "name": "스토리 배경 AI",
+  "short_name": "스토리배경",
+  "description": "인스타그램 스토리용 배경영상을 AI로 만들어 주는 앱",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0d14",
+  "theme_color": "#0f0d14",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

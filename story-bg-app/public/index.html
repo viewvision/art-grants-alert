@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0d14">
+  <title>스토리 배경 AI</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>스토리 배경 AI</h1>
+    <span id="modeBadge" class="badge"></span>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="스토리 미리보기">
+      <div class="phone" id="phone">
+        <div class="empty" id="empty">
+          <p>키워드를 적고<br><strong>배경 만들기</strong>를 눌러보세요</p>
+        </div>
+        <canvas id="canvas" width="720" height="1280" hidden></canvas>
+        <video id="video" playsinline loop muted autoplay hidden></video>
+        <div class="safe" id="safeGuide" hidden>
+          <span class="safe-top">프로필·진행바 영역</span>
+          <span class="safe-bottom">메시지 입력 영역</span>
+        </div>
+        <div class="sample-text" id="sampleText" hidden contenteditable="true" spellcheck="false">오늘의 기록 ✨</div>
+        <div class="progress" id="progress" hidden>
+          <div class="spinner"></div>
+          <p id="progressText">만드는 중…</p>
+        </div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="toggleSafe"> 가림 영역 보기</label>
+        <label><input type="checkbox" id="toggleText"> 글자 얹어보기</label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <form id="form">
+        <label class="field">
+          <span>키워드 (쉼표로 구분, 최대 5개)</span>
+          <input id="keywords" type="text" maxlength="160" autocomplete="off"
+            placeholder="예: 커피, 창가, 커튼">
+        </label>
+        <div class="field">
+          <span>추천 키워드</span>
+          <div class="chips small" id="suggestions"></div>
+        </div>
+
+        <div class="field">
+          <span>시간 · 빛</span>
+          <div class="chips" id="lights" role="radiogroup"></div>
+        </div>
+        <div class="field">
+          <span>색감</span>
+          <div class="chips" id="palettes" role="radiogroup"></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <span>움직임</span>
+            <div class="chips" id="motions" role="radiogroup"></div>
+          </div>
+          <div class="field">
+            <span>길이</span>
+            <div class="chips" id="durations" role="radiogroup"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="primary" id="generateBtn">배경 만들기</button>
+        <p class="error" id="error" role="alert" hidden></p>
+      </form>
+
+      <div class="actions" id="actions" hidden>
+        <button type="button" id="shareBtn" class="primary">인스타 스토리로 공유</button>
+        <button type="button" id="saveBtn">영상 저장</button>
+        <button type="button" id="againBtn" class="ghost">같은 설정으로 다시 만들기</button>
+      </div>
+
+      <details class="history">
+        <summary>최근 만든 설정</summary>
+        <ul id="historyList"></ul>
+      </details>
+    </section>
+  </main>
+
+  <script src="/demo-generator.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
