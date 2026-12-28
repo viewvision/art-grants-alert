@@ -42,3 +42,5 @@ L=int(SR*0.9); out=np.zeros(L)
 for i,f in enumerate([1000,1190,1340,1590]):
     x=tok(f,0.02,0.1)*0.9; s=int(i*0.225*SR); out[s:s+len(x)]+=x[:L-s]
 save('sfx_check_loop_tok.wav', out)
+# 엄지척 "띠링✦": confident low tok then bright two-note sparkle
+save('sfx_thumb_tok.wav', seq((0,tok(800,0.02)*0.9),(0.1,tok(1600,0.03)*0.7),(0.16,tok(2400,0.06,0.35)*0.6),(0.24,tok(3200,0.05,0.3)*0.4)), peak=0.6)
