@@ -6293,6 +6293,12 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66729&source=세종시문화관광재단&seNo=001",
       "date": "~ 2027-01-07",
       "first_seen": "2026-12-25"
+    },
+    "S66711": {
+      "title": "2027년 수원아트스튜디오 푸른지대창작샘터 7기 레지던시 참여작가 공모",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66711&source=수원문화재단&seNo=001",
+      "date": "~ 2027-01-04",
+      "first_seen": "2026-12-28"
     }
   },
   "ncas": {
@@ -13639,6 +13645,12 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96268",
       "date": "2026-12-26",
       "first_seen": "2026-12-27"
+    },
+    "96273": {
+      "title": "[국립현대미술관문화재단] (재)국립현대미술관문화재단 사무국장 채용공고 (서울 종로구 삼청로 30 (소격동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96273",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-28"
     }
   },
   "wevity": {
@@ -16597,6 +16609,18 @@
       "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202633000000006500014A",
       "date": "2026.12.24 ~ 2027.01.25",
       "first_seen": "2026-12-25"
+    },
+    "202632000000003900025A": {
+      "title": "2027년 장애인 집합정보화 교육기관 모집 공모",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202632000000003900025A",
+      "date": "2026.12.28 ~ 2027.01.12",
+      "first_seen": "2026-12-28"
+    },
+    "202632000000014400023A": {
+      "title": "2027년 서울시 시직속 어르신일자리 사업 수행기관 모집 공고",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202632000000014400023A",
+      "date": "2026.12.28 ~ 2027.01.11",
+      "first_seen": "2026-12-28"
     }
   },
   "gokams": {
@@ -18721,6 +18745,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113085",
       "date": "D-76 접수중",
       "first_seen": "2026-12-25"
+    },
+    "113051": {
+      "title": "제 1회 AI 숏폼 페스타",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113051",
+      "date": "D-3 마감임박",
+      "first_seen": "2026-12-28"
     }
   },
   "accf": {

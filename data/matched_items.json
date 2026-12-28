@@ -1,5 +1,15 @@
 [
   {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "113051",
+    "title": "제 1회 AI 숏폼 페스타",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113051",
+    "date": "D-3 마감임박",
+    "image": null,
+    "first_seen": "2026-12-28"
+  },
+  {
     "site": "arko_thearts",
     "site_label": "아르코 통합플랫폼",
     "id": "GEOJE_NOTICE_20261224084002001",
@@ -2986,16 +2996,6 @@
     "title": "2026 대한건축사협회 대학(원)생 모듈러건축 공모전",
     "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=110885",
     "date": "D-29 접수중",
-    "image": null,
-    "first_seen": "2026-11-03"
-  },
-  {
-    "site": "wevity",
-    "site_label": "위비티",
-    "id": "110826",
-    "title": "2026 제1회 KIBE 융합디자인 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=110826",
-    "date": "D-58 접수예정",
     "image": null,
     "first_seen": "2026-11-03"
   }
