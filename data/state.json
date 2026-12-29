@@ -3925,6 +3925,12 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=KCDF_MENU_20261223044128001",
       "date": "2026.12.22 - 2027.01.22",
       "first_seen": "2026-12-25"
+    },
+    "S66725": {
+      "title": "고양문화재단(고양아람누리) 공연장 안내원 모집 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66725",
+      "date": "2026.12.22 - 2027.01.04",
+      "first_seen": "2026-12-29"
     }
   },
   "arko_education": {
@@ -6859,6 +6865,12 @@
       "url": "https://www.sjcf.or.kr/bbsctt/view.do?bbscttSn=2612240001&key=2111060075&pageIndex=1&orderBy=registDe+desc&sc=&sw=",
       "date": "2027.01.12 17:59 (D-19)",
       "first_seen": "2026-12-24"
+    },
+    "https://www.bscf.or.kr/view.do?pageIndex=1&pgMode=show&sv=title&sw=&no=1010&nowUrl=%2Fview.do%3Fno%3D1010&siteId=SITE003&pbancSn=2488&_csrf=31398dfa-b549-4543-8e38-6b9e02c17e43": {
+      "title": "2026년 홍티아트센터 레지던시 예술인 모집 - 전시기획 재공모",
+      "url": "https://www.bscf.or.kr/view.do?pageIndex=1&pgMode=show&sv=title&sw=&no=1010&nowUrl=%2Fview.do%3Fno%3D1010&siteId=SITE003&pbancSn=2488&_csrf=31398dfa-b549-4543-8e38-6b9e02c17e43",
+      "date": "2027.01.05 17:00 (D-07)",
+      "first_seen": "2026-12-29"
     }
   },
   "nabi": {
@@ -13651,6 +13663,66 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96273",
       "date": "2026-12-28",
       "first_seen": "2026-12-28"
+    },
+    "96289": {
+      "title": "[재단법인노원문화재단] 노원문화재단 하우스매니저 및 조명감독 인력 위촉 공고 (서울 노원구 중계로 181 (중계동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96289",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-29"
+    },
+    "96285": {
+      "title": "[부천시청(부천아트센터)] 부천필하모닉오케스트라 기간제근로자 채용(하프) (경기 부천시 원미구 소향로 165 (중동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96285",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-29"
+    },
+    "96284": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 미술 작품 물류팀 채용 (서울 송파구 문정동 628)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96284",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-29"
+    },
+    "96283": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] AX 개발자-산업기능요원 채용(12월 즉시 병특 시작) (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96283",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-29"
+    },
+    "96282": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 미술 작품 물류팀 채용 (서울 송파구 문정동 628)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96282",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-29"
+    },
+    "96281": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 마케팅팀 채용 (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96281",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-29"
+    },
+    "96280": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 고객관리팀 채용 (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96280",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-29"
+    },
+    "96279": {
+      "title": "[(주)오픈갤러리] [오픈갤러리] 학예팀 채용 (서울 성동구 성수동1가 656-75)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96279",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-29"
+    },
+    "96278": {
+      "title": "[빎스토리 문화예술] [2027 KT&G 아름드리 예술교육 지원사업 | 미술강사 모집 공고] (서울 도봉구 도봉로126길 5 (창동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96278",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-29"
+    },
+    "96277": {
+      "title": "[충북문화재단] 2027년 충북도립극단 시즌단원 공개모집 (충북 청주시 상당구 교동로3번길 81 (북문로2가))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96277",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-29"
     }
   },
   "wevity": {
@@ -14583,6 +14655,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113089",
       "date": "D-11 접수중",
       "first_seen": "2026-12-25"
+    },
+    "113134": {
+      "title": "[2027 남이섬세계책나라축제] 국제 어린이 미술 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113134",
+      "date": "D-45 접수예정",
+      "first_seen": "2026-12-29"
     }
   },
   "artspoon": {
@@ -18751,6 +18829,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113051",
       "date": "D-3 마감임박",
       "first_seen": "2026-12-28"
+    },
+    "113061": {
+      "title": "[강원국제개발협력센터] 2026-2027년 SDGs 사진 공모전 (물의 증언)",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113061",
+      "date": "D-19 접수중",
+      "first_seen": "2026-12-29"
     }
   },
   "accf": {
