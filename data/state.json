@@ -3931,6 +3931,30 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66725",
       "date": "2026.12.22 - 2027.01.04",
       "first_seen": "2026-12-29"
+    },
+    "GURI_LIST_20261225045129001": {
+      "title": "2027년 구리문화재단 상반기 수시대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=GURI_LIST_20261225045129001",
+      "date": "2026.12.24 - 2027.01.03",
+      "first_seen": "2026-12-30"
+    },
+    "S66758": {
+      "title": "2027년 상반기 남도소리울림터 공연장 대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66758",
+      "date": "2026.12.21 - 2027.05.31",
+      "first_seen": "2026-12-30"
+    },
+    "GDFAC_NOTICE_20261225013438001": {
+      "title": "2027년도 강동아트센터 공연장 정기대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=GDFAC_NOTICE_20261225013438001",
+      "date": "2026.12.28 - 2027.02.03",
+      "first_seen": "2026-12-30"
+    },
+    "BPCF_NOTICE_20261224230007001": {
+      "title": "2027 지하철역사 문화예술공간 버스킹존 수시대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=BPCF_NOTICE_20261224230007001",
+      "date": "2026.12.24 - 2027.12.21",
+      "first_seen": "2026-12-30"
     }
   },
   "arko_education": {
@@ -6305,6 +6329,42 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66711&source=수원문화재단&seNo=001",
       "date": "~ 2027-01-04",
       "first_seen": "2026-12-28"
+    },
+    "2612290001": {
+      "title": "2027년 영등포아트스퀘어 정기대관 모집",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=2612290001&source=영등포아트스퀘어&seNo=002",
+      "date": "~ 2027-01-22",
+      "first_seen": "2026-12-30"
+    },
+    "2612280002": {
+      "title": "청년 예술가 도전 프로젝트 BOOST 100",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=2612280002&source=MnJ문화복지재단&seNo=002",
+      "date": "~ 2027-02-01",
+      "first_seen": "2026-12-30"
+    },
+    "GURI_LIST_20261225045129001": {
+      "title": "2027년 구리문화재단 상반기 수시대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=GURI_LIST_20261225045129001&source=구리문화재단&seNo=001",
+      "date": "~ 2027-01-03",
+      "first_seen": "2026-12-30"
+    },
+    "S66758": {
+      "title": "2027년 상반기 남도소리울림터 공연장 대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=S66758&source=전라남도문화재단&seNo=001",
+      "date": "~ 2027-05-31",
+      "first_seen": "2026-12-30"
+    },
+    "GDFAC_NOTICE_20261225013438001": {
+      "title": "2027년도 강동아트센터 공연장 정기대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=GDFAC_NOTICE_20261225013438001&source=강동문화재단&seNo=001",
+      "date": "~ 2027-02-03",
+      "first_seen": "2026-12-30"
+    },
+    "BPCF_NOTICE_20261224230007001": {
+      "title": "2027 지하철역사 문화예술공간 버스킹존 수시대관 공고",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=BPCF_NOTICE_20261224230007001&source=인천시부평구문화재단&seNo=001",
+      "date": "~ 2027-12-21",
+      "first_seen": "2026-12-30"
     }
   },
   "ncas": {
@@ -13723,6 +13783,60 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96277",
       "date": "2026-12-28",
       "first_seen": "2026-12-29"
+    },
+    "96298": {
+      "title": "[(주)케이옥션] [12/31마감] 케이옥션 신입·경력 경매스페셜리스트 양성과정 채용 (12월) (서울 강남구 언주로172길 23 (신사동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96298",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-30"
+    },
+    "96297": {
+      "title": "[(주)케이옥션] [케이옥션] 전시관리팀 OJT파트장 채용 (서울 강남구 언주로172길 23 (신사동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96297",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-30"
+    },
+    "96296": {
+      "title": "[(재)부산문화회관] 부산시립합창단 예술감독 채용 공고 (부산 남구 유엔평화로76번길 1 (대연동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96296",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-30"
+    },
+    "96295": {
+      "title": "[할리퀸크리에이션즈] [HQC KIDS] 뮤지컬 알사탕 음향 오퍼레이터 모집 (서울 성동구 서울숲2길 32-14 (성수동1가, 갤러리아 포레))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96295",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-30"
+    },
+    "96294": {
+      "title": "[한국문화예술위원회] 2027년도 1차 아르코·대학로예술극장 티켓안내원 모집 공고(~1/12 18시 서류 접수 마감) (서울 종로구 대학로10길 17 (동숭동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96294",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-30"
+    },
+    "96293": {
+      "title": "[광림아트센터] 광림아트센터 하우스부매니저 채용 공고 (서울 강남구 논현로163길 33 (신사동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96293",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-30"
+    },
+    "96291": {
+      "title": "[이노디스] 테스트 (서울 종로구 율곡로 6 (중학동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96291",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-30"
+    },
+    "96290": {
+      "title": "[주식회사 에피파니모먼츠] (복사) [에피파니모먼츠] 2027 국립심포니오케스트라 교육파트 채용(기획/무대) (서울 서초구 남부순환로335길 15 (서초동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96290",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-30"
+    },
+    "96299": {
+      "title": "[진도군문화도시센터] 진도군문화도시센터 문화기획 기간제 주임급 채용 (전남광주통합특별시 진도군 진도읍 동외1길 6-9)",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96299",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-30"
     }
   },
   "wevity": {
@@ -14661,6 +14775,18 @@
       "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113134",
       "date": "D-45 접수예정",
       "first_seen": "2026-12-29"
+    },
+    "113146": {
+      "title": "누수몬스터 누수 이야기 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113146",
+      "date": "D-14 접수중",
+      "first_seen": "2026-12-30"
+    },
+    "113145": {
+      "title": "키위웹툰 오픈 기념 웹툰 연재 공모전 - 누구나 작가가 될 수 있다 (2월 1일 마감)",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113145",
+      "date": "D-34 접수중",
+      "first_seen": "2026-12-30"
     }
   },
   "artspoon": {
@@ -16699,6 +16825,24 @@
       "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202632000000014400023A",
       "date": "2026.12.28 ~ 2027.01.11",
       "first_seen": "2026-12-28"
+    },
+    "202621000078622900030A": {
+      "title": "2027년 녹색기술 해외 현지실증 지원사업 신규과제 모집 공고",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202621000078622900030A",
+      "date": "2027.01.11 ~ 2027.01.29",
+      "first_seen": "2026-12-30"
+    },
+    "202621000078622900029A": {
+      "title": "2027년 「해외 환경프로젝트 타당성조사 지원사업」 모집 공고",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202621000078622900029A",
+      "date": "2026.12.28 ~ 2027.01.29",
+      "first_seen": "2026-12-30"
+    },
+    "202600008001064800012B": {
+      "title": "2027년 인터넷 이용자보호지원 사업 수행기관 공모(온라인피해365센터 운영)",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202600008001064800012B",
+      "date": "2026.12.28 ~ 2027.01.13",
+      "first_seen": "2026-12-30"
     }
   },
   "gokams": {
@@ -18835,6 +18979,42 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113061",
       "date": "D-19 접수중",
       "first_seen": "2026-12-29"
+    },
+    "113146": {
+      "title": "누수몬스터 누수 이야기 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113146",
+      "date": "D-14 접수중",
+      "first_seen": "2026-12-30"
+    },
+    "113138": {
+      "title": "2026 제 2회 김복남맥주 BOK PLAY 영상공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113138",
+      "date": "D-61 접수중",
+      "first_seen": "2026-12-30"
+    },
+    "113128": {
+      "title": "크리크루 오픈 기념 SeeU Re:Voice 창작 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113128",
+      "date": "D-47 접수중",
+      "first_seen": "2026-12-30"
+    },
+    "113109": {
+      "title": "2027 코스노리 AI 영상 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113109",
+      "date": "D-31 접수예정",
+      "first_seen": "2026-12-30"
+    },
+    "113104": {
+      "title": "제 7회 한국수어의 날 디자인 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113104",
+      "date": "D-12 접수중",
+      "first_seen": "2026-12-30"
+    },
+    "113102": {
+      "title": "대구국제개발협력센터 2026 개발협력 공모전 (대구에서 만나는 세계: 일상 속 SDGs 챌린지)",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113102",
+      "date": "D-19 접수중",
+      "first_seen": "2026-12-30"
     }
   },
   "accf": {
