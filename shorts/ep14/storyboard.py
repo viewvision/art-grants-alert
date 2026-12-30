@@ -352,6 +352,8 @@ add(ending(chat(N3,s06c,'9:08',profile='ext')),'엔딩','카피 3줄 모두 강�
 add(Image.open(P('end_card_hips.png')).convert('RGB').resize((W,H)),'엔딩카드-1','엔딩 카드 (이전 회차와 동일 구성): 노란 문구 "땅을 살 때도" + "건축엔 건축사가 있습니다" + 서울특별시건축사회 로고. 캐릭터는 양손 허리 자세로 시작 (아래에서 올라오는 등장 없음)')
 add(Image.open(P('end_card_point.png')).convert('RGB').resize((W,H)),'엔딩카드-2','1초에 팔을 올려 "있습니다"를 가리키는 자세로 바로 전환 (잔상 없이 컷 전환 + 살짝 튕김)')
 
+add(Image.open(P('thumb_v1.png')).convert('RGB').resize((W,H)),'썸네일','(시안) 13.5초 카톡 장면(말풍선 + 크으으오오 건축주 + 엄지척 건축사)을 깔고, 위쪽 검정 띠에 후킹 문구 "땅 사기 전에 / 이 카톡 안 하면 / 손해봅니다" (키워드 옐로우)')
+
 for i,(im,sc,ds) in enumerate(frames,1): im.save(f"{OUT}/{i:02d}_{sc}.png")
 # sheet pages: 4 per page landscape
 TW,TH=405,720; PW,PH=1900,1100
