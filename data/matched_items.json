@@ -2,6 +2,36 @@
   {
     "site": "arko_thearts",
     "site_label": "아르코 통합플랫폼",
+    "id": "S66808",
+    "title": "2027년 강북문화예술회관 상반기 수시대관 공고",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S66808",
+    "date": "2026.12.30 - 2027.01.13",
+    "image": null,
+    "first_seen": "2027-01-01"
+  },
+  {
+    "site": "arko_thearts",
+    "site_label": "아르코 통합플랫폼",
+    "id": "SFAC_NOTICE_20261225045011001",
+    "title": "2027년 서울거리예술창작센터 2월 정기대관 신청 안내",
+    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261225045011001",
+    "date": "2027.01.01 - 2027.01.05",
+    "image": null,
+    "first_seen": "2027-01-01"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "113180",
+    "title": "[피자먹다] 생성형 AI 영상 공모전 - 1인 피자 과거시험",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113180",
+    "date": "D-31 접수중",
+    "image": null,
+    "first_seen": "2027-01-01"
+  },
+  {
+    "site": "arko_thearts",
+    "site_label": "아르코 통합플랫폼",
     "id": "ARTE_INFO_20261230044144001",
     "title": "2027년 아르떼 아카데미 이탈리아 레지오 칠드런 협력 국제 문화예술교육 컨퍼런스 <귀 기울이는 눈, 말하는 물질> 참여자 모집 안내",
     "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=ARTE_INFO_20261230044144001",
@@ -2968,35 +2998,5 @@
     "date": "D-14 접수중",
     "image": null,
     "first_seen": "2026-11-07"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "S65989",
-    "title": "2027년 과천시립예술단 찾아가는 음악회 신청 공고",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=S65989",
-    "date": "2026.11.02 - 2026.11.27",
-    "image": null,
-    "first_seen": "2026-11-06"
-  },
-  {
-    "site": "arko_thearts",
-    "site_label": "아르코 통합플랫폼",
-    "id": "ARTE_INFO_20261105043342001",
-    "title": "2027 사회문화예술교육 지원사업 설명회 참여 안내",
-    "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=ARTE_INFO_20261105043342001",
-    "date": "2026.11.04 - 2026.11.20",
-    "image": null,
-    "first_seen": "2026-11-06"
-  },
-  {
-    "site": "artmore",
-    "site_label": "아트모아",
-    "id": "95615",
-    "title": "[빎스토리 문화예술] [2027 문화예술교육 지원사업 | 미술강사 모집 공고] (서울 도봉구 도봉로126길 5 (창동))",
-    "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95615",
-    "date": "2026-11-05",
-    "image": null,
-    "first_seen": "2026-11-06"
   }
 ]
