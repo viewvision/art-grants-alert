@@ -4009,6 +4009,12 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=SFAC_NOTICE_20261225045011001",
       "date": "2027.01.01 - 2027.01.05",
       "first_seen": "2027-01-01"
+    },
+    "JFAC_NOTICE_20261230044252001": {
+      "title": "2027년도 제주아트플랫폼 다목적홀 수시대관 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?seNo=001&key=2301170002&docid=JFAC_NOTICE_20261230044252001",
+      "date": "2027.01.02 - 2027.12.31",
+      "first_seen": "2027-01-02"
     }
   },
   "arko_education": {
@@ -6473,6 +6479,12 @@
       "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=SFAC_NOTICE_20261225045011001&source=서울문화재단&seNo=001",
       "date": "~ 2027-01-05",
       "first_seen": "2027-01-01"
+    },
+    "JFAC_NOTICE_20261230044252001": {
+      "title": "2027년도 제주아트플랫폼 다목적홀 수시대관 안내",
+      "url": "https://artnuri.or.kr/crawler/info/view.do?key=2301170002&docid=JFAC_NOTICE_20261230044252001&source=제주문화예술재단&seNo=001",
+      "date": "~ 2027-12-31",
+      "first_seen": "2027-01-02"
     }
   },
   "ncas": {
@@ -14065,6 +14077,12 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96330",
       "date": "2026-12-31",
       "first_seen": "2027-01-01"
+    },
+    "96334": {
+      "title": "[롯데문화재단] 롯데콘서트홀 하우스어텐던트(공연장 안내원) 모집 공고 (서울 송파구 올림픽로 300 (신천동))",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96334",
+      "date": "2027-01-01",
+      "first_seen": "2027-01-02"
     }
   },
   "wevity": {
@@ -15027,6 +15045,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113187",
       "date": "D-41 접수중",
       "first_seen": "2027-01-01"
+    },
+    "113191": {
+      "title": "제1회 AI 아트시티 경연 - AI 음악, 그림, 영상, 실사 이미지 공모",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113191",
+      "date": "D-58 접수중",
+      "first_seen": "2027-01-02"
     }
   },
   "artspoon": {
@@ -17083,6 +17107,30 @@
       "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202600008001064800012B",
       "date": "2026.12.28 ~ 2027.01.13",
       "first_seen": "2026-12-30"
+    },
+    "202700000576175900002A": {
+      "title": "2027년 독립예술영화 개봉지원 공모(B부문)",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202700000576175900002A",
+      "date": "2027.01.14 ~ 2027.01.28",
+      "first_seen": "2027-01-02"
+    },
+    "202700000576175900001A": {
+      "title": "2027년 독립예술영화 개봉지원 공모(A부문)",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202700000576175900001A",
+      "date": "2027.01.14 ~ 2027.01.28",
+      "first_seen": "2027-01-02"
+    },
+    "202732000000004900001B": {
+      "title": "2027년도 생태녹색관광 육성 사업 지방보조금 지원계획 공고",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202732000000004900001B",
+      "date": "2026.12.23 ~ 2027.01.07",
+      "first_seen": "2027-01-02"
+    },
+    "202700008001181700002B": {
+      "title": "2027년도 고용평등상담실 운영 희망 단체 공모",
+      "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202700008001181700002B",
+      "date": "2026.12.22 ~ 2027.01.11",
+      "first_seen": "2027-01-02"
     }
   },
   "gokams": {
@@ -19279,6 +19327,12 @@
       "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113180",
       "date": "D-31 접수중",
       "first_seen": "2027-01-01"
+    },
+    "113155": {
+      "title": "PKNU 미디어월 영상 공모전",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113155",
+      "date": "D-16 접수중",
+      "first_seen": "2027-01-02"
     }
   },
   "accf": {

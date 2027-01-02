@@ -1,5 +1,45 @@
 [
   {
+    "site": "wevity",
+    "site_label": "위비티",
+    "id": "113191",
+    "title": "제1회 AI 아트시티 경연 - AI 음악, 그림, 영상, 실사 이미지 공모",
+    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=113191",
+    "date": "D-58 접수중",
+    "image": null,
+    "first_seen": "2027-01-02"
+  },
+  {
+    "site": "bojo",
+    "site_label": "e나라도움(보조금통합포털)",
+    "id": "202700000576175900002A",
+    "title": "2027년 독립예술영화 개봉지원 공모(B부문)",
+    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202700000576175900002A",
+    "date": "2027.01.14 ~ 2027.01.28",
+    "image": null,
+    "first_seen": "2027-01-02"
+  },
+  {
+    "site": "bojo",
+    "site_label": "e나라도움(보조금통합포털)",
+    "id": "202700000576175900001A",
+    "title": "2027년 독립예술영화 개봉지원 공모(A부문)",
+    "url": "https://www.bojo.go.kr/ia/getIA005100Popup.do?nttId=202700000576175900001A",
+    "date": "2027.01.14 ~ 2027.01.28",
+    "image": null,
+    "first_seen": "2027-01-02"
+  },
+  {
+    "site": "wevity_video",
+    "site_label": "위비티 (영상/UCC/사진)",
+    "id": "113155",
+    "title": "PKNU 미디어월 영상 공모전",
+    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=113155",
+    "date": "D-16 접수중",
+    "image": null,
+    "first_seen": "2027-01-02"
+  },
+  {
     "site": "arko_thearts",
     "site_label": "아르코 통합플랫폼",
     "id": "S66808",
@@ -2956,46 +2996,6 @@
     "title": "제1회 순천시 청년정책 숏폼 공모전",
     "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112159",
     "date": "D-12 접수중",
-    "image": null,
-    "first_seen": "2026-11-07"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "112154",
-    "title": "제74회 세계 한센병의 날 한센병 바로 알기 영상 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112154",
-    "date": "D-28 접수예정",
-    "image": null,
-    "first_seen": "2026-11-07"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "112153",
-    "title": "2026 내가 소개하는 서울 숏폼 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112153",
-    "date": "D-21 접수예정",
-    "image": null,
-    "first_seen": "2026-11-07"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "112150",
-    "title": "2026 가을캠핑 사진 공모전",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112150",
-    "date": "D-13 접수중",
-    "image": null,
-    "first_seen": "2026-11-07"
-  },
-  {
-    "site": "wevity_video",
-    "site_label": "위비티 (영상/UCC/사진)",
-    "id": "112146",
-    "title": "환경보건 숏츠 공모전 (숏츠로 전하는 환경보건 이야기)",
-    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112146",
-    "date": "D-14 접수중",
     "image": null,
     "first_seen": "2026-11-07"
   }
